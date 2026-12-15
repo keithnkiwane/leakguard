@@ -1,0 +1,48 @@
+# HARD evaluation dataset (SYNTHETIC). Same population as default, but leaks are subtler, overlap more with
+# noise and can hit the same subscriber. Detector thresholds were NOT tuned on this data.
+[general]
+seed = 4242
+
+[noise]
+cdr_duplicate_rate = 0.02
+late_cdr_rate = 0.06
+late_billing_rate = 0.08
+null_b_number_rate = 0.01
+null_fx_rate = 0.15
+duplicate_payment_rate = 0.01
+duplicate_momo_rate = 0.01
+heavy_user_rate = 0.01
+busy_agent_rate = 0.20
+bank_t_plus_1_rate = 0.30
+bank_t_plus_2_rate = 0.05        # value date two days late (legit timing)
+bank_split_rate = 0.05           # deposit arrives in two parts, second 2-4 days later (legit timing)
+bank_fx_jitter = 0.008
+bank_null_ref_rate = 0.03
+
+[leaks.unbilled]
+min_drop_fraction = 0.05         # many files lose only a small share of their CDRs
+
+[leaks.misrating]
+rate_factor = [0.97, 0.995]      # small rate-table error (0.5%-3% under) instead of a wrong plan
+record_share = 0.5               # only some records in the window are misrated
+
+[leaks.prepaid_mismatch]
+under_factor = [0.96, 0.995]     # near rounding noise
+over_factor = [1.005, 1.04]
+allow_same_subscriber = true     # can hit subscribers that are also misrated
+
+[leaks.interconnect_bypass]
+calls_per_day = [25, 90]         # low-volume SIM boxes
+call_seconds = [15, 120]
+active_days = [10, 40]
+unique_share = 0.6               # 40% of calls go to a few repeat numbers
+
+[leaks.float_mismatch]
+gap_fraction = [0.01, 0.10]
+
+[leaks.commission_abuse]
+split_parts = [6, 16]            # gentler splits, often under 10 parts
+split_gap_seconds = [300, 1500]  # spread over hours
+split_total_usd = [60, 200]
+circular_rounds = [1, 4]
+circular_delay_seconds = [1800, 7200]   # cash-out 30-120 min later

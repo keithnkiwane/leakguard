@@ -21,7 +21,11 @@ def gen_cdrs(ctx, subs) -> dict:
             out["ev"].append(np.zeros(c, dtype=int))
             out["dur"].append(rng.integers(cfg["call_seconds"][0], cfg["call_seconds"][1] + 1, c))
             out["mb"].append(np.full(c, np.nan))
-            out["b"].append(CONTACT_BASE + rng.integers(0, 10 ** 7, c))     # almost every call goes to a new number
+            b = CONTACT_BASE + rng.integers(0, 10 ** 7, c)                  # almost every call goes to a new number
+            if cfg.get("unique_share", 1.0) < 1.0:                          # hard mode: part of the traffic repeats a few numbers
+                rep = rng.random(c) >= cfg["unique_share"]
+                b[rep] = CONTACT_BASE + (s * 7919 + rng.integers(0, 5, rep.sum()) * 104729) % 10 ** 7
+            out["b"].append(b)
             out["leak"].append(np.full(c, k, dtype=np.int32))
     return {k: np.concatenate(v) for k, v in out.items()}
 

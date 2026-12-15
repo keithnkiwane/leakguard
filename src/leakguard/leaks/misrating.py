@@ -29,14 +29,24 @@ def inject(ctx, subs, bills, deds):
         lo = max(0, t0 - rng.integers(0, 6))
         hi = min(ctx.days - 1, lo + rng.integers(w0, w1 + 1) - 1)
         sel = rows[(day[rows] >= lo) & (day[rows] <= hi)]
-        group = [p for p in PLAN_GROUPS["prepaid" if sub_plan[s] < 3 else "postpaid"] if p != sub_plan[s]]
-        wrong = group[rng.integers(len(group))]
-        new_rate = RATE[wrong, ev[sel]] * promo[sel]
+        if cfg.get("record_share", 1.0) < 1.0:                   # hard mode: only some records in the window are hit
+            keep = rng.random(len(sel)) < cfg["record_share"]
+            sel = sel[keep] if keep.any() else sel[:1]
+        if cfg.get("rate_factor"):                                # hard mode: small rate-table error on the right plan
+            factor = rng.uniform(*cfg["rate_factor"])
+            wrong = sub_plan[s]
+            new_rate = RATE[wrong, ev[sel]] * promo[sel] * factor
+        else:                                                     # default: rated on another plan
+            factor = None
+            group = [p for p in PLAN_GROUPS["prepaid" if sub_plan[s] < 3 else "postpaid"] if p != sub_plan[s]]
+            wrong = group[rng.integers(len(group))]
+            new_rate = RATE[wrong, ev[sel]] * promo[sel]
         rate[sel], plan_applied[sel], usd_app[sel], changed[sel] = new_rate, wrong, qty[sel] * new_rate, True
         loss = np.abs(usd_app[sel] - usd_ok[sel]).sum()
         direction = "under-rated (revenue lost)" if (usd_app[sel] - usd_ok[sel]).sum() < 0 else "over-rated (customer overcharged)"
         ctx.add_gt("M", "misrating", "bill", subs["sub_id"].iloc[s], bills["bill_id"].to_numpy()[sel], loss, day[sel].min(), day[sel].max(),
-                   f"Billed on {PLAN_IDS[wrong]} instead of {PLAN_IDS[sub_plan[s]]}; {direction}.")
+                   (f"Rated at {factor:.3f}x the {PLAN_IDS[wrong]} plan rate (rate-table error); {direction}." if factor else
+                    f"Billed on {PLAN_IDS[wrong]} instead of {PLAN_IDS[sub_plan[s]]}; {direction}."))
         hit.add(int(s))
     bills["rate_applied_usd"] = np.round(rate, 6)
     bills["plan_id_applied"] = PLAN_IDS[plan_applied]
@@ -48,5 +58,7 @@ def inject(ctx, subs, bills, deds):
     m = pd.Series(new_amt[changed], index=bills["cdr_id"].to_numpy()[changed])
     dm = deds["cdr_id"].isin(m.index).to_numpy()
     deds.loc[dm, "amount"] = deds.loc[dm, "cdr_id"].map(m).to_numpy()
+    rated = pd.Series((qty * rate)[changed], index=bills["cdr_id"].to_numpy()[changed])
+    deds.loc[dm, "_usd_rated"] = deds.loc[dm, "cdr_id"].map(rated).to_numpy()      # the balance follows what was billed
     deds["_usd_deducted"] = from_local(deds["amount"].to_numpy(), deds["_lrd"].to_numpy(), deds["_fx"].to_numpy())
     return hit

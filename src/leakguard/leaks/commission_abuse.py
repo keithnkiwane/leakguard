@@ -32,19 +32,19 @@ def gen_txns(ctx, subs, agents, wallet_idx) -> pd.DataFrame:
             if kind == "split":
                 for _ in range(int(rng.integers(1, 4))):
                     owner = int(rng.choice(wallet_idx))
-                    total = rng.uniform(120, 400)
-                    parts = int(rng.integers(15, 40))
+                    total = rng.uniform(*cfg.get("split_total_usd", [120, 400]))
+                    parts = int(rng.integers(*cfg.get("split_parts", [15, 40])))
                     usd = np.round(total / parts * rng.uniform(0.8, 1.2, parts), 2)
-                    ts = d * 86400 + int(rng.integers(8, 18)) * 3600 + np.cumsum(rng.integers(30, 180, parts))
+                    ts = d * 86400 + int(rng.integers(8, 18)) * 3600 + np.cumsum(rng.integers(*cfg.get("split_gap_seconds", [30, 180]), parts))
                     rows.append((np.full(parts, owner), np.full(parts, a), np.full(parts, TYPE_CASH_IN), usd, ts, k,
                                  np.full(parts, batch_no), np.full(parts, usd.sum())))
                     batch_no += 1
             else:
-                for _ in range(int(rng.integers(4, 13))):
+                for _ in range(int(rng.integers(*cfg.get("circular_rounds", [4, 13])))):
                     p = int(rng.choice(puppets))
                     usd = round(float(rng.uniform(20, 80)), 2)
                     t_in = d * 86400 + int(rng.integers(8, 18)) * 3600 + int(rng.integers(0, 3000))
-                    t_out = t_in + int(rng.integers(300, 2400))
+                    t_out = t_in + int(rng.integers(*cfg.get("circular_delay_seconds", [300, 2400])))
                     rows.append((np.array([p, p]), np.array([a, a]), np.array([TYPE_CASH_IN, TYPE_CASH_OUT]), np.array([usd, usd]),
                                  np.array([t_in, t_out]), k, np.full(2, -1), np.zeros(2)))
     ctx.meta["commission"] = meta

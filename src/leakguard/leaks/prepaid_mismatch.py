@@ -8,7 +8,7 @@ def inject(ctx, subs, deds, skip: set):
     cfg = ctx.cfg["leaks"]["prepaid_mismatch"]
     rng = ctx.rng("leak_prepaid")
     counts = deds["_sub_idx"].value_counts()
-    pool = np.sort(np.array([s for s in counts.index[counts >= 8] if int(s) not in skip]))
+    pool = np.sort(np.array([s for s in counts.index[counts >= 8] if cfg.get("allow_same_subscriber") or int(s) not in skip]))
     n = n_from_rate(cfg["sub_rate"], int(subs["_prepaid"].sum()))
     chosen = rng.choice(pool, min(n, len(pool)), replace=False)
     by_sub = deds.groupby("_sub_idx").indices
@@ -23,7 +23,7 @@ def inject(ctx, subs, deds, skip: set):
         hi = min(ctx.days - 1, lo + rng.integers(w0, w1 + 1) - 1)
         sel = rows[(day[rows] >= lo) & (day[rows] <= hi)]
         under = rng.random() < cfg["under_deduction_share"]
-        factor = rng.uniform(0.5, 0.9) if under else rng.uniform(1.1, 1.4)
+        factor = rng.uniform(*cfg.get("under_factor", [0.5, 0.9])) if under else rng.uniform(*cfg.get("over_factor", [1.1, 1.4]))
         amt[sel] = round_money(amt[sel] * factor, lrd[sel])
         got = from_local(amt[sel], lrd[sel], fx[sel])
         loss = np.abs(rated[sel] - got).sum()

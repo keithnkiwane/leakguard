@@ -32,6 +32,8 @@ def build_ledgers(ctx, txns, agents):
     # --- bank side (one deposit per top-up) with normal timing / fx noise
     lrd = (agents["settlement_currency"].to_numpy() == "LRD")[tup["agent"].to_numpy()]
     vday = tup["day"].to_numpy() + (rng.random(len(tup)) < nz["bank_t_plus_1_rate"]).astype(int)
+    if nz.get("bank_t_plus_2_rate", 0) > 0:                     # hard mode: some deposits land two days late
+        vday = vday + (rng.random(len(tup)) < nz["bank_t_plus_2_rate"]).astype(int)
     jitter = 1 + rng.uniform(-nz["bank_fx_jitter"], nz["bank_fx_jitter"], len(tup))
     amount = np.where(lrd, np.round(tup["usd"].to_numpy() * ctx.fx[vday] * jitter, 2), tup["usd"].to_numpy())
     drop, factor = float_mismatch.inject(ctx, tup, None)
@@ -42,7 +44,16 @@ def build_ledgers(ctx, txns, agents):
         "value_date": ctx.ts(vday * 86400), "ref_id": ref, "agent_id": tup["agent_id"].to_numpy(),
         "amount": amount, "currency": np.where(lrd, "LRD", "USD"),
         "bank_account": np.where(lrd, "TRUST-LRD-01", "TRUST-USD-01"),
-    })[~drop].sort_values("value_date", kind="stable").reset_index(drop=True)
+    })[~drop]
+    if nz.get("bank_split_rate", 0) > 0:                         # hard mode: a deposit arrives in two parts, the 2nd 2-4 days later
+        pick = rng.random(len(bank)) < nz["bank_split_rate"]
+        first = np.round(bank["amount"].to_numpy() * rng.uniform(0.3, 0.8, len(bank)), 2)
+        second = bank[pick].copy()
+        second["amount"] = np.round(bank["amount"].to_numpy()[pick] - first[pick], 2)
+        second["value_date"] = second["value_date"].to_numpy() + (rng.integers(2, 5, pick.sum()) * 86400).astype("timedelta64[s]")
+        bank.loc[pick, "amount"] = first[pick]
+        bank = pd.concat([bank, second], ignore_index=True)
+    bank = bank.sort_values("value_date", kind="stable").reset_index(drop=True)
     bank.insert(0, "bank_txn_id", make_ids("BK", len(bank)))
 
     # --- e-money float ledger
