@@ -1,0 +1,49 @@
+# HOLDOUT evaluation dataset (SYNTHETIC). Written after the Phase 4b detector freeze (commit ec59313) and before
+# any holdout result was seen. New seed; leak parameters deliberately differ from hard.toml (the dev set) while
+# staying in realistic ranges. Evaluated once; detectors are not changed after seeing these results.
+[general]
+seed = 90517
+
+[noise]
+cdr_duplicate_rate = 0.015
+late_cdr_rate = 0.05
+late_billing_rate = 0.07
+null_b_number_rate = 0.015
+null_fx_rate = 0.12
+duplicate_payment_rate = 0.012
+duplicate_momo_rate = 0.012
+heavy_user_rate = 0.015          # more call-centre style lines
+busy_agent_rate = 0.15
+bank_t_plus_1_rate = 0.25
+bank_t_plus_2_rate = 0.06
+bank_split_rate = 0.04
+bank_fx_jitter = 0.006
+bank_null_ref_rate = 0.04
+
+[leaks.unbilled]
+min_drop_fraction = 0.08
+
+[leaks.misrating]
+rate_factor = [0.96, 0.99]       # 1%-4% under-rated rate-table errors
+record_share = 0.6
+
+[leaks.prepaid_mismatch]
+under_factor = [0.95, 0.99]
+over_factor = [1.01, 1.05]
+allow_same_subscriber = true
+
+[leaks.interconnect_bypass]
+calls_per_day = [35, 120]        # a little busier than dev, still far below default
+call_seconds = [20, 180]         # longer calls than dev
+active_days = [5, 25]            # shorter campaigns
+unique_share = 0.7
+
+[leaks.float_mismatch]
+gap_fraction = [0.02, 0.15]
+
+[leaks.commission_abuse]
+split_parts = [5, 12]            # fewer parts ...
+split_gap_seconds = [600, 2400]  # ... spread wider (10-40 min apart; some batches run into the evening)
+split_total_usd = [40, 150]
+circular_rounds = [2, 5]
+circular_delay_seconds = [900, 10800]   # cash-out 15 min to 3 h later
