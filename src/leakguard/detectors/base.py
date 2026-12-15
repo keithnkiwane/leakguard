@@ -16,22 +16,27 @@ class Params:
     unbilled_min_share: float = 0.25  # ... and at least this share of its CDRs to be flagged
     rate_tolerance: float = 0.01      # misrating: applied rate differs from plan rate by more than 1%
     deduction_tolerance: float = 0.02  # prepaid: deduction differs from billed amount by more than 2%
-    simbox_min_calls_per_day: int = 100
-    simbox_max_avg_seconds: float = 45.0
-    simbox_min_unique_ratio: float = 0.8   # unique called numbers / calls
+    # SIM-box: a SIM-day is scored on 4 behavioural signals; volume alone is never enough (call centres have volume)
+    simbox_min_calls_per_day: int = 20     # gate: outgoing voice calls on the day
+    simbox_min_unique_ratio: float = 0.5   # signal 1: distinct called numbers / calls
+    simbox_min_distinct: int = 15          # signal 2: distinct called numbers on the day (call centres reuse a few)
+    simbox_min_night_share: float = 0.15   # signal 3: share of calls 00:00-05:59 (boxes run 24/7; people sleep)
+    simbox_min_voice_share: float = 0.9    # signal 4: voice share of all events (boxes send no SMS, use no data)
+    simbox_min_score: int = 3              # signals needed for a suspicious day
     simbox_min_days: int = 3
     lost_usd_per_min: float = 0.08    # unpaid international termination fee per bypassed minute (business assumption)
     float_lag_days: int = 3           # top-ups newer than this may still be settling at the bank
     float_tolerance: float = 0.02     # bank amount within 2% of the ledger amount = matched (fx / rounding noise)
-    split_min_txns: int = 10          # cash-ins by one wallet at one agent on one day
-    split_max_hours: float = 3.0
+    split_min_txns: int = 5           # cash-ins by one wallet at one agent within one day (24h, not a short burst)
+    split_min_excess_usd: float = 0.01  # commission paid minus commission on the unsplit total: any farming counts
+    split_min_batches: int = 2        # an agent needs repeated split batches (one-offs happen)
     commission_rate: float = 0.005    # commission plan: rate, floor and cap (a known business rule)
     commission_min_usd: float = 0.05
     commission_max_usd: float = 1.00
-    circular_window_minutes: int = 60
-    circular_min_pairs_per_wallet: int = 3
+    circular_window_minutes: int = 720   # cash-out of the same amount within 12h
+    circular_min_pairs_per_wallet: int = 2
     circular_min_wallets: int = 2
-    circular_min_pairs_per_agent: int = 10
+    circular_min_pairs_per_agent: int = 6
 
 
 @dataclass

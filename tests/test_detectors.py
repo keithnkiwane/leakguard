@@ -138,14 +138,38 @@ def test_simbox_flags_short_unique_high_volume():
     assert f.evidence["summary"]["suspicious_days"] == 3
 
 
-def test_simbox_ignores_call_centre_long_calls_nulls_and_short_history():
+def test_simbox_ignores_call_centre_nulls_and_short_history():
     db = DB()
-    db.sub("CC"); add_calls(db, "CC", [3, 4, 5], 120, 10, unique=False)            # high volume, 3 numbers
-    db.sub("LONG"); add_calls(db, "LONG", [3, 4, 5], 120, 120, unique=True)        # unique but long calls
+    db.sub("CC"); add_calls(db, "CC", [3, 4, 5], 120, 10, unique=False)            # 24/7 voice-only volume, but 3 numbers
     db.sub("NUL"); add_calls(db, "NUL", [3, 4, 5], 120, 10, unique=True, null_b=True)   # no called numbers to judge
     db.sub("TWO"); add_calls(db, "TWO", [3, 4], 120, 10, unique=True)              # only 2 suspicious days
-    db.sub("LOW"); add_calls(db, "LOW", [3, 4, 5], 40, 10, unique=True)            # volume below threshold
+    db.sub("LOW"); add_calls(db, "LOW", [3, 4, 5], 15, 10, unique=True)            # volume below the gate
     assert run(db, interconnect_bypass) == []
+
+
+def test_simbox_low_volume_with_repeated_numbers_flagged_by_score():
+    db = DB()
+    n = 0
+    for d in (3, 4, 5, 6):
+        for i in range(30):                                         # 30 calls/day, 24/7, ~60% to new numbers, 90 s calls
+            b = 23177000000 + (n if i % 5 < 3 else i % 5)
+            db.cdr(f"S1-{n}", f"2026-06-{d:02d} {(i * 7) % 24:02d}:{i % 60:02d}:00", dur=90, b=b)
+            n += 1
+    f, = run(db, interconnect_bypass)
+    s = f.evidence["summary"]
+    assert s["suspicious_days"] == 4 and len(f.affected_ids) == 120 and s["avg_signal_score"] >= 3
+
+
+def test_simbox_outbound_telemarketing_line_not_flagged():
+    db = DB()
+    n = 0
+    for d in (3, 4, 5, 6):
+        for i in range(80):                                          # 80 unique numbers a day, but office hours only ...
+            db.cdr(f"TM-{n}", f"2026-06-{d:02d} {8 + i % 10:02d}:{i % 60:02d}:00", dur=40, b=23177000000 + n)
+            n += 1
+        for i in range(20):                                          # ... and normal SMS / data use
+            db.cdr(f"TMX-{d}-{i}", f"2026-06-{d:02d} 12:{i:02d}:00", ev="sms" if i % 2 else "data", b=None, mb=5.0)
+    assert run(db, interconnect_bypass) == []          # score 2 of 4 (unique ratio + distinct): below the bar
 
 
 # ---------------------------------------------------------------- float mismatch
@@ -191,11 +215,32 @@ def txn(db, tid, wallet, ts, typ="cash_in", agent="A1", usd=5.0, status="complet
 
 def test_split_transactions_flagged_with_loss_vs_unsplit():
     db = DB()
-    for i in range(12):
-        txn(db, f"T{i}", "W1", f"2026-06-05 10:{i:02d}:00")
+    for day in (5, 6):                                                      # the agent does it on two days
+        for i in range(12):
+            txn(db, f"T{day}-{i}", "W1", f"2026-06-0{day} 10:{i:02d}:00")
     f, = run(db, commission_abuse)
-    assert f.evidence["summary"]["pattern"] == "split_transactions" and len(f.affected_ids) == 12
-    assert f.estimated_loss_usd == pytest.approx(12 * 0.05 - 0.3)          # 0.6 paid, 0.5% of $60 = 0.30 earned
+    assert f.evidence["summary"]["pattern"] == "split_transactions" and len(f.affected_ids) == 24
+    assert f.estimated_loss_usd == pytest.approx(2 * (12 * 0.05 - 0.3))    # per day 0.6 paid, 0.5% of $60 = 0.30 earned
+
+
+def test_split_spread_over_hours_still_flagged_but_one_off_is_not():
+    db = DB()
+    for day in (5, 6):
+        for i in range(7):                                                  # 7 parts, 50 minutes apart
+            txn(db, f"T{day}-{i}", "W1", f"2026-06-0{day} {9 + i * 50 // 60:02d}:{i * 50 % 60:02d}:00", usd=6.0)
+    for i in range(7):                                                      # another agent: a single batch only
+        txn(db, f"U{i}", "W2", f"2026-06-05 1{i}:00:00", agent="A2", usd=6.0)
+    f, = run(db, commission_abuse)
+    assert f.evidence["summary"]["agent_id"] == "A1" and f.evidence["summary"]["batches"] == 2
+
+
+def test_busy_agent_with_regular_customers_not_flagged():
+    db = DB()
+    for day in range(1, 8):
+        for w in range(10):                                                 # 10 regulars, 3 cash-ins each per day
+            for k in range(3):
+                txn(db, f"T{day}-{w}-{k}", f"W{w}", f"2026-06-0{day} {9 + k * 3}:{w:02d}:00", usd=6.0)
+    assert run(db, commission_abuse) == []
 
 
 def test_busy_agent_with_many_customers_not_flagged():
@@ -207,12 +252,13 @@ def test_busy_agent_with_many_customers_not_flagged():
 
 def test_split_ignores_failed_and_duplicate_rows():
     db = DB()
-    for i in range(6):
-        txn(db, f"T{i}", "W1", f"2026-06-05 10:{i:02d}:00")
-        txn(db, f"T{i}", "W1", f"2026-06-05 10:{i:02d}:00")               # callback retry duplicate
-    for i in range(6, 12):
-        txn(db, f"T{i}", "W1", f"2026-06-05 10:{i:02d}:00", status="failed", comm=0.0)
-    assert run(db, commission_abuse) == []                                # only 6 distinct completed cash-ins
+    for day in (5, 6):
+        for i in range(4):
+            txn(db, f"T{day}-{i}", "W1", f"2026-06-0{day} 10:{i:02d}:00")
+            txn(db, f"T{day}-{i}", "W1", f"2026-06-0{day} 10:{i:02d}:00")   # callback retry duplicate
+        for i in range(4, 12):
+            txn(db, f"T{day}-{i}", "W1", f"2026-06-0{day} 10:{i:02d}:00", status="failed", comm=0.0)
+    assert run(db, commission_abuse) == []                                # only 4 distinct completed cash-ins a day
 
 
 def test_circular_self_dealing_flagged_but_single_round_trip_is_not():
@@ -228,12 +274,12 @@ def test_circular_self_dealing_flagged_but_single_round_trip_is_not():
     assert len(f.affected_ids) == 24 and f.estimated_loss_usd == pytest.approx(24 * 0.05)
 
 
-def test_cash_out_hours_later_is_not_circular():
+def test_cash_out_next_day_is_not_circular():
     db = DB()
     for w in ("P1", "P2"):
         for k in range(6):
             txn(db, f"I{w}{k}", w, f"2026-06-0{k + 1} 09:00:00", usd=40.0)
-            txn(db, f"O{w}{k}", w, f"2026-06-0{k + 1} 14:00:00", typ="cash_out", usd=40.0)
+            txn(db, f"O{w}{k}", w, f"2026-06-0{k + 2} 09:00:00", typ="cash_out", usd=40.0)   # 24h later: saving, not cycling
     assert run(db, commission_abuse) == []
 
 
