@@ -1,0 +1,46 @@
+# LeakGuard
+
+> **All data in this repository is SYNTHETIC.** "Mano Telecom" is a fictional African mobile operator. No real customer, company, transaction or network is involved.
+
+LeakGuard detects and helps recover **revenue leakage** at a prepaid-heavy mobile operator with mobile money.
+
+Design rule: **detection is deterministic** (reconciliation rules + statistics). An LLM only explains the root cause and drafts the fix ticket. It never decides what is a leak.
+
+## Status
+
+| Phase | What | State |
+|---|---|---|
+| 1 | Synthetic data + ground truth (6 injected leak types) | **done** |
+| 2 | Deterministic detectors + daily reconciliation | not started |
+| 3 | Agent layer, read-only MCP server, append-only audit log | not started |
+| 4 | Evals vs ground truth, baseline comparison, CI | not started |
+| 5 | FastAPI + Streamlit dashboard | not started |
+| 6 | Case-study README, Docker, polish | not started |
+
+Eval results, architecture diagram and the full case study arrive in Phase 6. Nothing in this README is a result yet.
+
+## Phase 1: generate the data
+
+```bash
+make setup     # venv + duckdb, pandas, pytest
+make data      # 50k subscribers x 90 days -> data/leakguard.duckdb + data/ground_truth.csv (~25 s)
+make test
+```
+
+`make sample` writes a small CSV sample (committed in `data/sample/`). Same seed + same config = identical output (tested).
+
+Docs: [data dictionary](docs/data_dictionary.md), [noise vs leaks](docs/noise_vs_leaks.md).
+
+## Layout
+
+```
+config/            default.toml (seed, volumes, noise and leak rates), small.toml (tests/sample)
+src/leakguard/
+  datagen/         Phase 1 generator (reference, subscribers, usage, rating, payments, momo, ledgers)
+  leaks/           one injector per leak type (Phase 2 detectors will mirror these names)
+  detectors/ recon/ llm/ agent/ mcp/ audit/ api/ dashboard/   placeholders for later phases
+tests/             pytest
+evals/             Phase 4
+data/              generated data (git-ignored) + sample/
+docs/
+```
