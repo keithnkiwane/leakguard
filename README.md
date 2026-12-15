@@ -13,11 +13,11 @@ Design rule: **detection is deterministic** (reconciliation rules + statistics).
 | 1 | Synthetic data + ground truth (6 injected leak types) | **done** |
 | 2 | Deterministic detectors + daily reconciliation | **done** ([docs/detectors.md](docs/detectors.md)) |
 | 3 | Agent layer, read-only MCP server, append-only audit log | **done** ([docs/agent.md](docs/agent.md)) |
-| 4 | Evals vs ground truth, baseline comparison, CI | not started |
+| 4 | Evals vs ground truth, baseline comparison, CI | **done** ([evals/results.md](evals/results.md), [evals/README.md](evals/README.md)) |
 | 5 | FastAPI + Streamlit dashboard | not started |
 | 6 | Case-study README, Docker, polish | not started |
 
-Eval results, architecture diagram and the full case study arrive in Phase 6. Nothing in this README is a result yet.
+Eval results (default and hard SYNTHETIC datasets): [evals/results.md](evals/results.md). The architecture diagram and full case study arrive in Phase 6.
 
 ## Phase 1: generate the data
 
@@ -26,6 +26,8 @@ make setup     # venv + duckdb, pandas, pytest
 make data      # 50k subscribers x 90 days -> data/leakguard.duckdb + data/ground_truth.csv (~25 s)
 make detect    # Phase 2: reconciliation + 6 detectors -> findings table, findings.json, recon_summary.md
 make agent     # Phase 3: draft fix tickets (mock LLM, offline) + audit log -> data/agent/
+make hard      # Phase 4: hard dataset -> data/hard/ (+ detectors)
+make eval      # Phase 4: score default + hard -> evals/results.md, evals/recall_chart.svg
 make test
 ```
 

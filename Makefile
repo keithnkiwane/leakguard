@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
-export PYTHONPATH := src
+export PYTHONPATH := src:.
 
-.PHONY: setup data sample detect agent test clean
+.PHONY: setup data sample detect agent hard eval test clean
 
 setup:            ## create venv and install dependencies
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -17,6 +17,13 @@ detect:           ## run reconciliation + all detectors on data/leakguard.duckdb
 
 agent:            ## draft tickets for all findings with the offline mock LLM
 	$(PY) -m leakguard.agent run
+
+hard:             ## hard dataset (subtle, overlapping leaks) -> data/hard/, then detectors
+	$(PY) -m leakguard.datagen --config config/hard.toml --out data/hard
+	$(PY) -m leakguard.detectors --db data/hard/leakguard.duckdb --out data/hard
+
+eval:             ## score detectors + agent on default and hard -> evals/results.md
+	$(PY) -m evals.run --dataset default=data --dataset hard=data/hard
 
 test:
 	$(PY) -m pytest -q
