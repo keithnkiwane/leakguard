@@ -6,16 +6,39 @@
 - default: config/default.toml (clear leaks, normal noise)
 - hard: config/hard.toml (subtle and overlapping leaks, more noise; see the comments in that file)
 
-Detectors were built against the default data only. The hard config was written to be harder, then scored once;
-detectors were not tuned on hard ground truth.
+- holdout: config/holdout.toml (new seed, leak parameters different from hard; see Phase 4b below)
+
+## Phase 4b method: dev / holdout split
+
+1. Phase 4: detectors were built on the default data only; hard was written to be harder and scored once.
+2. Phase 4b treats **hard as the DEV set**. Only the SIM-box and commission detectors were changed, using general
+   behavioural signals; dev ground truth was used only for per-leak-type aggregate scores (and split vs circular
+   recall), never record by record.
+   - SIM-box: score-based. A SIM-day with >= 20 outgoing calls gets a point each for unique-number ratio >= 0.5,
+     >= 15 distinct numbers, >= 15% night calls (00:00-05:59) and voice >= 90% of events; 3 of 4 points on >= 3 days.
+     Call centres (few numbers) and outbound telemarketing (office hours, normal SMS/data) score <= 2.
+   - Commission: split batches use the whole day (no 3 h burst cap), need >= 5 cash-ins by one wallet at one agent
+     that earn more commission than one cash-in of the total (structuring under the commission floor), and >= 2 batches
+     per agent. Circular round trips: same amount back out within 12 h, >= 2 per wallet, >= 2 wallets, >= 6 per agent.
+   - Dev iterations (aggregate dev scores): a "80% of parts below the floor break-even" rule (commission recall 30% of
+     split records), then "excess commission >= 0.10 USD" (24%), then ">= 0.01 USD" (45%), which was kept.
+3. **Detector code frozen at commit ec59313.** Then config/holdout.toml was written and committed (before generating
+   it), generated, and scored once. Detectors were not changed after seeing holdout results.
+4. The v1 detectors are kept in evals/legacy only to print the before/after table.
+
+Not used (no such field in the data): incoming calls, cell/location id, A-number origin. Adding incoming calls to the
+generator would be the next realistic SIM-box signal. Commission windows are calendar days, not a rolling 24 h; a
+batch that runs past midnight is split in two. No A->B->C->A wallet-cycle detection (the generator has no P2P
+cycles), and no agent-vs-peer baseline yet.
 
 ## Run
 
     PYTHONPATH=src:. .venv/bin/python -m leakguard.datagen --config config/hard.toml --out data/hard
     PYTHONPATH=src:. .venv/bin/python -m leakguard.detectors --db data/hard/leakguard.duckdb --out data/hard
-    PYTHONPATH=src:. .venv/bin/python -m evals.run --dataset default=data --dataset hard=data/hard
+    PYTHONPATH=src:. .venv/bin/python -m leakguard.datagen --config config/holdout.toml --out data/holdout
+    PYTHONPATH=src:. .venv/bin/python -m evals.run --dataset default=data --dataset hard_dev=data/hard --dataset holdout=data/holdout
 
-Writes evals/results.md, evals/results.json and evals/recall_chart.svg (plain-Python SVG).
+Writes evals/results.md, evals/results.json, evals/recall_chart.svg and evals/before_after_chart.svg (plain-Python SVG).
 Options: --agent-top N --agent-random N (default 200 + 200), --judge PROVIDER (default mock), --out DIR.
 
 ## Detector metrics (per leak type, record level)

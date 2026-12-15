@@ -5,6 +5,27 @@ Metric definitions: [evals/README.md](README.md). Record-level: one unit = one a
 
 ![Recall chart](recall_chart.svg)
 
+![Before/after chart](before_after_chart.svg)
+
+## Phase 4b before/after: SIM-box and commission detectors
+
+v1 = Phase 4 detectors (evals/legacy, commit ebac7bb). v2 = Phase 4b detectors, frozen at commit ec59313 and tuned on the hard (dev) set only. Holdout was generated after the freeze and scored once.
+
+| Dataset | Leak type | Version | Findings | Precision | Recall | FPR | Caught true loss |
+|---|---|---|---|---|---|---|---|
+| default | interconnect_bypass | v1 | 20 | 100.0% | 100.0% | 0.001% | 100.0% |
+| default | interconnect_bypass | v2 | 20 | 99.9% | 100.0% | 0.004% | 100.0% |
+| default | commission_abuse | v1 | 27 | 100.0% | 100.0% | 0.000% | 100.0% |
+| default | commission_abuse | v2 | 34 | 100.0% | 99.3% | 0.000% | 99.7% |
+| hard_dev | interconnect_bypass | v1 | 0 | n/a | 0.0% | 0.000% | 0.0% |
+| hard_dev | interconnect_bypass | v2 | 20 | 99.3% | 100.0% | 0.007% | 100.0% |
+| hard_dev | commission_abuse | v1 | 23 | 100.0% | 37.7% | 0.000% | 23.4% |
+| hard_dev | commission_abuse | v2 | 27 | 100.0% | 51.0% | 0.000% | 92.0% |
+| holdout | interconnect_bypass | v1 | 0 | n/a | 0.0% | 0.000% | 0.0% |
+| holdout | interconnect_bypass | v2 | 20 | 99.7% | 100.0% | 0.002% | 100.0% |
+| holdout | commission_abuse | v1 | 7 | 100.0% | 3.2% | 0.000% | 13.2% |
+| holdout | commission_abuse | v2 | 27 | 100.0% | 54.8% | 0.000% | 95.0% |
+
 ## Dataset: default
 
 | Leak type | System | Findings | Precision | Recall | FPR | Est. loss of TP findings / true loss | Caught true loss | True loss (USD) |
@@ -12,7 +33,7 @@ Metric definitions: [evals/README.md](README.md). Record-level: one unit = one a
 | unbilled_usage | Baseline | 113 | 53.0% | 100.0% | 0.620% | 100.0% | 100.0% | 1,749.59 |
 | unbilled_usage | LeakGuard | 18 | 100.0% | 100.0% | 0.000% | 100.0% | 100.0% | 1,749.59 |
 | interconnect_bypass | Baseline | 20 | 99.9% | 100.0% | 0.004% | 100.4% | 100.0% | 2,930.33 |
-| interconnect_bypass | LeakGuard | 20 | 100.0% | 100.0% | 0.001% | 100.0% | 100.0% | 2,930.33 |
+| interconnect_bypass | LeakGuard | 20 | 99.9% | 100.0% | 0.004% | 100.4% | 100.0% | 2,930.33 |
 | misrating | Baseline | 20737 | 27.2% | 96.3% | 3.218% | 102.3% | 95.7% | 875.33 |
 | misrating | LeakGuard | 1500 | 100.0% | 100.0% | 0.000% | 100.0% | 100.0% | 875.33 |
 | prepaid_mismatch | Baseline | 9496 | 30.8% | 100.0% | 0.880% | 111.9% | 100.0% | 260.89 |
@@ -20,7 +41,7 @@ Metric definitions: [evals/README.md](README.md). Record-level: one unit = one a
 | float_mismatch | Baseline | 84 | 73.8% | 89.9% | 0.654% | 99.4% | 99.4% | 3,177.01 |
 | float_mismatch | LeakGuard | 69 | 100.0% | 100.0% | 0.000% | 100.0% | 100.0% | 3,177.01 |
 | commission_abuse | Baseline | 33 | 93.1% | 88.9% | 0.299% | 143.8% | 94.6% | 760.79 |
-| commission_abuse | LeakGuard | 27 | 100.0% | 100.0% | 0.000% | 100.0% | 100.0% | 760.79 |
+| commission_abuse | LeakGuard | 34 | 100.0% | 99.3% | 0.000% | 101.2% | 99.7% | 760.79 |
 
 Caught true loss, all types: baseline 99.0%, LeakGuard 100.0% (of 9,753.95 USD).
 
@@ -28,24 +49,24 @@ Caught true loss, all types: baseline 99.0%, LeakGuard 100.0% (of 9,753.95 USD).
 
 | Leak type | Tickets | Matched a real incident | Root cause correct (rubric) | Actionable (rubric) | Judge: root cause | Judge: actionable |
 |---|---|---|---|---|---|---|
-| commission_abuse | 27 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| commission_abuse | 28 | 100.0% | 96.4% | 100.0% | 96.4% | 100.0% |
 | float_mismatch | 67 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | interconnect_bypass | 20 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| misrating | 185 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| prepaid_mismatch | 83 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| misrating | 191 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| prepaid_mismatch | 76 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | unbilled_usage | 18 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| ALL | 400 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| ALL | 400 | 100.0% | 99.8% | 100.0% | 99.8% | 100.0% |
 
-Judge: mock/mock-template-v1; agreement with the root-cause rubric 100.0%. Runtime (s): {'detectors': 4.7, 'baseline': 2.9, 'agent_eval': 24.0}.
+Judge: mock/mock-template-v1; agreement with the root-cause rubric 100.0%. Runtime (s): {'detectors': 4.9, 'baseline': 2.9, 'agent_eval': 23.1}.
 
-## Dataset: hard
+## Dataset: hard_dev
 
 | Leak type | System | Findings | Precision | Recall | FPR | Est. loss of TP findings / true loss | Caught true loss | True loss (USD) |
 |---|---|---|---|---|---|---|---|---|
 | unbilled_usage | Baseline | 140 | 44.6% | 100.0% | 0.769% | 100.0% | 100.0% | 1,858.22 |
 | unbilled_usage | LeakGuard | 15 | 100.0% | 95.3% | 0.000% | 95.0% | 95.0% | 1,858.22 |
 | interconnect_bypass | Baseline | 21 | 99.2% | 97.0% | 0.008% | 98.2% | 97.0% | 2,661.25 |
-| interconnect_bypass | LeakGuard | 0 | n/a | 0.0% | 0.000% | 0.0% | 0.0% | 2,661.25 |
+| interconnect_bypass | LeakGuard | 20 | 99.3% | 100.0% | 0.007% | 101.1% | 100.0% | 2,661.25 |
 | misrating | Baseline | 20036 | 0.6% | 3.6% | 3.787% | 45.0% | 3.5% | 32.75 |
 | misrating | LeakGuard | 1186 | 100.0% | 78.4% | 0.000% | 91.3% | 91.3% | 32.75 |
 | prepaid_mismatch | Baseline | 10491 | 0.5% | 2.5% | 1.449% | 36.2% | 2.8% | 19.50 |
@@ -53,20 +74,54 @@ Judge: mock/mock-template-v1; agreement with the root-cause rubric 100.0%. Runti
 | float_mismatch | Baseline | 141 | 29.8% | 60.9% | 2.914% | 98.0% | 98.0% | 2,895.46 |
 | float_mismatch | LeakGuard | 75 | 88.0% | 95.7% | 0.265% | 99.8% | 99.9% | 2,895.46 |
 | commission_abuse | Baseline | 40 | 77.4% | 48.7% | 0.230% | 100.8% | 24.9% | 170.31 |
-| commission_abuse | LeakGuard | 23 | 100.0% | 37.7% | 0.000% | 23.7% | 23.4% | 170.31 |
+| commission_abuse | LeakGuard | 27 | 100.0% | 51.0% | 0.000% | 98.8% | 92.0% | 170.31 |
 
-Caught true loss, all types: baseline 95.9%, LeakGuard 62.1% (of 7,637.49 USD).
+Caught true loss, all types: baseline 95.9%, LeakGuard 98.5% (of 7,637.49 USD).
 
 ### Agent (400 findings: top by loss + seeded random sample; mock LLM)
 
 | Leak type | Tickets | Matched a real incident | Root cause correct (rubric) | Actionable (rubric) | Judge: root cause | Judge: actionable |
 |---|---|---|---|---|---|---|
-| commission_abuse | 21 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| commission_abuse | 27 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | float_mismatch | 75 | 88.0% | 88.0% | 100.0% | 88.0% | 100.0% |
-| misrating | 195 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
-| prepaid_mismatch | 94 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| interconnect_bypass | 20 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| misrating | 183 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| prepaid_mismatch | 80 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | unbilled_usage | 15 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | ALL | 400 | 97.8% | 97.8% | 100.0% | 97.8% | 100.0% |
 
-Judge: mock/mock-template-v1; agreement with the root-cause rubric 100.0%. Runtime (s): {'detectors': 4.5, 'baseline': 3.0, 'agent_eval': 22.6}.
+Judge: mock/mock-template-v1; agreement with the root-cause rubric 100.0%. Runtime (s): {'detectors': 4.9, 'baseline': 3.0, 'agent_eval': 22.3}.
+
+## Dataset: holdout
+
+| Leak type | System | Findings | Precision | Recall | FPR | Est. loss of TP findings / true loss | Caught true loss | True loss (USD) |
+|---|---|---|---|---|---|---|---|---|
+| unbilled_usage | Baseline | 136 | 37.3% | 100.0% | 0.740% | 100.0% | 100.0% | 1,444.59 |
+| unbilled_usage | LeakGuard | 11 | 100.0% | 88.4% | 0.000% | 88.6% | 88.6% | 1,444.59 |
+| interconnect_bypass | Baseline | 22 | 99.5% | 100.0% | 0.004% | 100.4% | 100.0% | 3,332.26 |
+| interconnect_bypass | LeakGuard | 20 | 99.7% | 100.0% | 0.002% | 100.4% | 100.0% | 3,332.26 |
+| misrating | Baseline | 20170 | 0.8% | 4.4% | 3.814% | 75.8% | 4.3% | 52.94 |
+| misrating | LeakGuard | 1499 | 100.0% | 99.7% | 0.000% | 99.9% | 99.9% | 52.94 |
+| prepaid_mismatch | Baseline | 10292 | 0.3% | 1.1% | 1.421% | 19.5% | 1.0% | 29.98 |
+| prepaid_mismatch | LeakGuard | 671 | 100.0% | 70.7% | 0.000% | 84.7% | 85.3% | 29.98 |
+| float_mismatch | Baseline | 170 | 32.4% | 78.6% | 3.365% | 98.5% | 98.4% | 2,218.14 |
+| float_mismatch | LeakGuard | 72 | 97.2% | 100.0% | 0.059% | 100.1% | 100.0% | 2,218.14 |
+| commission_abuse | Baseline | 38 | 52.6% | 15.3% | 0.188% | 37.7% | 34.7% | 217.56 |
+| commission_abuse | LeakGuard | 27 | 100.0% | 54.8% | 0.000% | 99.9% | 95.0% | 217.56 |
+
+Caught true loss, all types: baseline 96.5%, LeakGuard 97.5% (of 7,295.47 USD).
+
+### Agent (400 findings: top by loss + seeded random sample; mock LLM)
+
+| Leak type | Tickets | Matched a real incident | Root cause correct (rubric) | Actionable (rubric) | Judge: root cause | Judge: actionable |
+|---|---|---|---|---|---|---|
+| commission_abuse | 27 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| float_mismatch | 72 | 97.2% | 97.2% | 100.0% | 97.2% | 100.0% |
+| interconnect_bypass | 20 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| misrating | 178 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| prepaid_mismatch | 92 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| unbilled_usage | 11 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| ALL | 400 | 99.5% | 99.5% | 100.0% | 99.5% | 100.0% |
+
+Judge: mock/mock-template-v1; agreement with the root-cause rubric 100.0%. Runtime (s): {'detectors': 5.6, 'baseline': 3.4, 'agent_eval': 23.2}.
 

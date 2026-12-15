@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 export PYTHONPATH := src:.
 
-.PHONY: setup data sample detect agent hard eval test clean
+.PHONY: setup data sample detect agent hard holdout eval test clean
 
 setup:            ## create venv and install dependencies
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -22,8 +22,11 @@ hard:             ## hard dataset (subtle, overlapping leaks) -> data/hard/, the
 	$(PY) -m leakguard.datagen --config config/hard.toml --out data/hard
 	$(PY) -m leakguard.detectors --db data/hard/leakguard.duckdb --out data/hard
 
+holdout:          ## holdout dataset (generated after the Phase 4b detector freeze) -> data/holdout/
+	$(PY) -m leakguard.datagen --config config/holdout.toml --out data/holdout
+
 eval:             ## score detectors + agent on default and hard -> evals/results.md
-	$(PY) -m evals.run --dataset default=data --dataset hard=data/hard
+	$(PY) -m evals.run --dataset default=data --dataset hard_dev=data/hard --dataset holdout=data/holdout
 
 test:
 	$(PY) -m pytest -q
