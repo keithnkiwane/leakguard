@@ -1,5 +1,7 @@
-# Phase 1 needs only duckdb, pandas (brings numpy) and pytest.
+# duckdb, pandas (brings numpy), pytest: data, detectors, evals. fastapi, uvicorn, streamlit: Phase 5 API + dashboard.
 duckdb>=1.0
 pandas>=2.2
 pytest>=8.0
-# Later phases (not installed yet): fastapi, uvicorn, streamlit
+fastapi>=0.110
+uvicorn>=0.29
+streamlit>=1.50

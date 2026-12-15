@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 export PYTHONPATH := src:.
 
-.PHONY: setup data sample detect agent hard holdout eval test clean
+.PHONY: setup data sample detect agent hard holdout eval api dashboard test clean
 
 setup:            ## create venv and install dependencies
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -27,6 +27,12 @@ holdout:          ## holdout dataset (generated after the Phase 4b detector free
 
 eval:             ## score detectors + agent on default and hard -> evals/results.md
 	$(PY) -m evals.run --dataset default=data --dataset hard_dev=data/hard --dataset holdout=data/holdout
+
+api:              ## Phase 5: REST API on :8000 (docs at /docs). Set LEAKGUARD_API_KEY to enable POST /approve
+	$(PY) -m leakguard.api --port 8000
+
+dashboard:        ## Phase 5: Streamlit dashboard on :8501 (needs the API running)
+	$(PY) -m streamlit run src/leakguard/dashboard/app.py --server.port 8501
 
 test:
 	$(PY) -m pytest -q
