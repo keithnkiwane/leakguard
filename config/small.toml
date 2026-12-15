@@ -1,0 +1,18 @@
+# Small config used by tests and by the committed data/sample. SYNTHETIC DATA.
+[general]
+seed = 7
+subscribers = 600
+days = 21
+agents = 40
+
+[leaks.misrating]
+window_days = [3, 10]
+
+[leaks.prepaid_mismatch]
+window_days = [2, 6]
+
+[leaks.interconnect_bypass]
+active_days = [3, 8]
+
+[leaks.commission_abuse]
+active_days = [3, 6]

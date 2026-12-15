@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Large generated data stays out of git; only the small sample is committed.
+data/*
+!data/README.md
+!data/sample/
+data/sample/*.duckdb

@@ -1,0 +1,9 @@
+[project]
+name = "leakguard"
+version = "0.1.0"
+description = "Revenue-leakage detection for a FICTIONAL African mobile operator (synthetic data only)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

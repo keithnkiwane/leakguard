@@ -1,0 +1,75 @@
+# LeakGuard Phase 1 - generator configuration.
+# ALL DATA PRODUCED FROM THIS CONFIG IS SYNTHETIC. "Mano Telecom" is a fictional operator.
+# Same seed + same config => byte-identical tables and ground truth.
+
+[general]
+seed = 20261215
+subscribers = 50000
+days = 90
+start_date = "2026-06-01"
+agents = 600
+switches = 5
+usd_lrd_base = 190.0        # LRD per USD at day 0
+usd_lrd_daily_vol = 0.002   # daily random-walk volatility of the rate
+
+[usage]
+cdrs_per_sub_day = 0.5
+prepaid_share = 0.85
+lrd_share_prepaid = 0.60    # share of prepaid subscribers who are billed in LRD
+wallet_share = 0.65         # share of subscribers with a mobile money wallet
+event_mix = [0.55, 0.20, 0.25]   # voice, sms, data
+momo_txns_per_wallet_day = 0.10
+
+[momo]
+commission_rate = 0.005     # agent commission on cash-in / cash-out ...
+commission_min_usd = 0.05   # ... with a per-transaction floor (this floor is what split abusers farm)
+commission_max_usd = 1.00
+cash_out_fee_rate = 0.01
+failed_txn_rate = 0.015
+
+# ---- NOISE: normal messiness that must NOT be reported as a leak (see docs/noise_vs_leaks.md)
+[noise]
+cdr_duplicate_rate = 0.005      # mediation re-emits a CDR; billing de-duplicates
+late_cdr_rate = 0.02            # CDR reaches mediation 1-3 days late (still billed)
+late_billing_rate = 0.03        # rating runs 1-3 days late (still billed)
+null_b_number_rate = 0.003      # voice/sms CDR with missing called number
+null_fx_rate = 0.05             # LRD billing row with missing fx_rate (join exchange_rates)
+null_bucket_rate = 0.01         # prepaid deduction with missing balance bucket
+duplicate_payment_rate = 0.003  # gateway retry writes the same payment twice
+duplicate_momo_rate = 0.002     # callback retry writes the same mobile money txn twice
+heavy_user_rate = 0.003         # call-centre style lines: many calls, few unique numbers
+busy_agent_rate = 0.10          # market agents with 4x the normal volume (legit high commission)
+bank_t_plus_1_rate = 0.15       # bank value date one day after the ledger date (timing, not a gap)
+bank_fx_jitter = 0.003          # LRD deposits converted at a slightly different rate (rounding)
+bank_null_ref_rate = 0.01       # bank narrative missing; amount/agent/date still match
+
+# ---- LEAKS: injected at known rates. Counts = max(1, round(rate * population)).
+[leaks.unbilled]                # population: mediation files
+file_drop_rate = 0.01
+min_drop_fraction = 0.6         # share of a hit file's CDRs that never reach billing (0.6-1.0)
+
+[leaks.misrating]               # population: subscribers
+sub_rate = 0.03
+window_days = [15, 60]
+
+[leaks.prepaid_mismatch]        # population: prepaid subscribers
+sub_rate = 0.02
+window_days = [3, 21]
+under_deduction_share = 0.75    # rest are over-deductions (customer overcharged)
+
+[leaks.interconnect_bypass]     # population: subscribers
+sim_rate = 0.0004
+calls_per_day = [150, 400]
+active_days = [7, 30]
+call_seconds = [4, 35]
+lost_usd_per_min = 0.08         # international termination fee not collected
+
+[leaks.float_mismatch]          # population: agent float top-ups
+topup_rate = 0.02
+short_share = 0.70              # rest are deposits that never reached the bank
+gap_fraction = [0.05, 0.40]
+
+[leaks.commission_abuse]        # population: agents
+split_agent_rate = 0.03
+circular_agent_rate = 0.015
+active_days = [8, 20]
