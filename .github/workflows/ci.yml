@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Generate SMALL synthetic data
+        run: python -m leakguard.datagen --config config/small.toml --out data/ci
+      - name: Detectors
+        run: python -m leakguard.detectors --db data/ci/leakguard.duckdb --out data/ci
+      - name: Tests
+        run: python -m pytest -q
+      - name: Evals on small data
+        run: python -m evals.run --dataset small=data/ci --agent-top 20 --agent-random 20 --out data/ci/evals
