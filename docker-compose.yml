@@ -1,0 +1,44 @@
+# LeakGuard demo stack (SYNTHETIC data, Mano Telecom is fictional).
+#   docker compose up --build
+# builds the image, generates the default dataset, runs detection and drafts tickets (service "pipeline"),
+# then starts the API (:8000, docs at /docs) and the dashboard (:8501).
+name: leakguard
+
+x-common: &common
+  build: .
+  image: leakguard:local
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - appdata:/app/data
+
+services:
+  pipeline:
+    <<: *common
+    command: ["all"]
+
+  api:
+    <<: *common
+    command: ["api"]
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    environment:
+      LEAKGUARD_DB: data/leakguard.duckdb
+      LEAKGUARD_STATE: data/agent
+    ports:
+      - "8000:8000"
+
+  dashboard:
+    <<: *common
+    command: ["dashboard"]
+    depends_on:
+      - api
+    environment:
+      LEAKGUARD_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+
+volumes:
+  appdata:
