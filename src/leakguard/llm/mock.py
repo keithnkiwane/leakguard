@@ -1,5 +1,6 @@
 """Deterministic offline provider: fills plain-English templates from the facts in the prompt. Same input -> same output."""
 import json
+import re
 
 from .base import LLMResult
 
@@ -23,8 +24,13 @@ def draft_from_context(ctx: dict) -> dict:
                  f"Charge or bill the recovered usage where policy allows (about {loss:.2f} USD at plan rates).",
                  "Add a daily control: every mediation file must have a matching billing load count."]
     elif lt == "misrating":
-        title = f"Subscriber {s.get('sub_id')} rated on the wrong plan"
+        same_plan = s.get("plan_expected") in s.get("plan_applied", [])
+        title = (f"Subscriber {s.get('sub_id')} rated at the wrong rate on its own plan" if same_plan
+                 else f"Subscriber {s.get('sub_id')} rated on the wrong plan")
         cause = (f"{s.get('records')} usage records for subscriber {s.get('sub_id')} between {s.get('first_day')} and {s.get('last_day')} "
+                 f"were rated on the correct plan ({s.get('plan_expected')}) but at a rate that differs from that plan's rate card. "
+                 "This points to a rate-table error in the rating engine for this plan, not to random errors. "
+                 f"Result: {s.get('direction')}.") if same_plan else (f"{s.get('records')} usage records for subscriber {s.get('sub_id')} between {s.get('first_day')} and {s.get('last_day')} "
                  f"were rated on {', '.join(s.get('plan_applied', []))} although the customer is on {s.get('plan_expected')}. "
                  "The applied rates match another tariff exactly, which points to a plan change that billing did not pick up "
                  f"(or a stale product mapping), not to random errors. Result: {s.get('direction')}.")
@@ -77,6 +83,21 @@ def draft_from_context(ctx: dict) -> dict:
     return {"title": title, "root_cause": cause, "steps": steps}
 
 
+def _tokens(text: str) -> set:
+    return {w for w in re.findall(r"[a-z0-9_.-]+", text.lower()) if len(w) >= 4 or any(c.isdigit() for c in w)}
+
+
+def judge_from_context(ctx: dict) -> dict:
+    """Offline stand-in for an LLM judge: share of the ground-truth note's key tokens that the ticket repeats."""
+    t = ctx["ticket"]
+    notes = _tokens(ctx["ground_truth_notes"])
+    said = _tokens(f"{t['title']} {t['root_cause']}")
+    overlap = len(notes & said) / max(len(notes), 1)
+    steps = json.loads(t["steps_json"]) if isinstance(t["steps_json"], str) else t["steps_json"]
+    return {"root_cause_correct": overlap >= 0.3, "actionable": len(steps) >= 3 and bool(t.get("owner_team")),
+            "reason": f"token overlap with known cause {overlap:.2f}"}
+
+
 class MockProvider:
     name = "mock"
 
@@ -84,5 +105,7 @@ class MockProvider:
         self.model = model or "mock-template-v1"
 
     def complete(self, system: str, user: str) -> LLMResult:
+        if "JUDGE_JSON:" in user:
+            return LLMResult(json.dumps(judge_from_context(json.loads(user.split("JUDGE_JSON:", 1)[1])), sort_keys=True), self.name, self.model)
         ctx = json.loads(user.split("CONTEXT_JSON:", 1)[1])
         return LLMResult(json.dumps(draft_from_context(ctx), sort_keys=True), self.name, self.model)
