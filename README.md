@@ -1,5 +1,7 @@
 # LeakGuard: revenue-leakage detection and recovery for a mobile operator
 
+**Live demo (read-only, static snapshot):** https://leakguard-demo-keith-442e.vercel.app
+
 > **All data in this repository is SYNTHETIC.** "Mano Telecom" is a fictional African mobile operator. No real customer, company, transaction or network is involved.
 
 LeakGuard finds money that a telecom operator earned but did not collect, explains why, drafts a fix ticket, and lets a human approve or reject it. Detection is **deterministic** (reconciliation and rules). The LLM only writes the explanation and the ticket; it never decides what is a leak.
