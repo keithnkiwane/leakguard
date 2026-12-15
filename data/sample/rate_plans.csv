@@ -1,0 +1,16 @@
+plan_id,plan_name,sub_type,event_type,unit,rate_usd,effective_from
+PP_BASIC,Prepaid Basic,prepaid,voice,minute,0.06,2026-06-01
+PP_BASIC,Prepaid Basic,prepaid,sms,sms,0.02,2026-06-01
+PP_BASIC,Prepaid Basic,prepaid,data,mb,0.006,2026-06-01
+PP_PLUS,Prepaid Plus,prepaid,voice,minute,0.045,2026-06-01
+PP_PLUS,Prepaid Plus,prepaid,sms,sms,0.015,2026-06-01
+PP_PLUS,Prepaid Plus,prepaid,data,mb,0.0045,2026-06-01
+PP_DATA,Prepaid Data,prepaid,voice,minute,0.07,2026-06-01
+PP_DATA,Prepaid Data,prepaid,sms,sms,0.025,2026-06-01
+PP_DATA,Prepaid Data,prepaid,data,mb,0.003,2026-06-01
+PO_STD,Postpaid Standard,postpaid,voice,minute,0.04,2026-06-01
+PO_STD,Postpaid Standard,postpaid,sms,sms,0.012,2026-06-01
+PO_STD,Postpaid Standard,postpaid,data,mb,0.004,2026-06-01
+PO_BIZ,Postpaid Business,postpaid,voice,minute,0.03,2026-06-01
+PO_BIZ,Postpaid Business,postpaid,sms,sms,0.01,2026-06-01
+PO_BIZ,Postpaid Business,postpaid,data,mb,0.0035,2026-06-01

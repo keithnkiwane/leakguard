@@ -1,0 +1,4 @@
+promo_id,plan_id,event_type,start_date,end_date,discount
+PR_DATA_BOOST,PP_BASIC,data,2026-06-05,2026-06-07,0.5
+PR_VOICE_WKND,PP_PLUS,voice,2026-06-11,2026-06-12,0.3
+PR_SMS_HALF,PO_STD,sms,2026-06-17,2026-06-18,0.5

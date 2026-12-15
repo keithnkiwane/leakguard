@@ -1,0 +1,20 @@
+{
+  "generate_seconds": 0.1,
+  "notice": "SYNTHETIC DATA. Fictional operator 'Mano Telecom'. No real customer, company or transaction.",
+  "rows": {
+    "agent_float_ledger": 803,
+    "agents": 40,
+    "bank_ledger": 36,
+    "billing_records": 6404,
+    "cdrs": 6674,
+    "exchange_rates": 27,
+    "ground_truth": 36,
+    "momo_transactions": 1290,
+    "payments": 561,
+    "prepaid_deductions": 5754,
+    "promotions": 3,
+    "rate_plans": 15,
+    "subscribers": 600
+  },
+  "seed": 7
+}
