@@ -12,7 +12,7 @@ Design rule: **detection is deterministic** (reconciliation rules + statistics).
 |---|---|---|
 | 1 | Synthetic data + ground truth (6 injected leak types) | **done** |
 | 2 | Deterministic detectors + daily reconciliation | **done** ([docs/detectors.md](docs/detectors.md)) |
-| 3 | Agent layer, read-only MCP server, append-only audit log | not started |
+| 3 | Agent layer, read-only MCP server, append-only audit log | **done** ([docs/agent.md](docs/agent.md)) |
 | 4 | Evals vs ground truth, baseline comparison, CI | not started |
 | 5 | FastAPI + Streamlit dashboard | not started |
 | 6 | Case-study README, Docker, polish | not started |
@@ -25,6 +25,7 @@ Eval results, architecture diagram and the full case study arrive in Phase 6. No
 make setup     # venv + duckdb, pandas, pytest
 make data      # 50k subscribers x 90 days -> data/leakguard.duckdb + data/ground_truth.csv (~25 s)
 make detect    # Phase 2: reconciliation + 6 detectors -> findings table, findings.json, recon_summary.md
+make agent     # Phase 3: draft fix tickets (mock LLM, offline) + audit log -> data/agent/
 make test
 ```
 
@@ -41,7 +42,11 @@ src/leakguard/
   leaks/           one injector per leak type (Phase 2 detectors will mirror these names)
   detectors/       Phase 2: one deterministic detector per leak type + runner (python -m leakguard.detectors)
   recon/           Phase 2: daily reconciliation mediation -> rating -> billing -> payment
-  llm/ agent/ mcp/ audit/ api/ dashboard/   placeholders for later phases
+  llm/             Phase 3: provider-agnostic LLM (mock default, openai, anthropic, xai)
+  mcp/             Phase 3: read-only tools + minimal MCP stdio server
+  agent/           Phase 3: investigation agent, tickets, human approval CLI
+  audit/           Phase 3: append-only hash-chained audit log
+  api/ dashboard/  placeholders for later phases
 tests/             pytest
 evals/             Phase 4
 data/              generated data (git-ignored) + sample/

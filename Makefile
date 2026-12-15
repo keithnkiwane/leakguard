@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 export PYTHONPATH := src
 
-.PHONY: setup data sample detect test clean
+.PHONY: setup data sample detect agent test clean
 
 setup:            ## create venv and install dependencies
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -14,6 +14,9 @@ sample:           ## small committed sample (CSV) -> data/sample/
 
 detect:           ## run reconciliation + all detectors on data/leakguard.duckdb
 	$(PY) -m leakguard.detectors --db data/leakguard.duckdb --out data
+
+agent:            ## draft tickets for all findings with the offline mock LLM
+	$(PY) -m leakguard.agent run
 
 test:
 	$(PY) -m pytest -q
