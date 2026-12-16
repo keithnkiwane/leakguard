@@ -37,6 +37,9 @@ https://leakguard.bykeith.com/evaluation - JSON https://leakguard.bykeith.com/re
 - [Construction pack](https://leakguard.bykeith.com/packs/construction): 5 rules; on its SYNTHETIC sample 43 findings, caught 99.1% of USD 261,813.06 injected leakage. Live: https://leakguard.bykeith.com/api/analyze?pack=construction&sample=1
 - [Telecom full pipeline](https://leakguard.bykeith.com/packs/telecom-full) (offline, richer schema): 6 detectors; holdout caught 97.5% of USD 7,295.47 vs baseline 96.5%
 
+## Status
+- v1.0.0, frozen: no new packs or features unless a real client needs them. Changes: https://github.com/keithnkiwane/leakguard/blob/main/CHANGELOG.md . Walkthrough script: https://github.com/keithnkiwane/leakguard/blob/main/docs/walkthrough_script.md
+
 ## Snapshot JSON
 - https://leakguard.bykeith.com/reports/metrics.json
 - https://leakguard.bykeith.com/reports/evaluation.json

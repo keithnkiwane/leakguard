@@ -10,7 +10,7 @@
 <h2>What the system claims</h2>
 <ol>
 <li>One domain-agnostic ledger chain works across industries: agreements -&gt; events -&gt; charges -&gt; settlements.</li>
-<li>Six deterministic rule kinds cover most leakage: unbilled, rate_mismatch, unapproved_waiver, uncollected, share_underreport, billing_lag.</li>
+<li>Six deterministic rule kinds (plus the paired overbilling check) cover most leakage: unbilled, rate_mismatch, unapproved_waiver, uncollected, share_underreport, billing_lag.</li>
 <li>Industry packs only configure items, thresholds and mappings: telecom (4 rules), banking (5), airports (4), construction (5). Telecom also has the original, richer offline pipeline (6 detectors) on its own schema.</li>
 <li>It runs live on Vercel (Python function, stdlib + DuckDB): GET /api/packs, GET /api/schema/&lt;pack&gt;, GET or POST /api/analyze. File contents are processed in memory and not stored by the application. The hosting platform keeps standard request logs.</li>
 <li>Detection and every number are deterministic. An LLM only explains findings and drafts tickets (telecom pack), and a human approves.</li>
@@ -33,6 +33,15 @@
 <li><strong>API design.</strong> Is the upload contract (four CSVs, fixed columns, USD, item codes per pack) usable by a real finance team or another AI? What is missing (auth, async jobs for big files, column mapping)?</li>
 <li><strong>Priorities.</strong> What would you fix first to make this usable on a real company&#x27;s data?</li>
 </ol>
+<h2>Fixed since the first review (no longer open weaknesses)</h2>
+<ul>
+<li><strong>Rate limiting (Stage 1).</strong> The live API now has per-IP rate limiting in two layers (a Vercel Firewall rule shared across instances, plus a best-effort in-function counter) and an optional API key. Still open: there is no per-user authentication.</li>
+<li><strong>Naming and storage wording (Stage 1).</strong> Placeholder wording was removed, and the storage statement is one exact sentence.</li>
+<li><strong>Evaluation led with caught % (Stage 2).</strong> It now leads with precision and analyst workload, and per-rule results show incidents and 95% Wilson intervals, which partly answers the small-sample concern.</li>
+<li><strong>&quot;Today&quot; inferred from the data (Stage 2).</strong> Grace periods use an explicit <code>as_of</code> review date.</li>
+<li><strong>Rule edge cases (Stage 2).</strong> Void/reversed/cancelled charges no longer count as billed; waiver approvals are validated (approvers list, approval date, beneficiary); overcharges are reported as overbilling risk; disputed charges are excluded from uncollected.</li>
+<li><strong>Mobile money forced into billing (Stage 2).</strong> The live telecom pack is now &quot;Telecom billing&quot;; mobile-money checks stay in the offline full pipeline.</li>
+</ul>
 <h2>Known weaknesses (please confirm, rank or add to these)</h2>
 <ul>
 <li><strong>Circular evaluation.</strong> The same author wrote the generator and the rules, so the universal packs score high by design. Real data will be messier. Only the telecom pack has a frozen holdout scored once; the universal packs have one synthetic dataset each.</li>
@@ -43,7 +52,7 @@
 <li><strong>USD only.</strong> The universal core is single-currency. The telecom pack handles a second currency (LRD).</li>
 <li><strong>Coarse findings.</strong> Findings are grouped per rule and counterparty. There is no priority scoring, ticketing or LLM explanation yet for the universal packs; those exist only for telecom.</li>
 <li><strong>Two telecom code paths.</strong> The live telecom pack has 4 canonical rules. The richer detectors (SIM-box scoring, prepaid, agent float, commission abuse) only exist in the offline pipeline on its own schema.</li>
-<li><strong>Live API limits.</strong> No authentication or rate limiting. Uploads are capped at about 4.4 MB (Vercel&#x27;s request limit). There are no async jobs for big files and no column mapping, so uploads must use the exact column names. Cold starts take a few seconds.</li>
+<li><strong>Live API limits.</strong> No per-user authentication (rate limiting was added in Stage 1; see above). Uploads are capped at about 4.4 MB (Vercel&#x27;s request limit). There are no async jobs for big files and no column mapping, so uploads must use the exact column names. Cold starts take a few seconds.</li>
 <li><strong>Small samples.</strong> Some rules have under 15 injected leak records in their sample (for example construction retention and telecom interconnect), so one miss moves their numbers a lot.</li>
 <li><strong>Weak telecom detectors.</strong> Commission-abuse record recall is about half, and unbilled and prepaid recall drop on the holdout (see the evaluation page).</li>
 <li><strong>Untested deployment pieces.</strong> The Docker files were not run in this environment. The API has only a simple optional API key. There is no ingestion from real systems: data comes from CSV or DuckDB only.</li>
@@ -56,4 +65,6 @@ PYTHONPATH=src:. .venv/bin/python -m leakguard.universal          # regenerate t
 .venv/bin/python -m pytest -q
 PYTHONPATH=src:. .venv/bin/python scripts/serve_live.py           # local site + live API on http://localhost:8765</pre>
 <h2>Answer format we would like</h2>
-<p>A ranked list of issues. For each one, give the file and line, why it matters, and a concrete fix. Then list the quick wins separately.</p></main></div></body></html>
+<p>A ranked list of issues. For each one, give the file and line, why it matters, and a concrete fix. Then list the quick wins separately.</p>
+<h2>Status</h2>
+<p>v1.0.0 is frozen: no new packs or features unless a real client needs them. See <a href="CHANGELOG.md">CHANGELOG.md</a>.</p></main></div></body></html>

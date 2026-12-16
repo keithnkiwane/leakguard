@@ -517,6 +517,9 @@ Example:
 {pk_lines}
 - [Telecom full pipeline]({SITE}/packs/telecom-full) (offline, richer schema): 6 detectors; holdout caught {pct(hold['leakguard']['caught_loss_pct'])} of {usd(hold['total_true_loss_usd'])} vs baseline {pct(hold['baseline']['caught_loss_pct'])}
 
+## Status
+- v1.0.0, frozen: no new packs or features unless a real client needs them. Changes: {REPO}/blob/main/CHANGELOG.md . Walkthrough script: {REPO}/blob/main/docs/walkthrough_script.md
+
 ## Snapshot JSON
 - {SITE}/reports/metrics.json
 - {SITE}/reports/evaluation.json

@@ -37,6 +37,9 @@ https://leakguard.bykeith.com/evaluation - JSON https://leakguard.bykeith.com/re
 - [Construction pack](https://leakguard.bykeith.com/packs/construction): 5 rules; on its SYNTHETIC sample 43 findings, caught 99.1% of USD 261,813.06 injected leakage. Live: https://leakguard.bykeith.com/api/analyze?pack=construction&sample=1
 - [Telecom full pipeline](https://leakguard.bykeith.com/packs/telecom-full) (offline, richer schema): 6 detectors; holdout caught 97.5% of USD 7,295.47 vs baseline 96.5%
 
+## Status
+- v1.0.0, frozen: no new packs or features unless a real client needs them. Changes: https://github.com/keithnkiwane/leakguard/blob/main/CHANGELOG.md . Walkthrough script: https://github.com/keithnkiwane/leakguard/blob/main/docs/walkthrough_script.md
+
 ## Snapshot JSON
 - https://leakguard.bykeith.com/reports/metrics.json
 - https://leakguard.bykeith.com/reports/evaluation.json
@@ -143,7 +146,7 @@ You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can r
 
 ## What the system claims
 1. One domain-agnostic ledger chain works across industries: agreements -> events -> charges -> settlements.
-2. Six deterministic rule kinds cover most leakage: unbilled, rate_mismatch, unapproved_waiver, uncollected, share_underreport, billing_lag.
+2. Six deterministic rule kinds (plus the paired overbilling check) cover most leakage: unbilled, rate_mismatch, unapproved_waiver, uncollected, share_underreport, billing_lag.
 3. Industry packs only configure items, thresholds and mappings: telecom (4 rules), banking (5), airports (4), construction (5). Telecom also has the original, richer offline pipeline (6 detectors) on its own schema.
 4. It runs live on Vercel (Python function, stdlib + DuckDB): GET /api/packs, GET /api/schema/<pack>, GET or POST /api/analyze. File contents are processed in memory and not stored by the application. The hosting platform keeps standard request logs.
 5. Detection and every number are deterministic. An LLM only explains findings and drafts tickets (telecom pack), and a human approves.
@@ -164,6 +167,15 @@ You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can r
 5. **API design.** Is the upload contract (four CSVs, fixed columns, USD, item codes per pack) usable by a real finance team or another AI? What is missing (auth, async jobs for big files, column mapping)?
 6. **Priorities.** What would you fix first to make this usable on a real company's data?
 
+## Fixed since the first review (no longer open weaknesses)
+
+- **Rate limiting (Stage 1).** The live API now has per-IP rate limiting in two layers (a Vercel Firewall rule shared across instances, plus a best-effort in-function counter) and an optional API key. Still open: there is no per-user authentication.
+- **Naming and storage wording (Stage 1).** Placeholder wording was removed, and the storage statement is one exact sentence.
+- **Evaluation led with caught % (Stage 2).** It now leads with precision and analyst workload, and per-rule results show incidents and 95% Wilson intervals, which partly answers the small-sample concern.
+- **"Today" inferred from the data (Stage 2).** Grace periods use an explicit `as_of` review date.
+- **Rule edge cases (Stage 2).** Void/reversed/cancelled charges no longer count as billed; waiver approvals are validated (approvers list, approval date, beneficiary); overcharges are reported as overbilling risk; disputed charges are excluded from uncollected.
+- **Mobile money forced into billing (Stage 2).** The live telecom pack is now "Telecom billing"; mobile-money checks stay in the offline full pipeline.
+
 ## Known weaknesses (please confirm, rank or add to these)
 - **Circular evaluation.** The same author wrote the generator and the rules, so the universal packs score high by design. Real data will be messier. Only the telecom pack has a frozen holdout scored once; the universal packs have one synthetic dataset each.
 - **False positives come from missing data.** The generator adds legitimate exemptions and off-book negotiated discounts that the data does not record. The rules cannot tell these apart from leaks. A real deployment needs exemption, discount and approval tables.
@@ -173,7 +185,7 @@ You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can r
 - **USD only.** The universal core is single-currency. The telecom pack handles a second currency (LRD).
 - **Coarse findings.** Findings are grouped per rule and counterparty. There is no priority scoring, ticketing or LLM explanation yet for the universal packs; those exist only for telecom.
 - **Two telecom code paths.** The live telecom pack has 4 canonical rules. The richer detectors (SIM-box scoring, prepaid, agent float, commission abuse) only exist in the offline pipeline on its own schema.
-- **Live API limits.** No authentication or rate limiting. Uploads are capped at about 4.4 MB (Vercel's request limit). There are no async jobs for big files and no column mapping, so uploads must use the exact column names. Cold starts take a few seconds.
+- **Live API limits.** No per-user authentication (rate limiting was added in Stage 1; see above). Uploads are capped at about 4.4 MB (Vercel's request limit). There are no async jobs for big files and no column mapping, so uploads must use the exact column names. Cold starts take a few seconds.
 - **Small samples.** Some rules have under 15 injected leak records in their sample (for example construction retention and telecom interconnect), so one miss moves their numbers a lot.
 - **Weak telecom detectors.** Commission-abuse record recall is about half, and unbilled and prepaid recall drop on the holdout (see the evaluation page).
 - **Untested deployment pieces.** The Docker files were not run in this environment. The API has only a simple optional API key. There is no ingestion from real systems: data comes from CSV or DuckDB only.
@@ -188,6 +200,10 @@ You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can r
 
 ## Answer format we would like
 A ranked list of issues. For each one, give the file and line, why it matters, and a concrete fix. Then list the quick wins separately.
+
+## Status
+
+v1.0.0 is frozen: no new packs or features unless a real client needs them. See [CHANGELOG.md](CHANGELOG.md).
 
 
 ## Universal core source (src/leakguard/universal/core.py)
