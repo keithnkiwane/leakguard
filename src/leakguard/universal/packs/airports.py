@@ -20,6 +20,8 @@ RULES = [
     Rule("AIR-04", "Airline charges not collected", "uncollected", ["landing", "parking", "passenger_fee", "ground_handling"],
          {"grace_days": 15, "tolerance_pct": 0.01}, "Invoices past due plus grace with no or partial payment."),
 ]
+AS_OF = "2026-06-29"   # fixed review date for the SYNTHETIC sample
+
 SPEC = {
     "name": NAME, "seed": 4202, "days": 180, "counterparties": 12, "cp_prefix": "AL-",
     "items": {

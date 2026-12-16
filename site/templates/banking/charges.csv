@@ -1,4 +1,4 @@
-charge_id,event_id,counterparty,item,ts,due_ts,amount,status,approved_by
-C0000001,E0000001,ACC-001,overdraft_fee,2026-01-05,2026-02-04,22.01,billed,
-C0000002,E0000002,ACC-001,overdraft_fee,2026-01-26,2026-02-25,22.01,billed,
-C0000003,E0000003,ACC-001,overdraft_fee,2026-01-30,2026-03-01,22.01,billed,
+charge_id,event_id,counterparty,item,ts,due_ts,amount,status,approved_by,approved_at,beneficiary
+C0000001,E0000001,ACC-001,overdraft_fee,2026-01-05,2026-02-04,22.01,billed,,,ACC-001
+C0000002,E0000002,ACC-001,overdraft_fee,2026-01-26,2026-02-25,22.01,billed,,,ACC-001
+C0000003,E0000003,ACC-001,overdraft_fee,2026-01-30,2026-03-01,22.01,billed,,,ACC-001

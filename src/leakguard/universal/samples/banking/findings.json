@@ -5,16 +5,17 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "ACC-001",
   "affected_ids": [
    "E0000006",
-   "E0000009",
-   "E0000398"
+   "E0000009"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 65.05,
+  "n_affected": 2,
+  "estimated_loss_usd": 44.03,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
      "id": "E0000006",
@@ -29,13 +30,6 @@
      "item": "overdraft_fee",
      "ts": "2026-03-28",
      "loss": 22.0149
-    },
-    {
-     "id": "E0000398",
-     "counterparty": "ACC-001",
-     "item": "wire_fee",
-     "ts": "2026-06-08",
-     "loss": 21.0173
     }
    ]
   }
@@ -46,37 +40,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "ACC-002",
   "affected_ids": [
-   "E0000013",
-   "E0000408",
-   "E0000411"
+   "E0000013"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 54.03,
+  "n_affected": 1,
+  "estimated_loss_usd": 29.69,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
      "id": "E0000013",
      "counterparty": "ACC-002",
      "item": "overdraft_fee",
      "ts": "2026-04-11",
-     "loss": 17.8603
-    },
-    {
-     "id": "E0000408",
-     "counterparty": "ACC-002",
-     "item": "wire_fee",
-     "ts": "2026-03-18",
-     "loss": 18.0868
-    },
-    {
-     "id": "E0000411",
-     "counterparty": "ACC-002",
-     "item": "wire_fee",
-     "ts": "2026-05-12",
-     "loss": 18.0868
+     "loss": 29.6898
     }
    ]
   }
@@ -87,21 +67,31 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "ACC-004",
   "affected_ids": [
-   "E0000435"
+   "E0000436",
+   "E0000443"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 12.9,
+  "n_affected": 2,
+  "estimated_loss_usd": 37.28,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000435",
+     "id": "E0000436",
      "counterparty": "ACC-004",
      "item": "wire_fee",
-     "ts": "2026-03-24",
-     "loss": 12.9021
+     "ts": "2026-03-17",
+     "loss": 18.6418
+    },
+    {
+     "id": "E0000443",
+     "counterparty": "ACC-004",
+     "item": "wire_fee",
+     "ts": "2026-06-18",
+     "loss": 18.6418
     }
    ]
   }
@@ -112,21 +102,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-006",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-007",
   "affected_ids": [
-   "E0000060"
+   "E0000474"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 32.58,
+  "estimated_loss_usd": 24.05,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000060",
-     "counterparty": "ACC-006",
-     "item": "overdraft_fee",
-     "ts": "2026-05-16",
-     "loss": 32.5802
+     "id": "E0000474",
+     "counterparty": "ACC-007",
+     "item": "wire_fee",
+     "ts": "2026-03-01",
+     "loss": 24.0469
     }
    ]
   }
@@ -137,29 +129,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "ACC-008",
   "affected_ids": [
-   "E0000075",
-   "E0000495"
+   "E0000075"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 59.44,
+  "n_affected": 1,
+  "estimated_loss_usd": 18.46,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
      "id": "E0000075",
      "counterparty": "ACC-008",
      "item": "overdraft_fee",
-     "ts": "2026-04-09",
-     "loss": 34.7636
-    },
-    {
-     "id": "E0000495",
-     "counterparty": "ACC-008",
-     "item": "wire_fee",
-     "ts": "2026-03-09",
-     "loss": 24.6749
+     "ts": "2026-04-28",
+     "loss": 18.4563
     }
    ]
   }
@@ -170,21 +156,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-009",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-010",
   "affected_ids": [
-   "E0000500"
+   "E0000505"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 24.32,
+  "estimated_loss_usd": 17.15,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000500",
-     "counterparty": "ACC-009",
+     "id": "E0000505",
+     "counterparty": "ACC-010",
      "item": "wire_fee",
-     "ts": "2026-01-05",
-     "loss": 24.3184
+     "ts": "2026-01-08",
+     "loss": 17.1548
     }
    ]
   }
@@ -195,21 +183,31 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-011",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-012",
   "affected_ids": [
-   "E0000530"
+   "E0000109",
+   "E0000111"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 11.6,
+  "n_affected": 2,
+  "estimated_loss_usd": 40.88,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000530",
-     "counterparty": "ACC-011",
-     "item": "wire_fee",
-     "ts": "2026-03-12",
-     "loss": 11.6036
+     "id": "E0000109",
+     "counterparty": "ACC-012",
+     "item": "overdraft_fee",
+     "ts": "2026-04-24",
+     "loss": 20.4416
+    },
+    {
+     "id": "E0000111",
+     "counterparty": "ACC-012",
+     "item": "overdraft_fee",
+     "ts": "2026-05-08",
+     "loss": 20.4416
     }
    ]
   }
@@ -220,29 +218,31 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-012",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-013",
   "affected_ids": [
-   "E0000112",
-   "E0000113"
+   "E0000128",
+   "E0000554"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 39.15,
+  "estimated_loss_usd": 42.24,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000112",
-     "counterparty": "ACC-012",
+     "id": "E0000128",
+     "counterparty": "ACC-013",
      "item": "overdraft_fee",
-     "ts": "2026-05-04",
-     "loss": 19.5726
+     "ts": "2026-05-02",
+     "loss": 31.2034
     },
     {
-     "id": "E0000113",
-     "counterparty": "ACC-012",
-     "item": "overdraft_fee",
-     "ts": "2026-05-11",
-     "loss": 19.5726
+     "id": "E0000554",
+     "counterparty": "ACC-013",
+     "item": "wire_fee",
+     "ts": "2026-01-26",
+     "loss": 11.0402
     }
    ]
   }
@@ -253,29 +253,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-013",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-017",
   "affected_ids": [
-   "E0000125",
-   "E0000558"
+   "E0000612"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 52.03,
+  "n_affected": 1,
+  "estimated_loss_usd": 16.65,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000125",
-     "counterparty": "ACC-013",
-     "item": "overdraft_fee",
-     "ts": "2026-04-13",
-     "loss": 31.2224
-    },
-    {
-     "id": "E0000558",
-     "counterparty": "ACC-013",
+     "id": "E0000612",
+     "counterparty": "ACC-017",
      "item": "wire_fee",
-     "ts": "2026-01-16",
-     "loss": 20.8073
+     "ts": "2026-03-18",
+     "loss": 16.6546
     }
    ]
   }
@@ -286,29 +280,31 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-015",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-018",
   "affected_ids": [
-   "E0000582",
-   "E0000594"
+   "E0000174",
+   "E0000633"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 46.65,
+  "estimated_loss_usd": 34.13,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000582",
-     "counterparty": "ACC-015",
-     "item": "wire_fee",
-     "ts": "2026-01-03",
-     "loss": 23.326
+     "id": "E0000174",
+     "counterparty": "ACC-018",
+     "item": "overdraft_fee",
+     "ts": "2026-04-24",
+     "loss": 19.6079
     },
     {
-     "id": "E0000594",
-     "counterparty": "ACC-015",
+     "id": "E0000633",
+     "counterparty": "ACC-018",
      "item": "wire_fee",
-     "ts": "2026-05-02",
-     "loss": 23.326
+     "ts": "2026-05-06",
+     "loss": 14.5207
     }
    ]
   }
@@ -319,21 +315,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-016",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-022",
   "affected_ids": [
-   "E0000148"
+   "E0000217"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 27.09,
+  "estimated_loss_usd": 17.2,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000148",
-     "counterparty": "ACC-016",
+     "id": "E0000217",
+     "counterparty": "ACC-022",
      "item": "overdraft_fee",
-     "ts": "2026-01-06",
-     "loss": 27.087
+     "ts": "2026-05-15",
+     "loss": 17.198
     }
    ]
   }
@@ -344,21 +342,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-017",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-024",
   "affected_ids": [
-   "E0000617"
+   "E0000718"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 13.3,
+  "estimated_loss_usd": 10.65,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000617",
-     "counterparty": "ACC-017",
+     "id": "E0000718",
+     "counterparty": "ACC-024",
      "item": "wire_fee",
-     "ts": "2026-03-06",
-     "loss": 13.304
+     "ts": "2026-04-03",
+     "loss": 10.6452
     }
    ]
   }
@@ -369,21 +369,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-018",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-026",
   "affected_ids": [
-   "E0000175"
+   "E0000255"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 19.02,
+  "estimated_loss_usd": 32.58,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000175",
-     "counterparty": "ACC-018",
+     "id": "E0000255",
+     "counterparty": "ACC-026",
      "item": "overdraft_fee",
-     "ts": "2026-04-28",
-     "loss": 19.0156
+     "ts": "2026-05-31",
+     "loss": 32.5802
     }
    ]
   }
@@ -394,45 +396,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-020",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-027",
   "affected_ids": [
-   "E0000656",
-   "E0000657",
-   "E0000672",
-   "E0000674"
+   "E0000762"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 83.08,
+  "n_affected": 1,
+  "estimated_loss_usd": 23.17,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000656",
-     "counterparty": "ACC-020",
+     "id": "E0000762",
+     "counterparty": "ACC-027",
      "item": "wire_fee",
-     "ts": "2026-01-31",
-     "loss": 20.7697
-    },
-    {
-     "id": "E0000657",
-     "counterparty": "ACC-020",
-     "item": "wire_fee",
-     "ts": "2026-02-01",
-     "loss": 20.7697
-    },
-    {
-     "id": "E0000672",
-     "counterparty": "ACC-020",
-     "item": "wire_fee",
-     "ts": "2026-06-03",
-     "loss": 20.7697
-    },
-    {
-     "id": "E0000674",
-     "counterparty": "ACC-020",
-     "item": "wire_fee",
-     "ts": "2026-06-13",
-     "loss": 20.7697
+     "ts": "2026-06-04",
+     "loss": 23.1668
     }
    ]
   }
@@ -443,29 +423,31 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-023",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-028",
   "affected_ids": [
-   "E0000221",
-   "E0000223"
+   "E0000767",
+   "E0000771"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 62.96,
+  "estimated_loss_usd": 42.03,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000221",
-     "counterparty": "ACC-023",
-     "item": "overdraft_fee",
-     "ts": "2026-01-19",
-     "loss": 31.4809
+     "id": "E0000767",
+     "counterparty": "ACC-028",
+     "item": "wire_fee",
+     "ts": "2026-02-05",
+     "loss": 21.0154
     },
     {
-     "id": "E0000223",
-     "counterparty": "ACC-023",
-     "item": "overdraft_fee",
-     "ts": "2026-03-31",
-     "loss": 31.4809
+     "id": "E0000771",
+     "counterparty": "ACC-028",
+     "item": "wire_fee",
+     "ts": "2026-03-03",
+     "loss": 21.0154
     }
    ]
   }
@@ -476,21 +458,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-026",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-030",
   "affected_ids": [
-   "E0000748"
+   "E0000798"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 19.41,
+  "estimated_loss_usd": 23.81,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000748",
-     "counterparty": "ACC-026",
+     "id": "E0000798",
+     "counterparty": "ACC-030",
      "item": "wire_fee",
-     "ts": "2026-04-24",
-     "loss": 19.4095
+     "ts": "2026-02-23",
+     "loss": 23.812
     }
    ]
   }
@@ -501,21 +485,39 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-028",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-031",
   "affected_ids": [
-   "E0000772"
+   "E0000299",
+   "E0000813",
+   "E0000820"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 17.44,
+  "n_affected": 3,
+  "estimated_loss_usd": 67.92,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000772",
-     "counterparty": "ACC-028",
+     "id": "E0000299",
+     "counterparty": "ACC-031",
+     "item": "overdraft_fee",
+     "ts": "2026-06-05",
+     "loss": 34.9807
+    },
+    {
+     "id": "E0000813",
+     "counterparty": "ACC-031",
      "item": "wire_fee",
-     "ts": "2026-01-26",
-     "loss": 17.4441
+     "ts": "2026-03-21",
+     "loss": 16.4698
+    },
+    {
+     "id": "E0000820",
+     "counterparty": "ACC-031",
+     "item": "wire_fee",
+     "ts": "2026-05-21",
+     "loss": 16.4698
     }
    ]
   }
@@ -526,21 +528,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-030",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-033",
   "affected_ids": [
-   "E0000289"
+   "E0000306"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 31.12,
+  "estimated_loss_usd": 20.96,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000289",
-     "counterparty": "ACC-030",
+     "id": "E0000306",
+     "counterparty": "ACC-033",
      "item": "overdraft_fee",
-     "ts": "2026-03-17",
-     "loss": 31.1242
+     "ts": "2026-02-01",
+     "loss": 20.9558
     }
    ]
   }
@@ -551,29 +555,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-031",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-034",
   "affected_ids": [
-   "E0000300",
-   "E0000816"
+   "E0000317"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 31.53,
+  "n_affected": 1,
+  "estimated_loss_usd": 30.73,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000300",
-     "counterparty": "ACC-031",
+     "id": "E0000317",
+     "counterparty": "ACC-034",
      "item": "overdraft_fee",
-     "ts": "2026-06-15",
-     "loss": 20.1993
-    },
-    {
-     "id": "E0000816",
-     "counterparty": "ACC-031",
-     "item": "wire_fee",
-     "ts": "2026-03-12",
-     "loss": 11.3356
+     "ts": "2026-04-01",
+     "loss": 30.7339
     }
    ]
   }
@@ -584,21 +582,23 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "ACC-036",
   "affected_ids": [
-   "E0000897"
+   "E0000892"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 20.03,
+  "estimated_loss_usd": 19.07,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000897",
+     "id": "E0000892",
      "counterparty": "ACC-036",
      "item": "wire_fee",
-     "ts": "2026-01-26",
-     "loss": 20.0337
+     "ts": "2026-01-29",
+     "loss": 19.0652
     }
    ]
   }
@@ -609,46 +609,66 @@
   "rule_id": "BNK-01",
   "rule": "Unapplied fees",
   "leak_type": "BNK-01",
-  "counterparty": "ACC-040",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-038",
   "affected_ids": [
-   "E0000948"
+   "E0000361",
+   "E0000369",
+   "E0000917"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 15.47,
+  "n_affected": 3,
+  "estimated_loss_usd": 68.12,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000948",
-     "counterparty": "ACC-040",
+     "id": "E0000361",
+     "counterparty": "ACC-038",
+     "item": "overdraft_fee",
+     "ts": "2026-03-02",
+     "loss": 25.105
+    },
+    {
+     "id": "E0000369",
+     "counterparty": "ACC-038",
+     "item": "overdraft_fee",
+     "ts": "2026-05-31",
+     "loss": 25.105
+    },
+    {
+     "id": "E0000917",
+     "counterparty": "ACC-038",
      "item": "wire_fee",
-     "ts": "2026-02-11",
-     "loss": 15.4656
+     "ts": "2026-03-19",
+     "loss": 17.9057
     }
    ]
   }
  },
  {
-  "id": "BAN-BNK-02-0022",
+  "id": "BAN-BNK-01-0022",
   "pack": "banking",
-  "rule_id": "BNK-02",
-  "rule": "Waived fees without approval",
-  "leak_type": "BNK-02",
-  "counterparty": "ACC-001",
+  "rule_id": "BNK-01",
+  "rule": "Unapplied fees",
+  "leak_type": "BNK-01",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-040",
   "affected_ids": [
-   "C0000010"
+   "E0000942"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 22.01,
+  "estimated_loss_usd": 23.45,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('overdraft_fee', 'wire_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "C0000010",
-     "counterparty": "ACC-001",
-     "item": "overdraft_fee",
-     "ts": "2026-05-29",
-     "loss": 22.0149
+     "id": "E0000942",
+     "counterparty": "ACC-040",
+     "item": "wire_fee",
+     "ts": "2026-02-19",
+     "loss": 23.4514
     }
    ]
   }
@@ -659,21 +679,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-002",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-001",
   "affected_ids": [
-   "C0000963"
+   "C0000010"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 2.52,
+  "estimated_loss_usd": 22.01,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000963",
-     "counterparty": "ACC-002",
-     "item": "dormancy_fee",
-     "ts": "2026-05-02",
-     "loss": 2.5185
+     "id": "C0000010",
+     "counterparty": "ACC-001",
+     "item": "overdraft_fee",
+     "ts": "2026-05-29",
+     "usage_ts": "2026-05-28",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-001",
+     "reason": "no approver",
+     "loss": 22.0149
     }
    ]
   }
@@ -684,29 +711,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
   "counterparty": "ACC-003",
   "affected_ids": [
-   "C0000019",
-   "C0000414"
+   "C0000019"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 33.2,
+  "n_affected": 1,
+  "estimated_loss_usd": 34.54,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
      "id": "C0000019",
      "counterparty": "ACC-003",
      "item": "overdraft_fee",
      "ts": "2026-05-25",
-     "loss": 19.1171
-    },
-    {
-     "id": "C0000414",
-     "counterparty": "ACC-003",
-     "item": "wire_fee",
-     "ts": "2026-03-04",
-     "loss": 14.0812
+     "usage_ts": "2026-05-25",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-05-25",
+     "beneficiary": "ACC-003",
+     "reason": "approver not in approvers list",
+     "loss": 34.5379
     }
    ]
   }
@@ -717,21 +743,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-006",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-004",
   "affected_ids": [
-   "C0000057"
+   "C0000027"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 32.58,
+  "estimated_loss_usd": 21.36,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000057",
-     "counterparty": "ACC-006",
+     "id": "C0000027",
+     "counterparty": "ACC-004",
      "item": "overdraft_fee",
-     "ts": "2026-03-12",
-     "loss": 32.5802
+     "ts": "2026-03-15",
+     "usage_ts": "2026-03-14",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-004",
+     "reason": "no approver",
+     "loss": 21.3566
     }
    ]
   }
@@ -742,29 +775,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-007",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-009",
   "affected_ids": [
-   "C0000474",
-   "C0000476"
+   "C0000077"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 24.17,
+  "n_affected": 1,
+  "estimated_loss_usd": 27.01,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000474",
-     "counterparty": "ACC-007",
-     "item": "wire_fee",
-     "ts": "2026-04-03",
-     "loss": 12.0838
-    },
-    {
-     "id": "C0000476",
-     "counterparty": "ACC-007",
-     "item": "wire_fee",
-     "ts": "2026-05-01",
-     "loss": 12.0838
+     "id": "C0000077",
+     "counterparty": "ACC-009",
+     "item": "overdraft_fee",
+     "ts": "2026-01-12",
+     "usage_ts": "2026-01-12",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-01-12",
+     "beneficiary": "ACC-009",
+     "reason": "approver not in approvers list",
+     "loss": 27.0129
     }
    ]
   }
@@ -775,21 +807,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
   "counterparty": "ACC-010",
   "affected_ids": [
-   "C0000507"
+   "C0000986"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 24.05,
+  "estimated_loss_usd": 3.6,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000507",
+     "id": "C0000986",
      "counterparty": "ACC-010",
-     "item": "wire_fee",
-     "ts": "2026-02-19",
-     "loss": 24.0469
+     "item": "dormancy_fee",
+     "ts": "2026-04-13",
+     "usage_ts": "2026-04-12",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-04-13",
+     "beneficiary": "ACC-010",
+     "reason": "approver not in approvers list",
+     "loss": 3.5993
     }
    ]
   }
@@ -800,21 +839,41 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-015",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-012",
   "affected_ids": [
-   "C0000582"
+   "C0000533",
+   "C0000541"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 23.33,
+  "n_affected": 2,
+  "estimated_loss_usd": 23.21,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000582",
-     "counterparty": "ACC-015",
+     "id": "C0000533",
+     "counterparty": "ACC-012",
      "item": "wire_fee",
-     "ts": "2026-03-02",
-     "loss": 23.326
+     "ts": "2026-01-16",
+     "usage_ts": "2026-01-15",
+     "approved_by": "ACC-012",
+     "approved_at": "2026-01-16",
+     "beneficiary": "ACC-012",
+     "reason": "approver not in approvers list",
+     "loss": 11.6036
+    },
+    {
+     "id": "C0000541",
+     "counterparty": "ACC-012",
+     "item": "wire_fee",
+     "ts": "2026-04-28",
+     "usage_ts": "2026-04-28",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-012",
+     "reason": "no approver",
+     "loss": 11.6036
     }
    ]
   }
@@ -825,21 +884,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-018",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-014",
   "affected_ids": [
-   "C0000172"
+   "C0000992"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 19.02,
+  "estimated_loss_usd": 2.04,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000172",
-     "counterparty": "ACC-018",
-     "item": "overdraft_fee",
-     "ts": "2026-06-07",
-     "loss": 19.0156
+     "id": "C0000992",
+     "counterparty": "ACC-014",
+     "item": "dormancy_fee",
+     "ts": "2026-03-15",
+     "usage_ts": "2026-03-15",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-014",
+     "reason": "no approver",
+     "loss": 2.0444
     }
    ]
   }
@@ -850,21 +916,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
   "counterparty": "ACC-020",
   "affected_ids": [
-   "C0000199"
+   "C0001010"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 25.68,
+  "estimated_loss_usd": 4.87,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000199",
+     "id": "C0001010",
      "counterparty": "ACC-020",
-     "item": "overdraft_fee",
-     "ts": "2026-06-04",
-     "loss": 25.6772
+     "item": "dormancy_fee",
+     "ts": "2026-01-29",
+     "usage_ts": "2026-01-29",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-020",
+     "reason": "no approver",
+     "loss": 4.8665
     }
    ]
   }
@@ -875,29 +948,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
   "counterparty": "ACC-021",
   "affected_ids": [
-   "C0000674",
-   "C0000688"
+   "C0001017"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 47.55,
+  "n_affected": 1,
+  "estimated_loss_usd": 4.96,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000674",
+     "id": "C0001017",
      "counterparty": "ACC-021",
-     "item": "wire_fee",
-     "ts": "2026-02-05",
-     "loss": 23.7744
-    },
-    {
-     "id": "C0000688",
-     "counterparty": "ACC-021",
-     "item": "wire_fee",
-     "ts": "2026-06-25",
-     "loss": 23.7744
+     "item": "dormancy_fee",
+     "ts": "2026-03-29",
+     "usage_ts": "2026-03-27",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-03-29",
+     "beneficiary": "ACC-021",
+     "reason": "approver not in approvers list",
+     "loss": 4.9576
     }
    ]
   }
@@ -908,21 +980,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-028",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-023",
   "affected_ids": [
-   "C0001046"
+   "C0000703"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 2.48,
+  "estimated_loss_usd": 11.55,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001046",
-     "counterparty": "ACC-028",
-     "item": "dormancy_fee",
-     "ts": "2026-04-10",
-     "loss": 2.4768
+     "id": "C0000703",
+     "counterparty": "ACC-023",
+     "item": "wire_fee",
+     "ts": "2026-05-30",
+     "usage_ts": "2026-05-29",
+     "approved_by": "ACC-023",
+     "approved_at": "2026-05-30",
+     "beneficiary": "ACC-023",
+     "reason": "approver not in approvers list",
+     "loss": 11.5466
     }
    ]
   }
@@ -933,21 +1012,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-030",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-024",
   "affected_ids": [
-   "C0000288"
+   "C0001028"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 31.12,
+  "estimated_loss_usd": 3.27,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000288",
-     "counterparty": "ACC-030",
-     "item": "overdraft_fee",
-     "ts": "2026-06-10",
-     "loss": 31.1242
+     "id": "C0001028",
+     "counterparty": "ACC-024",
+     "item": "dormancy_fee",
+     "ts": "2026-06-08",
+     "usage_ts": "2026-06-06",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-06-08",
+     "beneficiary": "ACC-024",
+     "reason": "approver not in approvers list",
+     "loss": 3.2662
     }
    ]
   }
@@ -958,21 +1044,41 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-033",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-026",
   "affected_ids": [
-   "C0001064"
+   "C0000249",
+   "C0001032"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 4.45,
+  "n_affected": 2,
+  "estimated_loss_usd": 36.53,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001064",
-     "counterparty": "ACC-033",
+     "id": "C0000249",
+     "counterparty": "ACC-026",
+     "item": "overdraft_fee",
+     "ts": "2026-03-31",
+     "usage_ts": "2026-03-30",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-03-31",
+     "beneficiary": "ACC-026",
+     "reason": "approver not in approvers list",
+     "loss": 32.5802
+    },
+    {
+     "id": "C0001032",
+     "counterparty": "ACC-026",
      "item": "dormancy_fee",
-     "ts": "2026-06-25",
-     "loss": 4.454
+     "ts": "2026-02-15",
+     "usage_ts": "2026-02-14",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-026",
+     "reason": "no approver",
+     "loss": 3.9461
     }
    ]
   }
@@ -983,29 +1089,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-034",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-031",
   "affected_ids": [
-   "C0000861",
-   "C0001069"
+   "C0000803"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 24.89,
+  "n_affected": 1,
+  "estimated_loss_usd": 16.47,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000861",
-     "counterparty": "ACC-034",
+     "id": "C0000803",
+     "counterparty": "ACC-031",
      "item": "wire_fee",
-     "ts": "2026-03-17",
-     "loss": 21.4044
-    },
-    {
-     "id": "C0001069",
-     "counterparty": "ACC-034",
-     "item": "dormancy_fee",
-     "ts": "2026-04-09",
-     "loss": 3.488
+     "ts": "2026-02-27",
+     "usage_ts": "2026-02-27",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-02-27",
+     "beneficiary": "ACC-031",
+     "reason": "approver not in approvers list",
+     "loss": 16.4698
     }
    ]
   }
@@ -1016,21 +1121,28 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-037",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-032",
   "affected_ids": [
-   "C0000908"
+   "C0000825"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 20.59,
+  "estimated_loss_usd": 23.33,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000908",
-     "counterparty": "ACC-037",
+     "id": "C0000825",
+     "counterparty": "ACC-032",
      "item": "wire_fee",
-     "ts": "2026-04-18",
-     "loss": 20.5915
+     "ts": "2026-04-23",
+     "usage_ts": "2026-04-23",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-032",
+     "reason": "no approver",
+     "loss": 23.326
     }
    ]
   }
@@ -1041,85 +1153,105 @@
   "rule_id": "BNK-02",
   "rule": "Waived fees without approval",
   "leak_type": "BNK-02",
-  "counterparty": "ACC-040",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-034",
   "affected_ids": [
-   "C0001093"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 4.77,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001093",
-     "counterparty": "ACC-040",
-     "item": "dormancy_fee",
-     "ts": "2026-03-20",
-     "loss": 4.7717
-    }
-   ]
-  }
- },
- {
-  "id": "BAN-BNK-03-0038",
-  "pack": "banking",
-  "rule_id": "BNK-03",
-  "rule": "Interest / rate mismatch",
-  "leak_type": "BNK-03",
-  "counterparty": "ACC-001",
-  "affected_ids": [
-   "C0001101",
-   "C0001104"
+   "C0000308",
+   "C0000855"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 106.89,
+  "estimated_loss_usd": 50.15,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001101",
-     "counterparty": "ACC-001",
-     "item": "loan_interest",
-     "ts": "2026-04-29",
-     "expected": 125.9435,
-     "charged": 102.37,
-     "loss": 23.5735
+     "id": "C0000308",
+     "counterparty": "ACC-034",
+     "item": "overdraft_fee",
+     "ts": "2026-01-03",
+     "usage_ts": "2026-01-03",
+     "approved_by": "ACC-034",
+     "approved_at": "2026-01-03",
+     "beneficiary": "ACC-034",
+     "reason": "approver not in approvers list",
+     "loss": 30.7339
     },
     {
-     "id": "C0001104",
-     "counterparty": "ACC-001",
-     "item": "loan_interest",
-     "ts": "2026-06-12",
-     "expected": 588.403,
-     "charged": 505.09,
-     "loss": 83.313
+     "id": "C0000855",
+     "counterparty": "ACC-034",
+     "item": "wire_fee",
+     "ts": "2026-03-21",
+     "usage_ts": "2026-03-20",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-034",
+     "reason": "no approver",
+     "loss": 19.4163
     }
    ]
   }
  },
  {
-  "id": "BAN-BNK-03-0039",
+  "id": "BAN-BNK-02-0038",
   "pack": "banking",
-  "rule_id": "BNK-03",
-  "rule": "Interest / rate mismatch",
-  "leak_type": "BNK-03",
-  "counterparty": "ACC-005",
+  "rule_id": "BNK-02",
+  "rule": "Waived fees without approval",
+  "leak_type": "BNK-02",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-037",
   "affected_ids": [
-   "C0001125"
+   "C0000345"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 11.81,
+  "estimated_loss_usd": 34.57,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001125",
-     "counterparty": "ACC-005",
-     "item": "loan_interest",
-     "ts": "2026-06-13",
-     "expected": 48.8517,
-     "charged": 37.04,
-     "loss": 11.8117
+     "id": "C0000345",
+     "counterparty": "ACC-037",
+     "item": "overdraft_fee",
+     "ts": "2026-04-14",
+     "usage_ts": "2026-04-14",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "ACC-037",
+     "reason": "no approver",
+     "loss": 34.5666
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-02-0039",
+  "pack": "banking",
+  "rule_id": "BNK-02",
+  "rule": "Waived fees without approval",
+  "leak_type": "BNK-02",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "ACC-039",
+  "affected_ids": [
+   "C0000929"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 15.38,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('overdraft_fee', 'wire_fee', 'dormancy_fee') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000929",
+     "counterparty": "ACC-039",
+     "item": "wire_fee",
+     "ts": "2026-06-06",
+     "usage_ts": "2026-06-05",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-06-06",
+     "beneficiary": "ACC-039",
+     "reason": "approver not in approvers list",
+     "loss": 15.3787
     }
    ]
   }
@@ -1130,23 +1262,35 @@
   "rule_id": "BNK-03",
   "rule": "Interest / rate mismatch",
   "leak_type": "BNK-03",
-  "counterparty": "ACC-012",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-001",
   "affected_ids": [
-   "C0001168"
+   "C0001095",
+   "C0001098"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 63.7,
+  "n_affected": 2,
+  "estimated_loss_usd": 85.94,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001168",
-     "counterparty": "ACC-012",
+     "id": "C0001095",
+     "counterparty": "ACC-001",
      "item": "loan_interest",
-     "ts": "2026-06-09",
-     "expected": 446.4926,
-     "charged": 382.79,
-     "loss": 63.7026
+     "ts": "2026-04-30",
+     "expected": 101.2644,
+     "charged": 82.31,
+     "loss": 18.9544
+    },
+    {
+     "id": "C0001098",
+     "counterparty": "ACC-001",
+     "item": "loan_interest",
+     "ts": "2026-06-13",
+     "expected": 473.1031,
+     "charged": 406.12,
+     "loss": 66.9831
     }
    ]
   }
@@ -1157,33 +1301,25 @@
   "rule_id": "BNK-03",
   "rule": "Interest / rate mismatch",
   "leak_type": "BNK-03",
-  "counterparty": "ACC-020",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-005",
   "affected_ids": [
-   "C0001216",
-   "C0001217"
+   "C0001119"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 94.9,
+  "n_affected": 1,
+  "estimated_loss_usd": 12.21,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001216",
-     "counterparty": "ACC-020",
+     "id": "C0001119",
+     "counterparty": "ACC-005",
      "item": "loan_interest",
-     "ts": "2026-03-30",
-     "expected": 268.5336,
-     "charged": 196.53,
-     "loss": 72.0036
-    },
-    {
-     "id": "C0001217",
-     "counterparty": "ACC-020",
-     "item": "loan_interest",
-     "ts": "2026-04-05",
-     "expected": 107.132,
-     "charged": 84.24,
-     "loss": 22.892
+     "ts": "2026-06-14",
+     "expected": 50.5122,
+     "charged": 38.3,
+     "loss": 12.2122
     }
    ]
   }
@@ -1194,23 +1330,25 @@
   "rule_id": "BNK-03",
   "rule": "Interest / rate mismatch",
   "leak_type": "BNK-03",
-  "counterparty": "ACC-027",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-012",
   "affected_ids": [
-   "C0001261"
+   "C0001162"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 3.16,
+  "estimated_loss_usd": 87.26,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001261",
-     "counterparty": "ACC-027",
+     "id": "C0001162",
+     "counterparty": "ACC-012",
      "item": "loan_interest",
-     "ts": "2026-01-03",
-     "expected": 31.6319,
-     "charged": 28.47,
-     "loss": 3.1619
+     "ts": "2026-05-08",
+     "expected": 611.6608,
+     "charged": 524.4,
+     "loss": 87.2608
     }
    ]
   }
@@ -1221,23 +1359,25 @@
   "rule_id": "BNK-03",
   "rule": "Interest / rate mismatch",
   "leak_type": "BNK-03",
-  "counterparty": "ACC-033",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-020",
   "affected_ids": [
-   "C0001293"
+   "C0001213"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 6.95,
+  "estimated_loss_usd": 73.49,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001293",
-     "counterparty": "ACC-033",
+     "id": "C0001213",
+     "counterparty": "ACC-020",
      "item": "loan_interest",
-     "ts": "2026-03-09",
-     "expected": 342.6173,
-     "charged": 335.67,
-     "loss": 6.9473
+     "ts": "2026-04-25",
+     "expected": 343.9047,
+     "charged": 270.41,
+     "loss": 73.4947
     }
    ]
   }
@@ -1248,23 +1388,25 @@
   "rule_id": "BNK-03",
   "rule": "Interest / rate mismatch",
   "leak_type": "BNK-03",
-  "counterparty": "ACC-034",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-023",
   "affected_ids": [
-   "C0001297"
+   "C0001223"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 19.28,
+  "estimated_loss_usd": 162.29,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001297",
-     "counterparty": "ACC-034",
+     "id": "C0001223",
+     "counterparty": "ACC-023",
      "item": "loan_interest",
-     "ts": "2026-03-16",
-     "expected": 363.8734,
-     "charged": 344.59,
-     "loss": 19.2834
+     "ts": "2026-04-06",
+     "expected": 752.4081,
+     "charged": 590.12,
+     "loss": 162.2881
     }
    ]
   }
@@ -1275,23 +1417,25 @@
   "rule_id": "BNK-03",
   "rule": "Interest / rate mismatch",
   "leak_type": "BNK-03",
-  "counterparty": "ACC-038",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-025",
   "affected_ids": [
-   "C0001317"
+   "C0001237"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 54.89,
+  "estimated_loss_usd": 40.27,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001317",
-     "counterparty": "ACC-038",
+     "id": "C0001237",
+     "counterparty": "ACC-025",
      "item": "loan_interest",
-     "ts": "2026-01-09",
-     "expected": 579.8629,
-     "charged": 524.97,
-     "loss": 54.8929
+     "ts": "2026-01-29",
+     "expected": 150.2146,
+     "charged": 109.94,
+     "loss": 40.2746
     }
    ]
   }
@@ -1302,131 +1446,151 @@
   "rule_id": "BNK-03",
   "rule": "Interest / rate mismatch",
   "leak_type": "BNK-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-034",
+  "affected_ids": [
+   "C0001290",
+   "C0001294"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 32.94,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001290",
+     "counterparty": "ACC-034",
+     "item": "loan_interest",
+     "ts": "2026-03-13",
+     "expected": 219.0663,
+     "charged": 214.62,
+     "loss": 4.4463
+    },
+    {
+     "id": "C0001294",
+     "counterparty": "ACC-034",
+     "item": "loan_interest",
+     "ts": "2026-06-22",
+     "expected": 537.7072,
+     "charged": 509.21,
+     "loss": 28.4972
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-03-0047",
+  "pack": "banking",
+  "rule_id": "BNK-03",
+  "rule": "Interest / rate mismatch",
+  "leak_type": "BNK-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-038",
+  "affected_ids": [
+   "C0001311"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 51.43,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001311",
+     "counterparty": "ACC-038",
+     "item": "loan_interest",
+     "ts": "2026-01-11",
+     "expected": 543.2306,
+     "charged": 491.8,
+     "loss": 51.4306
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-03-0048",
+  "pack": "banking",
+  "rule_id": "BNK-03",
+  "rule": "Interest / rate mismatch",
+  "leak_type": "BNK-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "ACC-040",
   "affected_ids": [
-   "C0001332"
+   "C0001330"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 45.07,
+  "estimated_loss_usd": 8.29,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001332",
+     "id": "C0001330",
      "counterparty": "ACC-040",
      "item": "loan_interest",
-     "ts": "2026-01-08",
-     "expected": 208.9384,
-     "charged": 163.87,
-     "loss": 45.0684
+     "ts": "2026-05-20",
+     "expected": 82.8606,
+     "charged": 74.57,
+     "loss": 8.2906
     }
    ]
   }
  },
  {
-  "id": "BAN-BNK-04-0047",
+  "id": "BAN-BNK-03-OVER-0049",
   "pack": "banking",
-  "rule_id": "BNK-04",
-  "rule": "FX spread leak",
-  "leak_type": "BNK-04",
-  "counterparty": "ACC-003",
+  "rule_id": "BNK-03-OVER",
+  "rule": "Interest / rate mismatch (overbilling risk)",
+  "leak_type": "BNK-03-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "ACC-028",
   "affected_ids": [
-   "C0001389"
+   "C0001263"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 9.65,
+  "estimated_loss_usd": 24.31,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001389",
-     "counterparty": "ACC-003",
-     "item": "fx_conversion",
-     "ts": "2026-04-07",
-     "expected": 298.0931,
-     "charged": 288.44,
-     "loss": 9.6531
+     "id": "C0001263",
+     "counterparty": "ACC-028",
+     "item": "loan_interest",
+     "ts": "2026-06-17",
+     "expected": 339.3514,
+     "charged": 363.66,
+     "loss": 24.3086
     }
    ]
   }
  },
  {
-  "id": "BAN-BNK-04-0048",
+  "id": "BAN-BNK-03-OVER-0050",
   "pack": "banking",
-  "rule_id": "BNK-04",
-  "rule": "FX spread leak",
-  "leak_type": "BNK-04",
-  "counterparty": "ACC-004",
+  "rule_id": "BNK-03-OVER",
+  "rule": "Interest / rate mismatch (overbilling risk)",
+  "leak_type": "BNK-03-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "ACC-036",
   "affected_ids": [
-   "C0001401"
+   "C0001303"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 21.23,
+  "estimated_loss_usd": 110.17,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('loan_interest') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001401",
-     "counterparty": "ACC-004",
-     "item": "fx_conversion",
-     "ts": "2026-03-08",
-     "expected": 270.3608,
-     "charged": 249.13,
-     "loss": 21.2308
-    }
-   ]
-  }
- },
- {
-  "id": "BAN-BNK-04-0049",
-  "pack": "banking",
-  "rule_id": "BNK-04",
-  "rule": "FX spread leak",
-  "leak_type": "BNK-04",
-  "counterparty": "ACC-006",
-  "affected_ids": [
-   "C0001428"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 34.65,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001428",
-     "counterparty": "ACC-006",
-     "item": "fx_conversion",
-     "ts": "2026-05-14",
-     "expected": 353.8803,
-     "charged": 319.23,
-     "loss": 34.6503
-    }
-   ]
-  }
- },
- {
-  "id": "BAN-BNK-04-0050",
-  "pack": "banking",
-  "rule_id": "BNK-04",
-  "rule": "FX spread leak",
-  "leak_type": "BNK-04",
-  "counterparty": "ACC-007",
-  "affected_ids": [
-   "C0001436"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 42.17,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001436",
-     "counterparty": "ACC-007",
-     "item": "fx_conversion",
-     "ts": "2026-02-20",
-     "expected": 210.1177,
-     "charged": 167.95,
-     "loss": 42.1677
+     "id": "C0001303",
+     "counterparty": "ACC-036",
+     "item": "loan_interest",
+     "ts": "2026-06-09",
+     "expected": 592.4072,
+     "charged": 702.58,
+     "loss": 110.1728
     }
    ]
   }
@@ -1437,43 +1601,35 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-009",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-004",
   "affected_ids": [
-   "C0001466",
-   "C0001470",
-   "C0001482"
+   "C0001395",
+   "C0001398"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 56.58,
+  "n_affected": 2,
+  "estimated_loss_usd": 45.82,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001466",
-     "counterparty": "ACC-009",
+     "id": "C0001395",
+     "counterparty": "ACC-004",
      "item": "fx_conversion",
-     "ts": "2026-01-25",
-     "expected": 5.5467,
-     "charged": 4.05,
-     "loss": 1.4967
+     "ts": "2026-03-23",
+     "expected": 235.7326,
+     "charged": 212.65,
+     "loss": 23.0826
     },
     {
-     "id": "C0001470",
-     "counterparty": "ACC-009",
+     "id": "C0001398",
+     "counterparty": "ACC-004",
      "item": "fx_conversion",
-     "ts": "2026-03-19",
-     "expected": 196.7774,
-     "charged": 180.06,
-     "loss": 16.7174
-    },
-    {
-     "id": "C0001482",
-     "counterparty": "ACC-009",
-     "item": "fx_conversion",
-     "ts": "2026-06-18",
-     "expected": 304.4173,
-     "charged": 266.05,
-     "loss": 38.3673
+     "ts": "2026-05-28",
+     "expected": 84.444,
+     "charged": 61.71,
+     "loss": 22.734
     }
    ]
   }
@@ -1484,23 +1640,35 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-010",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-007",
   "affected_ids": [
-   "C0001496"
+   "C0001431-R",
+   "C0001432"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 4.93,
+  "n_affected": 2,
+  "estimated_loss_usd": 84.43,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001496",
-     "counterparty": "ACC-010",
+     "id": "C0001431-R",
+     "counterparty": "ACC-007",
      "item": "fx_conversion",
-     "ts": "2026-04-26",
-     "expected": 73.827,
-     "charged": 68.9,
-     "loss": 4.927
+     "ts": "2026-03-30",
+     "expected": 68.41,
+     "charged": 42.58,
+     "loss": 25.83
+    },
+    {
+     "id": "C0001432",
+     "counterparty": "ACC-007",
+     "item": "fx_conversion",
+     "ts": "2026-04-12",
+     "expected": 151.2312,
+     "charged": 92.63,
+     "loss": 58.6012
     }
    ]
   }
@@ -1511,53 +1679,25 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-012",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-008",
   "affected_ids": [
-   "C0001522",
-   "C0001527",
-   "C0001528",
-   "C0001530"
+   "C0001443"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 141.65,
+  "n_affected": 1,
+  "estimated_loss_usd": 8.11,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001522",
-     "counterparty": "ACC-012",
+     "id": "C0001443",
+     "counterparty": "ACC-008",
      "item": "fx_conversion",
-     "ts": "2026-02-13",
-     "expected": 336.7321,
-     "charged": 321.06,
-     "loss": 15.6721
-    },
-    {
-     "id": "C0001527",
-     "counterparty": "ACC-012",
-     "item": "fx_conversion",
-     "ts": "2026-03-09",
-     "expected": 116.5935,
-     "charged": 105.13,
-     "loss": 11.4635
-    },
-    {
-     "id": "C0001528",
-     "counterparty": "ACC-012",
-     "item": "fx_conversion",
-     "ts": "2026-03-14",
-     "expected": 408.6341,
-     "charged": 373.32,
-     "loss": 35.3141
-    },
-    {
-     "id": "C0001530",
-     "counterparty": "ACC-012",
-     "item": "fx_conversion",
-     "ts": "2026-04-17",
-     "expected": 204.3865,
-     "charged": 125.19,
-     "loss": 79.1965
+     "ts": "2026-02-03",
+     "expected": 250.4323,
+     "charged": 242.32,
+     "loss": 8.1123
     }
    ]
   }
@@ -1568,23 +1708,45 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-013",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-009",
   "affected_ids": [
-   "C0001545"
+   "C0001465",
+   "C0001468",
+   "C0001472"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 24.21,
+  "n_affected": 3,
+  "estimated_loss_usd": 75.21,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001545",
-     "counterparty": "ACC-013",
+     "id": "C0001465",
+     "counterparty": "ACC-009",
      "item": "fx_conversion",
-     "ts": "2026-01-27",
-     "expected": 229.3363,
-     "charged": 205.13,
-     "loss": 24.2063
+     "ts": "2026-04-16",
+     "expected": 16.6011,
+     "charged": 11.28,
+     "loss": 5.3211
+    },
+    {
+     "id": "C0001468",
+     "counterparty": "ACC-009",
+     "item": "fx_conversion",
+     "ts": "2026-04-24",
+     "expected": 215.5931,
+     "charged": 153.21,
+     "loss": 62.3831
+    },
+    {
+     "id": "C0001472",
+     "counterparty": "ACC-009",
+     "item": "fx_conversion",
+     "ts": "2026-05-31",
+     "expected": 71.1457,
+     "charged": 63.64,
+     "loss": 7.5057
     }
    ]
   }
@@ -1595,23 +1757,25 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-016",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-010",
   "affected_ids": [
-   "C0001599"
+   "C0001489"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 70.89,
+  "estimated_loss_usd": 2.28,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001599",
-     "counterparty": "ACC-016",
+     "id": "C0001489",
+     "counterparty": "ACC-010",
      "item": "fx_conversion",
-     "ts": "2026-01-04",
-     "expected": 411.4908,
-     "charged": 340.6,
-     "loss": 70.8908
+     "ts": "2026-05-07",
+     "expected": 34.1716,
+     "charged": 31.89,
+     "loss": 2.2816
     }
    ]
   }
@@ -1622,23 +1786,45 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-017",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-012",
   "affected_ids": [
-   "C0001619"
+   "C0001515",
+   "C0001520",
+   "C0001521"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 8.41,
+  "n_affected": 3,
+  "estimated_loss_usd": 44.31,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001619",
-     "counterparty": "ACC-017",
+     "id": "C0001515",
+     "counterparty": "ACC-012",
      "item": "fx_conversion",
-     "ts": "2026-01-12",
-     "expected": 35.4723,
-     "charged": 27.06,
-     "loss": 8.4123
+     "ts": "2026-02-24",
+     "expected": 238.8872,
+     "charged": 227.77,
+     "loss": 11.1172
+    },
+    {
+     "id": "C0001520",
+     "counterparty": "ACC-012",
+     "item": "fx_conversion",
+     "ts": "2026-03-20",
+     "expected": 82.7147,
+     "charged": 74.58,
+     "loss": 8.1347
+    },
+    {
+     "id": "C0001521",
+     "counterparty": "ACC-012",
+     "item": "fx_conversion",
+     "ts": "2026-03-25",
+     "expected": 289.8965,
+     "charged": 264.84,
+     "loss": 25.0565
     }
    ]
   }
@@ -1649,33 +1835,25 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-021",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-013",
   "affected_ids": [
-   "C0001689",
-   "C0001691"
+   "C0001548"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 31.31,
+  "n_affected": 1,
+  "estimated_loss_usd": 6.22,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001689",
-     "counterparty": "ACC-021",
+     "id": "C0001548",
+     "counterparty": "ACC-013",
      "item": "fx_conversion",
-     "ts": "2026-04-14",
-     "expected": 132.2079,
-     "charged": 108.8,
-     "loss": 23.4079
-    },
-    {
-     "id": "C0001691",
-     "counterparty": "ACC-021",
-     "item": "fx_conversion",
-     "ts": "2026-05-10",
-     "expected": 111.4629,
-     "charged": 103.56,
-     "loss": 7.9029
+     "ts": "2026-06-15",
+     "expected": 296.9345,
+     "charged": 290.71,
+     "loss": 6.2245
     }
    ]
   }
@@ -1686,23 +1864,25 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-023",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-014",
   "affected_ids": [
-   "C0001715"
+   "C0001551"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 33.53,
+  "estimated_loss_usd": 8.13,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001715",
-     "counterparty": "ACC-023",
+     "id": "C0001551",
+     "counterparty": "ACC-014",
      "item": "fx_conversion",
-     "ts": "2026-02-24",
-     "expected": 107.0604,
-     "charged": 73.53,
-     "loss": 33.5304
+     "ts": "2026-01-06",
+     "expected": 64.5168,
+     "charged": 56.39,
+     "loss": 8.1268
     }
    ]
   }
@@ -1713,33 +1893,35 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-026",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-015",
   "affected_ids": [
-   "C0001769",
-   "C0001775"
+   "C0001567",
+   "C0001573"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 60.35,
+  "estimated_loss_usd": 66.14,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001769",
-     "counterparty": "ACC-026",
+     "id": "C0001567",
+     "counterparty": "ACC-015",
      "item": "fx_conversion",
-     "ts": "2026-01-31",
-     "expected": 181.2017,
-     "charged": 128.77,
-     "loss": 52.4317
+     "ts": "2026-01-21",
+     "expected": 339.0773,
+     "charged": 310.26,
+     "loss": 28.8173
     },
     {
-     "id": "C0001775",
-     "counterparty": "ACC-026",
+     "id": "C0001573",
+     "counterparty": "ACC-015",
      "item": "fx_conversion",
-     "ts": "2026-03-31",
-     "expected": 60.1929,
-     "charged": 52.27,
-     "loss": 7.9229
+     "ts": "2026-03-28",
+     "expected": 157.4066,
+     "charged": 120.08,
+     "loss": 37.3266
     }
    ]
   }
@@ -1750,23 +1932,35 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-032",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-017",
   "affected_ids": [
-   "C0001895"
+   "C0001622",
+   "C0001623"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 24.72,
+  "n_affected": 2,
+  "estimated_loss_usd": 16.04,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001895",
-     "counterparty": "ACC-032",
+     "id": "C0001622",
+     "counterparty": "ACC-017",
      "item": "fx_conversion",
-     "ts": "2026-05-20",
-     "expected": 65.4613,
-     "charged": 40.74,
-     "loss": 24.7213
+     "ts": "2026-04-27",
+     "expected": 57.0782,
+     "charged": 45.62,
+     "loss": 11.4582
+    },
+    {
+     "id": "C0001623",
+     "counterparty": "ACC-017",
+     "item": "fx_conversion",
+     "ts": "2026-05-31",
+     "expected": 58.3119,
+     "charged": 53.73,
+     "loss": 4.5819
     }
    ]
   }
@@ -1777,23 +1971,25 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-035",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-021",
   "affected_ids": [
-   "C0001940"
+   "C0001684"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 31.26,
+  "estimated_loss_usd": 12.19,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001940",
-     "counterparty": "ACC-035",
+     "id": "C0001684",
+     "counterparty": "ACC-021",
      "item": "fx_conversion",
-     "ts": "2026-03-20",
-     "expected": 136.5841,
-     "charged": 105.32,
-     "loss": 31.2641
+     "ts": "2026-05-21",
+     "expected": 171.9691,
+     "charged": 159.78,
+     "loss": 12.1891
     }
    ]
   }
@@ -1804,23 +2000,35 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-037",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-022",
   "affected_ids": [
-   "C0001963"
+   "C0001694",
+   "C0001700"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 1.65,
+  "n_affected": 2,
+  "estimated_loss_usd": 54.58,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001963",
-     "counterparty": "ACC-037",
+     "id": "C0001694",
+     "counterparty": "ACC-022",
      "item": "fx_conversion",
-     "ts": "2026-02-15",
-     "expected": 78.5865,
-     "charged": 76.94,
-     "loss": 1.6465
+     "ts": "2026-02-24",
+     "expected": 126.3937,
+     "charged": 88.86,
+     "loss": 37.5337
+    },
+    {
+     "id": "C0001700",
+     "counterparty": "ACC-022",
+     "item": "fx_conversion",
+     "ts": "2026-04-21",
+     "expected": 129.4253,
+     "charged": 112.38,
+     "loss": 17.0453
     }
    ]
   }
@@ -1831,174 +2039,400 @@
   "rule_id": "BNK-04",
   "rule": "FX spread leak",
   "leak_type": "BNK-04",
-  "counterparty": "ACC-038",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-023",
   "affected_ids": [
-   "C0001984",
-   "C0001987"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 264.08,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001984",
-     "counterparty": "ACC-038",
-     "item": "fx_conversion",
-     "ts": "2026-05-16",
-     "expected": 469.9903,
-     "charged": 319.36,
-     "loss": 150.6303
-    },
-    {
-     "id": "C0001987",
-     "counterparty": "ACC-038",
-     "item": "fx_conversion",
-     "ts": "2026-06-14",
-     "expected": 381.9982,
-     "charged": 268.55,
-     "loss": 113.4482
-    }
-   ]
-  }
- },
- {
-  "id": "BAN-BNK-05-0064",
-  "pack": "banking",
-  "rule_id": "BNK-05",
-  "rule": "Dormant-account fees not charged",
-  "leak_type": "BNK-05",
-  "counterparty": "ACC-001",
-  "affected_ids": [
-   "E0000966"
+   "C0001716"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 4.93,
+  "estimated_loss_usd": 5.05,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "E0000966",
+     "id": "C0001716",
+     "counterparty": "ACC-023",
+     "item": "fx_conversion",
+     "ts": "2026-05-09",
+     "expected": 22.0929,
+     "charged": 17.04,
+     "loss": 5.0529
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-04-0064",
+  "pack": "banking",
+  "rule_id": "BNK-04",
+  "rule": "FX spread leak",
+  "leak_type": "BNK-04",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-034",
+  "affected_ids": [
+   "C0001917"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 3.55,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001917",
+     "counterparty": "ACC-034",
+     "item": "fx_conversion",
+     "ts": "2026-04-29",
+     "expected": 20.6317,
+     "charged": 17.08,
+     "loss": 3.5517
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-04-0065",
+  "pack": "banking",
+  "rule_id": "BNK-04",
+  "rule": "FX spread leak",
+  "leak_type": "BNK-04",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-035",
+  "affected_ids": [
+   "C0001925"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 40.73,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001925",
+     "counterparty": "ACC-035",
+     "item": "fx_conversion",
+     "ts": "2026-01-15",
+     "expected": 230.0709,
+     "charged": 189.34,
+     "loss": 40.7309
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-04-0066",
+  "pack": "banking",
+  "rule_id": "BNK-04",
+  "rule": "FX spread leak",
+  "leak_type": "BNK-04",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "ACC-036",
+  "affected_ids": [
+   "C0001952"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 41.83,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001952",
+     "counterparty": "ACC-036",
+     "item": "fx_conversion",
+     "ts": "2026-06-27",
+     "expected": 133.5635,
+     "charged": 91.73,
+     "loss": 41.8335
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-04-OVER-0067",
+  "pack": "banking",
+  "rule_id": "BNK-04-OVER",
+  "rule": "FX spread leak (overbilling risk)",
+  "leak_type": "BNK-04-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "ACC-002",
+  "affected_ids": [
+   "C0001359"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 27.09,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001359",
+     "counterparty": "ACC-002",
+     "item": "fx_conversion",
+     "ts": "2026-04-18",
+     "expected": 209.5915,
+     "charged": 236.68,
+     "loss": 27.0885
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-04-OVER-0068",
+  "pack": "banking",
+  "rule_id": "BNK-04-OVER",
+  "rule": "FX spread leak (overbilling risk)",
+  "leak_type": "BNK-04-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "ACC-011",
+  "affected_ids": [
+   "C0001501"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 10.79,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001501",
+     "counterparty": "ACC-011",
+     "item": "fx_conversion",
+     "ts": "2026-04-06",
+     "expected": 172.2903,
+     "charged": 183.08,
+     "loss": 10.7897
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-04-OVER-0069",
+  "pack": "banking",
+  "rule_id": "BNK-04-OVER",
+  "rule": "FX spread leak (overbilling risk)",
+  "leak_type": "BNK-04-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "ACC-029",
+  "affected_ids": [
+   "C0001826"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 46.81,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001826",
+     "counterparty": "ACC-029",
+     "item": "fx_conversion",
+     "ts": "2026-06-03",
+     "expected": 292.6072,
+     "charged": 339.42,
+     "loss": 46.8128
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-04-OVER-0070",
+  "pack": "banking",
+  "rule_id": "BNK-04-OVER",
+  "rule": "FX spread leak (overbilling risk)",
+  "leak_type": "BNK-04-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "ACC-035",
+  "affected_ids": [
+   "C0001926",
+   "C0001936"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 12.68,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('fx_conversion') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001926",
+     "counterparty": "ACC-035",
+     "item": "fx_conversion",
+     "ts": "2026-01-18",
+     "expected": 21.079,
+     "charged": 26.48,
+     "loss": 5.401
+    },
+    {
+     "id": "C0001936",
+     "counterparty": "ACC-035",
+     "item": "fx_conversion",
+     "ts": "2026-05-01",
+     "expected": 45.5699,
+     "charged": 52.85,
+     "loss": 7.2801
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-05-0071",
+  "pack": "banking",
+  "rule_id": "BNK-05",
+  "rule": "Dormant-account fees not charged",
+  "leak_type": "BNK-05",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-001",
+  "affected_ids": [
+   "E0000960"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 2.13,
+  "evidence": {
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
+   "sample_rows": [
+    {
+     "id": "E0000960",
      "counterparty": "ACC-001",
      "item": "dormancy_fee",
-     "ts": "2026-05-25",
-     "loss": 4.9307
+     "ts": "2026-06-07",
+     "loss": 2.1346
     }
    ]
   }
  },
  {
-  "id": "BAN-BNK-05-0065",
+  "id": "BAN-BNK-05-0072",
   "pack": "banking",
   "rule_id": "BNK-05",
   "rule": "Dormant-account fees not charged",
   "leak_type": "BNK-05",
-  "counterparty": "ACC-005",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-006",
   "affected_ids": [
-   "E0000986",
-   "E0000987"
+   "E0000982"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 5.89,
+  "n_affected": 1,
+  "estimated_loss_usd": 2.6,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000986",
-     "counterparty": "ACC-005",
+     "id": "E0000982",
+     "counterparty": "ACC-006",
      "item": "dormancy_fee",
-     "ts": "2026-05-18",
-     "loss": 2.9463
-    },
-    {
-     "id": "E0000987",
-     "counterparty": "ACC-005",
-     "item": "dormancy_fee",
-     "ts": "2026-05-24",
-     "loss": 2.9463
+     "ts": "2026-02-16",
+     "loss": 2.6023
     }
    ]
   }
  },
  {
-  "id": "BAN-BNK-05-0066",
+  "id": "BAN-BNK-05-0073",
   "pack": "banking",
   "rule_id": "BNK-05",
   "rule": "Dormant-account fees not charged",
   "leak_type": "BNK-05",
-  "counterparty": "ACC-021",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-020",
   "affected_ids": [
-   "E0001032",
-   "E0001033"
+   "E0001020"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 4.29,
+  "n_affected": 1,
+  "estimated_loss_usd": 4.87,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001032",
-     "counterparty": "ACC-021",
+     "id": "E0001020",
+     "counterparty": "ACC-020",
      "item": "dormancy_fee",
-     "ts": "2026-03-13",
-     "loss": 2.1468
-    },
-    {
-     "id": "E0001033",
-     "counterparty": "ACC-021",
-     "item": "dormancy_fee",
-     "ts": "2026-04-09",
-     "loss": 2.1468
+     "ts": "2026-04-16",
+     "loss": 4.8665
     }
    ]
   }
  },
  {
-  "id": "BAN-BNK-05-0067",
+  "id": "BAN-BNK-05-0074",
   "pack": "banking",
   "rule_id": "BNK-05",
   "rule": "Dormant-account fees not charged",
   "leak_type": "BNK-05",
-  "counterparty": "ACC-036",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-027",
+  "affected_ids": [
+   "E0001044"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 2.75,
+  "evidence": {
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
+   "sample_rows": [
+    {
+     "id": "E0001044",
+     "counterparty": "ACC-027",
+     "item": "dormancy_fee",
+     "ts": "2026-02-04",
+     "loss": 2.7471
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-05-0075",
+  "pack": "banking",
+  "rule_id": "BNK-05",
+  "rule": "Dormant-account fees not charged",
+  "leak_type": "BNK-05",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-034",
+  "affected_ids": [
+   "E0001073"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 4.48,
+  "evidence": {
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
+   "sample_rows": [
+    {
+     "id": "E0001073",
+     "counterparty": "ACC-034",
+     "item": "dormancy_fee",
+     "ts": "2026-04-30",
+     "loss": 4.4831
+    }
+   ]
+  }
+ },
+ {
+  "id": "BAN-BNK-05-0076",
+  "pack": "banking",
+  "rule_id": "BNK-05",
+  "rule": "Dormant-account fees not charged",
+  "leak_type": "BNK-05",
+  "kind": "unbilled",
+  "category": "recoverable",
+  "counterparty": "ACC-039",
   "affected_ids": [
    "E0001091"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 3.59,
+  "estimated_loss_usd": 2.98,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
      "id": "E0001091",
-     "counterparty": "ACC-036",
+     "counterparty": "ACC-039",
      "item": "dormancy_fee",
-     "ts": "2026-04-29",
-     "loss": 3.5853
-    }
-   ]
-  }
- },
- {
-  "id": "BAN-BNK-05-0068",
-  "pack": "banking",
-  "rule_id": "BNK-05",
-  "rule": "Dormant-account fees not charged",
-  "leak_type": "BNK-05",
-  "counterparty": "ACC-040",
-  "affected_ids": [
-   "E0001104"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 4.77,
-  "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('dormancy_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 5 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
-   "sample_rows": [
-    {
-     "id": "E0001104",
-     "counterparty": "ACC-040",
-     "item": "dormancy_fee",
-     "ts": "2026-06-03",
-     "loss": 4.7717
+     "ts": "2026-01-10",
+     "loss": 2.9781
     }
    ]
   }

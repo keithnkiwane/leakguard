@@ -26,7 +26,7 @@ def ids(findings):
 
 
 def test_rule_kinds_documented():
-    assert set(RULE_KINDS) == {"unbilled", "rate_mismatch", "unapproved_waiver", "uncollected", "share_underreport", "billing_lag"}
+    assert set(RULE_KINDS) == {"unbilled", "rate_mismatch", "unapproved_waiver", "uncollected", "share_underreport", "billing_lag", "overbilling"}
 
 
 def test_unbilled_respects_grace():

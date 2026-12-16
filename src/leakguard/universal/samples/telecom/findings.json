@@ -5,37 +5,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-001",
   "affected_ids": [
-   "E0000013",
    "E0000037",
-   "E0003044"
+   "E0001850"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 2.8,
+  "n_affected": 2,
+  "estimated_loss_usd": 11.46,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
-    {
-     "id": "E0000013",
-     "counterparty": "SUB-001",
-     "item": "voice_min",
-     "ts": "2026-01-20",
-     "loss": 1.5231
-    },
     {
      "id": "E0000037",
      "counterparty": "SUB-001",
      "item": "voice_min",
-     "ts": "2026-03-02",
-     "loss": 1.2462
+     "ts": "2026-02-24",
+     "loss": 2.5846
     },
     {
-     "id": "E0003044",
+     "id": "E0001850",
      "counterparty": "SUB-001",
-     "item": "sms",
-     "ts": "2026-01-29",
-     "loss": 0.0305
+     "item": "data_mb",
+     "ts": "2026-04-01",
+     "loss": 8.8706
     }
    ]
   }
@@ -46,29 +40,47 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-002",
   "affected_ids": [
-   "E0000122",
-   "E0000133"
+   "E0000095",
+   "E0000125",
+   "E0001888",
+   "E0001900"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 2.32,
+  "n_affected": 4,
+  "estimated_loss_usd": 57.69,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000122",
+     "id": "E0000095",
      "counterparty": "SUB-002",
      "item": "voice_min",
-     "ts": "2026-04-06",
-     "loss": 1.967
+     "ts": "2026-02-02",
+     "loss": 2.56
     },
     {
-     "id": "E0000133",
+     "id": "E0000125",
      "counterparty": "SUB-002",
      "item": "voice_min",
-     "ts": "2026-04-20",
-     "loss": 0.353
+     "ts": "2026-04-04",
+     "loss": 0.0492
+    },
+    {
+     "id": "E0001888",
+     "counterparty": "SUB-002",
+     "item": "data_mb",
+     "ts": "2026-03-11",
+     "loss": 19.1093
+    },
+    {
+     "id": "E0001900",
+     "counterparty": "SUB-002",
+     "item": "data_mb",
+     "ts": "2026-04-05",
+     "loss": 35.9705
     }
    ]
   }
@@ -79,45 +91,56 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-003",
   "affected_ids": [
-   "E0000195",
-   "E0000200",
-   "E0001943",
-   "E0003122"
+   "E0000162",
+   "E0000192",
+   "E0000203",
+   "E0001946",
+   "E0003115",
+   "E0003139"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 40.94,
+  "n_affected": 6,
+  "estimated_loss_usd": 49.1,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000195",
+     "id": "E0000162",
      "counterparty": "SUB-003",
      "item": "voice_min",
-     "ts": "2026-03-20",
-     "loss": 1.3133
+     "ts": "2026-01-13",
+     "loss": 0.6093
     },
     {
-     "id": "E0000200",
+     "id": "E0000192",
      "counterparty": "SUB-003",
      "item": "voice_min",
-     "ts": "2026-03-25",
-     "loss": 1.5869
+     "ts": "2026-03-01",
+     "loss": 1.6452
     },
     {
-     "id": "E0001943",
+     "id": "E0000203",
+     "counterparty": "SUB-003",
+     "item": "voice_min",
+     "ts": "2026-03-19",
+     "loss": 0.8835
+    },
+    {
+     "id": "E0001946",
      "counterparty": "SUB-003",
      "item": "data_mb",
-     "ts": "2026-01-31",
-     "loss": 37.7511
+     "ts": "2026-04-18",
+     "loss": 45.5934
     },
     {
-     "id": "E0003122",
+     "id": "E0003115",
      "counterparty": "SUB-003",
      "item": "sms",
-     "ts": "2026-01-21",
-     "loss": 0.2849
+     "ts": "2026-01-11",
+     "loss": 0.1481
     }
    ]
   }
@@ -128,53 +151,47 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-004",
   "affected_ids": [
-   "E0002001",
-   "E0002024",
-   "E0003156",
-   "E0003189",
-   "E0003190"
+   "E0001995",
+   "E0003157",
+   "E0003174",
+   "E0003182"
   ],
-  "n_affected": 5,
-  "estimated_loss_usd": 39.76,
+  "n_affected": 4,
+  "estimated_loss_usd": 18.39,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0002001",
+     "id": "E0001995",
      "counterparty": "SUB-004",
      "item": "data_mb",
-     "ts": "2026-03-05",
-     "loss": 6.6436
+     "ts": "2026-04-19",
+     "loss": 17.6556
     },
     {
-     "id": "E0002024",
-     "counterparty": "SUB-004",
-     "item": "data_mb",
-     "ts": "2026-04-24",
-     "loss": 32.4188
-    },
-    {
-     "id": "E0003156",
+     "id": "E0003157",
      "counterparty": "SUB-004",
      "item": "sms",
-     "ts": "2026-01-07",
-     "loss": 0.2178
+     "ts": "2026-01-30",
+     "loss": 0.0812
     },
     {
-     "id": "E0003189",
+     "id": "E0003174",
      "counterparty": "SUB-004",
      "item": "sms",
-     "ts": "2026-04-02",
-     "loss": 0.2956
+     "ts": "2026-03-03",
+     "loss": 0.325
     },
     {
-     "id": "E0003190",
+     "id": "E0003182",
      "counterparty": "SUB-004",
      "item": "sms",
-     "ts": "2026-04-09",
-     "loss": 0.1867
+     "ts": "2026-04-08",
+     "loss": 0.325
     }
    ]
   }
@@ -185,54 +202,57 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-005",
   "affected_ids": [
-   "E0000310",
-   "E0000339",
-   "E0002044",
-   "E0003216",
-   "E0003238",
-   "E0003239"
+   "E0000313",
+   "E0000338",
+   "E0002012",
+   "E0002034",
+   "E0003208",
+   "E0003219",
+   "E0003222"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 14.01,
+  "n_affected": 7,
+  "estimated_loss_usd": 31.0,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000310",
+     "id": "E0000313",
      "counterparty": "SUB-005",
      "item": "voice_min",
-     "ts": "2026-01-23",
-     "loss": 0.9158
+     "ts": "2026-01-17",
+     "loss": 1.1096
     },
     {
-     "id": "E0000339",
+     "id": "E0000338",
      "counterparty": "SUB-005",
      "item": "voice_min",
-     "ts": "2026-03-11",
-     "loss": 1.5818
+     "ts": "2026-02-20",
+     "loss": 1.6139
     },
     {
-     "id": "E0002044",
+     "id": "E0002012",
      "counterparty": "SUB-005",
      "item": "data_mb",
-     "ts": "2026-02-09",
-     "loss": 10.878
+     "ts": "2026-02-04",
+     "loss": 1.4843
     },
     {
-     "id": "E0003216",
+     "id": "E0002034",
      "counterparty": "SUB-005",
-     "item": "sms",
-     "ts": "2026-02-14",
-     "loss": 0.2114
+     "item": "data_mb",
+     "ts": "2026-03-12",
+     "loss": 25.7607
     },
     {
-     "id": "E0003238",
+     "id": "E0003208",
      "counterparty": "SUB-005",
      "item": "sms",
-     "ts": "2026-04-24",
-     "loss": 0.3171
+     "ts": "2026-02-07",
+     "loss": 0.2143
     }
    ]
   }
@@ -243,29 +263,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-006",
   "affected_ids": [
-   "E0000372",
-   "E0003270"
+   "E0000388",
+   "E0003262"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 0.88,
+  "estimated_loss_usd": 0.36,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000372",
+     "id": "E0000388",
      "counterparty": "SUB-006",
      "item": "voice_min",
-     "ts": "2026-01-05",
-     "loss": 0.7555
+     "ts": "2026-01-22",
+     "loss": 0.2935
     },
     {
-     "id": "E0003270",
+     "id": "E0003262",
      "counterparty": "SUB-006",
      "item": "sms",
-     "ts": "2026-04-16",
-     "loss": 0.1228
+     "ts": "2026-04-14",
+     "loss": 0.0628
     }
    ]
   }
@@ -276,45 +298,56 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-007",
   "affected_ids": [
+   "E0000442",
+   "E0000463",
    "E0000475",
-   "E0002128",
-   "E0002165",
-   "E0003286"
+   "E0000488",
+   "E0002115",
+   "E0002120"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 41.89,
+  "n_affected": 6,
+  "estimated_loss_usd": 81.3,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
+    {
+     "id": "E0000442",
+     "counterparty": "SUB-007",
+     "item": "voice_min",
+     "ts": "2026-01-10",
+     "loss": 1.3924
+    },
+    {
+     "id": "E0000463",
+     "counterparty": "SUB-007",
+     "item": "voice_min",
+     "ts": "2026-02-13",
+     "loss": 1.7266
+    },
     {
      "id": "E0000475",
      "counterparty": "SUB-007",
      "item": "voice_min",
-     "ts": "2026-03-12",
-     "loss": 0.1368
+     "ts": "2026-03-02",
+     "loss": 2.6178
     },
     {
-     "id": "E0002128",
+     "id": "E0000488",
+     "counterparty": "SUB-007",
+     "item": "voice_min",
+     "ts": "2026-03-18",
+     "loss": 0.7798
+    },
+    {
+     "id": "E0002115",
      "counterparty": "SUB-007",
      "item": "data_mb",
-     "ts": "2026-01-13",
-     "loss": 13.1945
-    },
-    {
-     "id": "E0002165",
-     "counterparty": "SUB-007",
-     "item": "data_mb",
-     "ts": "2026-03-31",
-     "loss": 27.938
-    },
-    {
-     "id": "E0003286",
-     "counterparty": "SUB-007",
-     "item": "sms",
-     "ts": "2026-01-27",
-     "loss": 0.619
+     "ts": "2026-01-31",
+     "loss": 40.0176
     }
    ]
   }
@@ -325,54 +358,23 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-008",
   "affected_ids": [
-   "E0000532",
-   "E0002216",
-   "E0002222",
-   "E0002223",
-   "E0003326",
-   "E0003327"
+   "E0002200"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 53.64,
+  "n_affected": 1,
+  "estimated_loss_usd": 12.64,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000532",
-     "counterparty": "SUB-008",
-     "item": "voice_min",
-     "ts": "2026-01-25",
-     "loss": 3.399
-    },
-    {
-     "id": "E0002216",
+     "id": "E0002200",
      "counterparty": "SUB-008",
      "item": "data_mb",
-     "ts": "2026-03-25",
-     "loss": 31.6489
-    },
-    {
-     "id": "E0002222",
-     "counterparty": "SUB-008",
-     "item": "data_mb",
-     "ts": "2026-04-12",
-     "loss": 13.7758
-    },
-    {
-     "id": "E0002223",
-     "counterparty": "SUB-008",
-     "item": "data_mb",
-     "ts": "2026-04-21",
-     "loss": 4.4775
-    },
-    {
-     "id": "E0003326",
-     "counterparty": "SUB-008",
-     "item": "sms",
-     "ts": "2026-01-29",
-     "loss": 0.2964
+     "ts": "2026-04-01",
+     "loss": 12.6379
     }
    ]
   }
@@ -383,45 +385,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-009",
   "affected_ids": [
-   "E0000626",
-   "E0000632",
-   "E0002256",
-   "E0003378"
+   "E0002213",
+   "E0002242"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 36.72,
+  "n_affected": 2,
+  "estimated_loss_usd": 30.99,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000626",
-     "counterparty": "SUB-009",
-     "item": "voice_min",
-     "ts": "2026-03-21",
-     "loss": 1.338
-    },
-    {
-     "id": "E0000632",
-     "counterparty": "SUB-009",
-     "item": "voice_min",
-     "ts": "2026-03-27",
-     "loss": 1.687
-    },
-    {
-     "id": "E0002256",
+     "id": "E0002213",
      "counterparty": "SUB-009",
      "item": "data_mb",
-     "ts": "2026-03-18",
-     "loss": 33.6547
+     "ts": "2026-01-07",
+     "loss": 18.954
     },
     {
-     "id": "E0003378",
+     "id": "E0002242",
      "counterparty": "SUB-009",
-     "item": "sms",
-     "ts": "2026-04-16",
-     "loss": 0.0401
+     "item": "data_mb",
+     "ts": "2026-03-03",
+     "loss": 12.034
     }
    ]
   }
@@ -432,37 +420,56 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-010",
   "affected_ids": [
-   "E0000692",
-   "E0000726",
-   "E0003409"
+   "E0000669",
+   "E0000694",
+   "E0000703",
+   "E0002303",
+   "E0003396",
+   "E0003403"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 1.21,
+  "n_affected": 6,
+  "estimated_loss_usd": 16.06,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000692",
+     "id": "E0000669",
      "counterparty": "SUB-010",
      "item": "voice_min",
-     "ts": "2026-03-02",
-     "loss": 0.4589
+     "ts": "2026-01-15",
+     "loss": 1.5761
     },
     {
-     "id": "E0000726",
+     "id": "E0000694",
      "counterparty": "SUB-010",
      "item": "voice_min",
-     "ts": "2026-04-21",
-     "loss": 0.4262
+     "ts": "2026-03-06",
+     "loss": 1.273
     },
     {
-     "id": "E0003409",
+     "id": "E0000703",
+     "counterparty": "SUB-010",
+     "item": "voice_min",
+     "ts": "2026-03-15",
+     "loss": 2.7279
+    },
+    {
+     "id": "E0002303",
+     "counterparty": "SUB-010",
+     "item": "data_mb",
+     "ts": "2026-03-29",
+     "loss": 9.6817
+    },
+    {
+     "id": "E0003396",
      "counterparty": "SUB-010",
      "item": "sms",
-     "ts": "2026-03-18",
-     "loss": 0.3269
+     "ts": "2026-03-04",
+     "loss": 0.3804
     }
    ]
   }
@@ -473,37 +480,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-011",
   "affected_ids": [
-   "E0000741",
-   "E0002331",
-   "E0002334"
+   "E0000785",
+   "E0003439"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 31.75,
+  "n_affected": 2,
+  "estimated_loss_usd": 1.38,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000741",
+     "id": "E0000785",
      "counterparty": "SUB-011",
      "item": "voice_min",
-     "ts": "2026-01-18",
-     "loss": 1.9234
+     "ts": "2026-04-21",
+     "loss": 1.3024
     },
     {
-     "id": "E0002331",
+     "id": "E0003439",
      "counterparty": "SUB-011",
-     "item": "data_mb",
-     "ts": "2026-01-20",
-     "loss": 16.4833
-    },
-    {
-     "id": "E0002334",
-     "counterparty": "SUB-011",
-     "item": "data_mb",
-     "ts": "2026-01-27",
-     "loss": 13.3419
+     "item": "sms",
+     "ts": "2026-02-25",
+     "loss": 0.0757
     }
    ]
   }
@@ -514,37 +515,47 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-012",
   "affected_ids": [
-   "E0000838",
-   "E0002398",
-   "E0003497"
+   "E0000837",
+   "E0003479",
+   "E0003491",
+   "E0003492"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 10.02,
+  "n_affected": 4,
+  "estimated_loss_usd": 2.44,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000838",
+     "id": "E0000837",
      "counterparty": "SUB-012",
      "item": "voice_min",
-     "ts": "2026-03-05",
-     "loss": 0.9774
+     "ts": "2026-03-16",
+     "loss": 1.4279
     },
     {
-     "id": "E0002398",
-     "counterparty": "SUB-012",
-     "item": "data_mb",
-     "ts": "2026-02-28",
-     "loss": 8.9207
-    },
-    {
-     "id": "E0003497",
+     "id": "E0003479",
      "counterparty": "SUB-012",
      "item": "sms",
-     "ts": "2026-04-07",
-     "loss": 0.1219
+     "ts": "2026-02-27",
+     "loss": 0.3366
+    },
+    {
+     "id": "E0003491",
+     "counterparty": "SUB-012",
+     "item": "sms",
+     "ts": "2026-04-12",
+     "loss": 0.3977
+    },
+    {
+     "id": "E0003492",
+     "counterparty": "SUB-012",
+     "item": "sms",
+     "ts": "2026-04-15",
+     "loss": 0.2754
     }
    ]
   }
@@ -555,54 +566,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-013",
   "affected_ids": [
-   "E0000885",
-   "E0000928",
-   "E0002427",
-   "E0002439",
-   "E0003505",
-   "E0003523"
+   "E0000924",
+   "E0003498"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 47.31,
+  "n_affected": 2,
+  "estimated_loss_usd": 0.58,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000885",
+     "id": "E0000924",
      "counterparty": "SUB-013",
      "item": "voice_min",
-     "ts": "2026-01-16",
-     "loss": 1.5001
+     "ts": "2026-03-28",
+     "loss": 0.5315
     },
     {
-     "id": "E0000928",
-     "counterparty": "SUB-013",
-     "item": "voice_min",
-     "ts": "2026-03-10",
-     "loss": 1.7928
-    },
-    {
-     "id": "E0002427",
-     "counterparty": "SUB-013",
-     "item": "data_mb",
-     "ts": "2026-01-12",
-     "loss": 30.8015
-    },
-    {
-     "id": "E0002439",
-     "counterparty": "SUB-013",
-     "item": "data_mb",
-     "ts": "2026-02-11",
-     "loss": 13.0871
-    },
-    {
-     "id": "E0003505",
+     "id": "E0003498",
      "counterparty": "SUB-013",
      "item": "sms",
-     "ts": "2026-01-07",
-     "loss": 0.0316
+     "ts": "2026-01-06",
+     "loss": 0.0515
     }
    ]
   }
@@ -613,57 +601,47 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-014",
   "affected_ids": [
-   "E0000965",
-   "E0000977",
-   "E0001031",
-   "E0002491",
-   "E0002509",
-   "E0002516",
-   "E0002517",
-   "E0002521",
-   "E0002523"
+   "E0001008",
+   "E0002467",
+   "E0002470",
+   "E0003546"
   ],
-  "n_affected": 9,
-  "estimated_loss_usd": 151.23,
+  "n_affected": 4,
+  "estimated_loss_usd": 48.94,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000965",
+     "id": "E0001008",
      "counterparty": "SUB-014",
      "item": "voice_min",
-     "ts": "2026-01-01",
-     "loss": 0.6814
+     "ts": "2026-03-31",
+     "loss": 2.2479
     },
     {
-     "id": "E0000977",
-     "counterparty": "SUB-014",
-     "item": "voice_min",
-     "ts": "2026-01-18",
-     "loss": 0.5333
-    },
-    {
-     "id": "E0001031",
-     "counterparty": "SUB-014",
-     "item": "voice_min",
-     "ts": "2026-04-09",
-     "loss": 0.5629
-    },
-    {
-     "id": "E0002491",
+     "id": "E0002467",
      "counterparty": "SUB-014",
      "item": "data_mb",
-     "ts": "2026-02-06",
-     "loss": 39.6451
+     "ts": "2026-01-08",
+     "loss": 20.1785
     },
     {
-     "id": "E0002509",
+     "id": "E0002470",
      "counterparty": "SUB-014",
      "item": "data_mb",
-     "ts": "2026-03-11",
-     "loss": 32.4283
+     "ts": "2026-01-10",
+     "loss": 26.2261
+    },
+    {
+     "id": "E0003546",
+     "counterparty": "SUB-014",
+     "item": "sms",
+     "ts": "2026-01-28",
+     "loss": 0.2871
     }
    ]
   }
@@ -674,29 +652,56 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-015",
   "affected_ids": [
-   "E0001050",
-   "E0001064"
+   "E0001031",
+   "E0001059",
+   "E0001078",
+   "E0002530",
+   "E0002555",
+   "E0002558"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 4.52,
+  "n_affected": 6,
+  "estimated_loss_usd": 73.31,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001050",
+     "id": "E0001031",
      "counterparty": "SUB-015",
      "item": "voice_min",
-     "ts": "2026-01-03",
-     "loss": 1.6291
+     "ts": "2026-01-04",
+     "loss": 0.8714
     },
     {
-     "id": "E0001064",
+     "id": "E0001059",
      "counterparty": "SUB-015",
      "item": "voice_min",
-     "ts": "2026-02-04",
-     "loss": 2.888
+     "ts": "2026-03-02",
+     "loss": 1.2137
+    },
+    {
+     "id": "E0001078",
+     "counterparty": "SUB-015",
+     "item": "voice_min",
+     "ts": "2026-04-14",
+     "loss": 1.1203
+    },
+    {
+     "id": "E0002530",
+     "counterparty": "SUB-015",
+     "item": "data_mb",
+     "ts": "2026-02-13",
+     "loss": 17.4462
+    },
+    {
+     "id": "E0002555",
+     "counterparty": "SUB-015",
+     "item": "data_mb",
+     "ts": "2026-04-17",
+     "loss": 17.2407
     }
    ]
   }
@@ -707,37 +712,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-016",
   "affected_ids": [
-   "E0001146",
-   "E0003616",
-   "E0003618"
+   "E0001138",
+   "E0003612"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 0.33,
+  "n_affected": 2,
+  "estimated_loss_usd": 2.28,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001146",
+     "id": "E0001138",
      "counterparty": "SUB-016",
      "item": "voice_min",
-     "ts": "2026-03-08",
-     "loss": 0.227
+     "ts": "2026-03-28",
+     "loss": 2.2495
     },
     {
-     "id": "E0003616",
+     "id": "E0003612",
      "counterparty": "SUB-016",
      "item": "sms",
-     "ts": "2026-01-09",
-     "loss": 0.0773
-    },
-    {
-     "id": "E0003618",
-     "counterparty": "SUB-016",
-     "item": "sms",
-     "ts": "2026-01-22",
-     "loss": 0.0258
+     "ts": "2026-01-15",
+     "loss": 0.0354
     }
    ]
   }
@@ -748,37 +747,55 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-017",
   "affected_ids": [
-   "E0001206",
-   "E0001212",
-   "E0003670"
+   "E0001214",
+   "E0001221",
+   "E0002642",
+   "E0002651",
+   "E0003653"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 1.27,
+  "n_affected": 5,
+  "estimated_loss_usd": 25.83,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001206",
+     "id": "E0001214",
      "counterparty": "SUB-017",
      "item": "voice_min",
-     "ts": "2026-02-02",
-     "loss": 0.4592
+     "ts": "2026-04-02",
+     "loss": 0.7493
     },
     {
-     "id": "E0001212",
+     "id": "E0001221",
      "counterparty": "SUB-017",
      "item": "voice_min",
-     "ts": "2026-02-12",
-     "loss": 0.6123
+     "ts": "2026-04-10",
+     "loss": 1.1655
     },
     {
-     "id": "E0003670",
+     "id": "E0002642",
+     "counterparty": "SUB-017",
+     "item": "data_mb",
+     "ts": "2026-03-03",
+     "loss": 12.9748
+    },
+    {
+     "id": "E0002651",
+     "counterparty": "SUB-017",
+     "item": "data_mb",
+     "ts": "2026-04-02",
+     "loss": 10.6218
+    },
+    {
+     "id": "E0003653",
      "counterparty": "SUB-017",
      "item": "sms",
-     "ts": "2026-03-18",
-     "loss": 0.2011
+     "ts": "2026-02-11",
+     "loss": 0.3161
     }
    ]
   }
@@ -789,53 +806,61 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-018",
   "affected_ids": [
-   "E0001276",
-   "E0001288",
-   "E0001331",
+   "E0001239",
+   "E0001247",
+   "E0001250",
+   "E0001253",
+   "E0001299",
+   "E0001308",
+   "E0002666",
+   "E0003684",
    "E0003692",
-   "E0003698"
+   "E0003693",
+   "E0003715"
   ],
-  "n_affected": 5,
-  "estimated_loss_usd": 2.82,
+  "n_affected": 11,
+  "estimated_loss_usd": 15.68,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001276",
+     "id": "E0001239",
      "counterparty": "SUB-018",
      "item": "voice_min",
-     "ts": "2026-01-21",
-     "loss": 0.1078
+     "ts": "2026-01-03",
+     "loss": 1.0982
     },
     {
-     "id": "E0001288",
+     "id": "E0001247",
      "counterparty": "SUB-018",
      "item": "voice_min",
-     "ts": "2026-02-10",
-     "loss": 1.0785
+     "ts": "2026-01-09",
+     "loss": 0.9324
     },
     {
-     "id": "E0001331",
+     "id": "E0001250",
      "counterparty": "SUB-018",
      "item": "voice_min",
-     "ts": "2026-04-17",
-     "loss": 1.2726
+     "ts": "2026-01-12",
+     "loss": 0.7666
     },
     {
-     "id": "E0003692",
+     "id": "E0001253",
      "counterparty": "SUB-018",
-     "item": "sms",
-     "ts": "2026-02-04",
-     "loss": 0.1825
+     "item": "voice_min",
+     "ts": "2026-01-19",
+     "loss": 0.7874
     },
     {
-     "id": "E0003698",
+     "id": "E0001299",
      "counterparty": "SUB-018",
-     "item": "sms",
-     "ts": "2026-02-17",
-     "loss": 0.1825
+     "item": "voice_min",
+     "ts": "2026-04-08",
+     "loss": 0.7666
     }
    ]
   }
@@ -846,29 +871,47 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-019",
   "affected_ids": [
-   "E0001395",
-   "E0003757"
+   "E0001326",
+   "E0001335",
+   "E0003742",
+   "E0003752"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 1.83,
+  "n_affected": 4,
+  "estimated_loss_usd": 8.31,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001395",
+     "id": "E0001326",
      "counterparty": "SUB-019",
      "item": "voice_min",
-     "ts": "2026-04-15",
-     "loss": 1.6964
+     "ts": "2026-01-18",
+     "loss": 4.1571
     },
     {
-     "id": "E0003757",
+     "id": "E0001335",
+     "counterparty": "SUB-019",
+     "item": "voice_min",
+     "ts": "2026-02-04",
+     "loss": 4.0162
+    },
+    {
+     "id": "E0003742",
      "counterparty": "SUB-019",
      "item": "sms",
-     "ts": "2026-04-10",
-     "loss": 0.129
+     "ts": "2026-03-13",
+     "loss": 0.0755
+    },
+    {
+     "id": "E0003752",
+     "counterparty": "SUB-019",
+     "item": "sms",
+     "ts": "2026-04-11",
+     "loss": 0.0647
     }
    ]
   }
@@ -879,45 +922,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-020",
   "affected_ids": [
-   "E0001453",
-   "E0001454",
-   "E0001469",
-   "E0002773"
+   "E0001431",
+   "E0003797"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 23.71,
+  "n_affected": 2,
+  "estimated_loss_usd": 2.57,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001453",
+     "id": "E0001431",
      "counterparty": "SUB-020",
      "item": "voice_min",
-     "ts": "2026-03-23",
-     "loss": 0.3224
+     "ts": "2026-03-25",
+     "loss": 2.4589
     },
     {
-     "id": "E0001454",
+     "id": "E0003797",
      "counterparty": "SUB-020",
-     "item": "voice_min",
-     "ts": "2026-03-23",
-     "loss": 2.9015
-    },
-    {
-     "id": "E0001469",
-     "counterparty": "SUB-020",
-     "item": "voice_min",
-     "ts": "2026-04-23",
-     "loss": 1.0961
-    },
-    {
-     "id": "E0002773",
-     "counterparty": "SUB-020",
-     "item": "data_mb",
-     "ts": "2026-01-06",
-     "loss": 19.3864
+     "item": "sms",
+     "ts": "2026-04-16",
+     "loss": 0.1085
     }
    ]
   }
@@ -928,21 +957,39 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-021",
   "affected_ids": [
-   "E0002824"
+   "E0002811",
+   "E0002819",
+   "E0003803"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 3.79,
+  "n_affected": 3,
+  "estimated_loss_usd": 20.27,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0002824",
+     "id": "E0002811",
      "counterparty": "SUB-021",
      "item": "data_mb",
-     "ts": "2026-01-23",
-     "loss": 3.7917
+     "ts": "2026-01-03",
+     "loss": 17.5641
+    },
+    {
+     "id": "E0002819",
+     "counterparty": "SUB-021",
+     "item": "data_mb",
+     "ts": "2026-01-08",
+     "loss": 2.6642
+    },
+    {
+     "id": "E0003803",
+     "counterparty": "SUB-021",
+     "item": "sms",
+     "ts": "2026-01-07",
+     "loss": 0.0406
     }
    ]
   }
@@ -953,37 +1000,47 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-022",
   "affected_ids": [
-   "E0002854",
-   "E0003855",
-   "E0003883"
+   "E0002848",
+   "E0003847",
+   "E0003863",
+   "E0003874"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 46.39,
+  "n_affected": 4,
+  "estimated_loss_usd": 38.7,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0002854",
+     "id": "E0002848",
      "counterparty": "SUB-022",
      "item": "data_mb",
-     "ts": "2026-01-20",
-     "loss": 45.43
+     "ts": "2026-01-07",
+     "loss": 37.3149
     },
     {
-     "id": "E0003855",
+     "id": "E0003847",
      "counterparty": "SUB-022",
      "item": "sms",
-     "ts": "2026-02-10",
-     "loss": 0.3083
+     "ts": "2026-02-04",
+     "loss": 0.3553
     },
     {
-     "id": "E0003883",
+     "id": "E0003863",
      "counterparty": "SUB-022",
      "item": "sms",
-     "ts": "2026-04-09",
-     "loss": 0.6509
+     "ts": "2026-03-10",
+     "loss": 0.4342
+    },
+    {
+     "id": "E0003874",
+     "counterparty": "SUB-022",
+     "item": "sms",
+     "ts": "2026-04-04",
+     "loss": 0.5921
     }
    ]
   }
@@ -994,29 +1051,31 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-023",
   "affected_ids": [
-   "E0002936",
-   "E0003907"
+   "E0001643",
+   "E0002902"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 14.38,
+  "estimated_loss_usd": 35.4,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0002936",
+     "id": "E0001643",
      "counterparty": "SUB-023",
-     "item": "data_mb",
-     "ts": "2026-04-11",
-     "loss": 14.207
+     "item": "voice_min",
+     "ts": "2026-04-05",
+     "loss": 1.8171
     },
     {
-     "id": "E0003907",
+     "id": "E0002902",
      "counterparty": "SUB-023",
-     "item": "sms",
-     "ts": "2026-03-13",
-     "loss": 0.1724
+     "item": "data_mb",
+     "ts": "2026-01-23",
+     "loss": 33.5836
     }
    ]
   }
@@ -1027,57 +1086,47 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-024",
   "affected_ids": [
-   "E0001718",
-   "E0001736",
-   "E0001761",
-   "E0001770",
-   "E0001775",
-   "E0002945",
-   "E0002965",
-   "E0003921",
-   "E0003954"
+   "E0001664",
+   "E0001708",
+   "E0002974",
+   "E0002990"
   ],
-  "n_affected": 9,
-  "estimated_loss_usd": 36.34,
+  "n_affected": 4,
+  "estimated_loss_usd": 22.89,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001718",
+     "id": "E0001664",
      "counterparty": "SUB-024",
      "item": "voice_min",
-     "ts": "2026-01-28",
-     "loss": 1.7926
+     "ts": "2026-01-04",
+     "loss": 1.2463
     },
     {
-     "id": "E0001736",
+     "id": "E0001708",
      "counterparty": "SUB-024",
      "item": "voice_min",
-     "ts": "2026-02-24",
-     "loss": 0.1559
+     "ts": "2026-03-19",
+     "loss": 1.1466
     },
     {
-     "id": "E0001761",
+     "id": "E0002974",
      "counterparty": "SUB-024",
-     "item": "voice_min",
-     "ts": "2026-04-07",
-     "loss": 0.7794
+     "item": "data_mb",
+     "ts": "2026-03-29",
+     "loss": 16.7573
     },
     {
-     "id": "E0001770",
+     "id": "E0002990",
      "counterparty": "SUB-024",
-     "item": "voice_min",
-     "ts": "2026-04-19",
-     "loss": 3.4294
-    },
-    {
-     "id": "E0001775",
-     "counterparty": "SUB-024",
-     "item": "voice_min",
-     "ts": "2026-04-22",
-     "loss": 3.2735
+     "item": "data_mb",
+     "ts": "2026-04-26",
+     "loss": 3.7411
     }
    ]
   }
@@ -1088,29 +1137,56 @@
   "rule_id": "TEL-01",
   "rule": "Unbilled usage",
   "leak_type": "TEL-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "SUB-025",
   "affected_ids": [
-   "E0001824",
-   "E0001840"
+   "E0001738",
+   "E0001761",
+   "E0001785",
+   "E0003005",
+   "E0003031",
+   "E0003981"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 7.69,
+  "n_affected": 6,
+  "estimated_loss_usd": 29.78,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('voice_min', 'data_mb', 'sms') AND x.source = 'system'\n  AND x.ts <= DATE '2026-04-30' - INTERVAL 4 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001824",
+     "id": "E0001738",
      "counterparty": "SUB-025",
      "item": "voice_min",
-     "ts": "2026-03-02",
-     "loss": 3.4345
+     "ts": "2026-01-12",
+     "loss": 1.5956
     },
     {
-     "id": "E0001840",
+     "id": "E0001761",
      "counterparty": "SUB-025",
      "item": "voice_min",
-     "ts": "2026-04-01",
-     "loss": 4.2558
+     "ts": "2026-02-06",
+     "loss": 1.55
+    },
+    {
+     "id": "E0001785",
+     "counterparty": "SUB-025",
+     "item": "voice_min",
+     "ts": "2026-03-06",
+     "loss": 0.1368
+    },
+    {
+     "id": "E0003005",
+     "counterparty": "SUB-025",
+     "item": "data_mb",
+     "ts": "2026-01-22",
+     "loss": 22.4842
+    },
+    {
+     "id": "E0003031",
+     "counterparty": "SUB-025",
+     "item": "data_mb",
+     "ts": "2026-04-05",
+     "loss": 3.951
     }
    ]
   }
@@ -1121,53 +1197,35 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "SUB-001",
   "affected_ids": [
-   "C0000014",
-   "C0000019",
-   "C0000046",
-   "C0001846"
+   "C0000018",
+   "C0001813"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 9.01,
+  "n_affected": 2,
+  "estimated_loss_usd": 7.55,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000014",
+     "id": "C0000018",
      "counterparty": "SUB-001",
      "item": "voice_min",
-     "ts": "2026-01-23",
-     "expected": 1.8462,
-     "charged": 1.67,
-     "loss": 0.1762
+     "ts": "2026-01-29",
+     "expected": 2.4923,
+     "charged": 2.22,
+     "loss": 0.2723
     },
     {
-     "id": "C0000019",
-     "counterparty": "SUB-001",
-     "item": "voice_min",
-     "ts": "2026-02-07",
-     "expected": 2.7692,
-     "charged": 2.37,
-     "loss": 0.3992
-    },
-    {
-     "id": "C0000046",
-     "counterparty": "SUB-001",
-     "item": "voice_min",
-     "ts": "2026-03-18",
-     "expected": 0.5077,
-     "charged": 0.44,
-     "loss": 0.0677
-    },
-    {
-     "id": "C0001846",
+     "id": "C0001813",
      "counterparty": "SUB-001",
      "item": "data_mb",
-     "ts": "2026-04-03",
-     "expected": 32.4193,
-     "charged": 24.05,
-     "loss": 8.3693
+     "ts": "2026-02-18",
+     "expected": 26.0212,
+     "charged": 18.74,
+     "loss": 7.2812
     }
    ]
   }
@@ -1178,33 +1236,35 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-002",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-003",
   "affected_ids": [
-   "C0001889",
-   "C0003024"
+   "C0000224",
+   "C0001911"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 11.94,
+  "estimated_loss_usd": 22.32,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001889",
-     "counterparty": "SUB-002",
-     "item": "data_mb",
-     "ts": "2026-04-01",
-     "expected": 34.6372,
-     "charged": 22.8,
-     "loss": 11.8372
+     "id": "C0000224",
+     "counterparty": "SUB-003",
+     "item": "voice_min",
+     "ts": "2026-04-30",
+     "expected": 1.6452,
+     "charged": 0.93,
+     "loss": 0.7152
     },
     {
-     "id": "C0003024",
-     "counterparty": "SUB-002",
-     "item": "sms",
-     "ts": "2026-01-02",
-     "expected": 0.2506,
-     "charged": 0.15,
-     "loss": 0.1006
+     "id": "C0001911",
+     "counterparty": "SUB-003",
+     "item": "data_mb",
+     "ts": "2026-03-23",
+     "expected": 50.3693,
+     "charged": 28.76,
+     "loss": 21.6093
     }
    ]
   }
@@ -1215,23 +1275,67 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "SUB-004",
   "affected_ids": [
-   "C0000244"
+   "C0000241",
+   "C0000270",
+   "C0000276",
+   "C0000303",
+   "C0001954",
+   "C0001962",
+   "C0003144"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 0.14,
+  "n_affected": 7,
+  "estimated_loss_usd": 10.1,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000244",
+     "id": "C0000241",
      "counterparty": "SUB-004",
      "item": "voice_min",
-     "ts": "2026-02-07",
-     "expected": 0.4872,
-     "charged": 0.35,
-     "loss": 0.1372
+     "ts": "2026-01-27",
+     "expected": 1.4489,
+     "charged": 1.37,
+     "loss": 0.0789
+    },
+    {
+     "id": "C0000270",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-03-07",
+     "expected": 0.8279,
+     "charged": 0.66,
+     "loss": 0.1679
+    },
+    {
+     "id": "C0000276",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-03-17",
+     "expected": 2.0698,
+     "charged": 1.24,
+     "loss": 0.8298
+    },
+    {
+     "id": "C0000303",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-04-26",
+     "expected": 1.4489,
+     "charged": 0.91,
+     "loss": 0.5389
+    },
+    {
+     "id": "C0001954",
+     "counterparty": "SUB-004",
+     "item": "data_mb",
+     "ts": "2026-03-15",
+     "expected": 21.7155,
+     "charged": 16.58,
+     "loss": 5.1355
     }
    ]
   }
@@ -1242,43 +1346,35 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "SUB-005",
   "affected_ids": [
-   "C0002003",
-   "C0002013",
-   "C0003171"
+   "C0002004",
+   "C0002011"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 4.45,
+  "n_affected": 2,
+  "estimated_loss_usd": 3.78,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0002003",
+     "id": "C0002004",
      "counterparty": "SUB-005",
      "item": "data_mb",
-     "ts": "2026-01-20",
-     "expected": 4.7449,
-     "charged": 3.3,
-     "loss": 1.4449
+     "ts": "2026-03-08",
+     "expected": 18.6213,
+     "charged": 15.78,
+     "loss": 2.8413
     },
     {
-     "id": "C0002013",
+     "id": "C0002011",
      "counterparty": "SUB-005",
      "item": "data_mb",
-     "ts": "2026-02-28",
-     "expected": 11.1629,
-     "charged": 8.31,
-     "loss": 2.8529
-    },
-    {
-     "id": "C0003171",
-     "counterparty": "SUB-005",
-     "item": "sms",
-     "ts": "2026-03-18",
-     "expected": 0.5637,
-     "charged": 0.41,
-     "loss": 0.1537
+     "ts": "2026-04-01",
+     "expected": 3.447,
+     "charged": 2.51,
+     "loss": 0.937
     }
    ]
   }
@@ -1289,43 +1385,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-007",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-006",
   "affected_ids": [
-   "C0000485",
-   "C0002104",
-   "C0003246"
+   "C0000378",
+   "C0002054",
+   "C0002071"
   ],
   "n_affected": 3,
-  "estimated_loss_usd": 12.28,
+  "estimated_loss_usd": 6.83,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000485",
-     "counterparty": "SUB-007",
+     "id": "C0000378",
+     "counterparty": "SUB-006",
      "item": "voice_min",
-     "ts": "2026-03-24",
-     "expected": 0.9118,
-     "charged": 0.48,
-     "loss": 0.4318
+     "ts": "2026-01-11",
+     "expected": 1.9814,
+     "charged": 1.38,
+     "loss": 0.6014
     },
     {
-     "id": "C0002104",
-     "counterparty": "SUB-007",
+     "id": "C0002054",
+     "counterparty": "SUB-006",
      "item": "data_mb",
-     "ts": "2026-02-14",
-     "expected": 27.0688,
-     "charged": 15.33,
-     "loss": 11.7388
+     "ts": "2026-03-09",
+     "expected": 12.882,
+     "charged": 7.23,
+     "loss": 5.652
     },
     {
-     "id": "C0003246",
-     "counterparty": "SUB-007",
-     "item": "sms",
-     "ts": "2026-03-27",
-     "expected": 0.2932,
-     "charged": 0.18,
-     "loss": 0.1132
+     "id": "C0002071",
+     "counterparty": "SUB-006",
+     "item": "data_mb",
+     "ts": "2026-04-22",
+     "expected": 1.2198,
+     "charged": 0.64,
+     "loss": 0.5798
     }
    ]
   }
@@ -1336,53 +1434,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-008",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-007",
   "affected_ids": [
-   "C0002140",
-   "C0002148",
-   "C0002162",
-   "C0002166"
+   "C0000501",
+   "C0002087",
+   "C0002089"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 19.37,
+  "n_affected": 3,
+  "estimated_loss_usd": 14.04,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0002140",
-     "counterparty": "SUB-008",
-     "item": "data_mb",
-     "ts": "2026-01-19",
-     "expected": 12.9908,
-     "charged": 11.54,
-     "loss": 1.4508
+     "id": "C0000501",
+     "counterparty": "SUB-007",
+     "item": "voice_min",
+     "ts": "2026-04-15",
+     "expected": 2.2836,
+     "charged": 2.07,
+     "loss": 0.2136
     },
     {
-     "id": "C0002148",
-     "counterparty": "SUB-008",
+     "id": "C0002087",
+     "counterparty": "SUB-007",
      "item": "data_mb",
-     "ts": "2026-01-28",
-     "expected": 10.5128,
-     "charged": 6.92,
-     "loss": 3.5928
+     "ts": "2026-02-11",
+     "expected": 26.422,
+     "charged": 19.68,
+     "loss": 6.742
     },
     {
-     "id": "C0002162",
-     "counterparty": "SUB-008",
+     "id": "C0002089",
+     "counterparty": "SUB-007",
      "item": "data_mb",
-     "ts": "2026-02-22",
-     "expected": 31.0232,
-     "charged": 17.71,
-     "loss": 13.3132
-    },
-    {
-     "id": "C0002166",
-     "counterparty": "SUB-008",
-     "item": "data_mb",
-     "ts": "2026-03-04",
-     "expected": 5.3361,
-     "charged": 4.32,
-     "loss": 1.0161
+     "ts": "2026-02-19",
+     "expected": 49.6903,
+     "charged": 42.61,
+     "loss": 7.0803
     }
    ]
   }
@@ -1393,23 +1483,35 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-009",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-008",
   "affected_ids": [
-   "C0002196"
+   "C0002130",
+   "C0002150"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 1.51,
+  "n_affected": 2,
+  "estimated_loss_usd": 5.38,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0002196",
-     "counterparty": "SUB-009",
+     "id": "C0002130",
+     "counterparty": "SUB-008",
      "item": "data_mb",
-     "ts": "2026-01-18",
-     "expected": 26.701,
-     "charged": 25.19,
-     "loss": 1.511
+     "ts": "2026-01-16",
+     "expected": 25.5811,
+     "charged": 22.26,
+     "loss": 3.3211
+    },
+    {
+     "id": "C0002150",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-03-12",
+     "expected": 6.0063,
+     "charged": 3.95,
+     "loss": 2.0563
     }
    ]
   }
@@ -1420,53 +1522,25 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-010",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-009",
   "affected_ids": [
-   "C0000675",
-   "C0000692",
-   "C0000717",
-   "C0002242"
+   "C0002194"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 3.08,
+  "n_affected": 1,
+  "estimated_loss_usd": 0.4,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000675",
-     "counterparty": "SUB-010",
-     "item": "voice_min",
-     "ts": "2026-02-20",
-     "expected": 0.6228,
-     "charged": 0.34,
-     "loss": 0.2828
-    },
-    {
-     "id": "C0000692",
-     "counterparty": "SUB-010",
-     "item": "voice_min",
-     "ts": "2026-03-10",
-     "expected": 0.3934,
-     "charged": 0.26,
-     "loss": 0.1334
-    },
-    {
-     "id": "C0000717",
-     "counterparty": "SUB-010",
-     "item": "voice_min",
-     "ts": "2026-04-19",
-     "expected": 1.5735,
-     "charged": 1.43,
-     "loss": 0.1435
-    },
-    {
-     "id": "C0002242",
-     "counterparty": "SUB-010",
+     "id": "C0002194",
+     "counterparty": "SUB-009",
      "item": "data_mb",
-     "ts": "2026-01-20",
-     "expected": 7.8923,
-     "charged": 5.37,
-     "loss": 2.5223
+     "ts": "2026-02-05",
+     "expected": 7.0888,
+     "charged": 6.69,
+     "loss": 0.3988
     }
    ]
   }
@@ -1477,64 +1551,25 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-011",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-010",
   "affected_ids": [
-   "C0000728",
-   "C0000778",
-   "C0002294",
-   "C0002296",
-   "C0002302",
-   "C0002309"
+   "C0000653"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 17.39,
+  "n_affected": 1,
+  "estimated_loss_usd": 0.14,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000728",
-     "counterparty": "SUB-011",
+     "id": "C0000653",
+     "counterparty": "SUB-010",
      "item": "voice_min",
-     "ts": "2026-01-11",
-     "expected": 2.0871,
-     "charged": 1.17,
-     "loss": 0.9171
-    },
-    {
-     "id": "C0000778",
-     "counterparty": "SUB-011",
-     "item": "voice_min",
-     "ts": "2026-04-23",
-     "expected": 0.6139,
-     "charged": 0.36,
-     "loss": 0.2539
-    },
-    {
-     "id": "C0002294",
-     "counterparty": "SUB-011",
-     "item": "data_mb",
-     "ts": "2026-01-31",
-     "expected": 14.2927,
-     "charged": 10.67,
-     "loss": 3.6227
-    },
-    {
-     "id": "C0002296",
-     "counterparty": "SUB-011",
-     "item": "data_mb",
-     "ts": "2026-02-05",
-     "expected": 15.9236,
-     "charged": 10.55,
-     "loss": 5.3736
-    },
-    {
-     "id": "C0002302",
-     "counterparty": "SUB-011",
-     "item": "data_mb",
-     "ts": "2026-02-09",
-     "expected": 14.3529,
-     "charged": 9.51,
-     "loss": 4.8429
+     "ts": "2026-01-06",
+     "expected": 2.2429,
+     "charged": 2.1,
+     "loss": 0.1429
     }
    ]
   }
@@ -1545,33 +1580,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "SUB-012",
   "affected_ids": [
-   "C0000808",
-   "C0000848"
+   "C0000848",
+   "C0000849",
+   "C0002339"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 0.55,
+  "n_affected": 3,
+  "estimated_loss_usd": 7.57,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
-    {
-     "id": "C0000808",
-     "counterparty": "SUB-012",
-     "item": "voice_min",
-     "ts": "2026-02-07",
-     "expected": 0.9448,
-     "charged": 0.49,
-     "loss": 0.4548
-    },
     {
      "id": "C0000848",
      "counterparty": "SUB-012",
      "item": "voice_min",
-     "ts": "2026-04-12",
-     "expected": 1.3358,
-     "charged": 1.24,
-     "loss": 0.0958
+     "ts": "2026-04-22",
+     "expected": 1.9515,
+     "charged": 1.81,
+     "loss": 0.1415
+    },
+    {
+     "id": "C0000849",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-04-24",
+     "expected": 1.5707,
+     "charged": 1.47,
+     "loss": 0.1007
+    },
+    {
+     "id": "C0002339",
+     "counterparty": "SUB-012",
+     "item": "data_mb",
+     "ts": "2026-01-21",
+     "expected": 21.1267,
+     "charged": 13.8,
+     "loss": 7.3267
     }
    ]
   }
@@ -1582,23 +1629,67 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "SUB-013",
   "affected_ids": [
-   "C0002403"
+   "C0000854",
+   "C0000859",
+   "C0000862",
+   "C0000876",
+   "C0000935",
+   "C0003444",
+   "C0003478"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 8.72,
+  "n_affected": 7,
+  "estimated_loss_usd": 1.15,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0002403",
+     "id": "C0000854",
      "counterparty": "SUB-013",
-     "item": "data_mb",
-     "ts": "2026-02-23",
-     "expected": 20.1349,
-     "charged": 11.41,
-     "loss": 8.7249
+     "item": "voice_min",
+     "ts": "2026-01-05",
+     "expected": 0.62,
+     "charged": 0.53,
+     "loss": 0.09
+    },
+    {
+     "id": "C0000859",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-01-09",
+     "expected": 1.7272,
+     "charged": 1.57,
+     "loss": 0.1572
+    },
+    {
+     "id": "C0000862",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-01-13",
+     "expected": 2.3916,
+     "charged": 2.28,
+     "loss": 0.1116
+    },
+    {
+     "id": "C0000876",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-01-30",
+     "expected": 1.3286,
+     "charged": 0.87,
+     "loss": 0.4586
+    },
+    {
+     "id": "C0000935",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-04-21",
+     "expected": 2.0372,
+     "charged": 1.92,
+     "loss": 0.1172
     }
    ]
   }
@@ -1609,33 +1700,66 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "SUB-014",
   "affected_ids": [
-   "C0001019",
-   "C0002444"
+   "C0001000",
+   "C0001005",
+   "C0001006",
+   "C0002444-R",
+   "C0002459",
+   "C0002477"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 0.59,
+  "n_affected": 6,
+  "estimated_loss_usd": 3.94,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001019",
+     "id": "C0001000",
      "counterparty": "SUB-014",
      "item": "voice_min",
-     "ts": "2026-04-16",
-     "expected": 1.4221,
-     "charged": 0.89,
-     "loss": 0.5321
+     "ts": "2026-04-14",
+     "expected": 1.7484,
+     "charged": 1.69,
+     "loss": 0.0584
     },
     {
-     "id": "C0002444",
+     "id": "C0001005",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-04-21",
+     "expected": 0.8992,
+     "charged": 0.65,
+     "loss": 0.2492
+    },
+    {
+     "id": "C0001006",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-04-21",
+     "expected": 2.6975,
+     "charged": 1.4,
+     "loss": 1.2975
+    },
+    {
+     "id": "C0002444-R",
      "counterparty": "SUB-014",
      "item": "data_mb",
      "ts": "2026-01-27",
-     "expected": 1.5977,
-     "charged": 1.54,
-     "loss": 0.0577
+     "expected": 1.7534,
+     "charged": 1.69,
+     "loss": 0.0634
+    },
+    {
+     "id": "C0002459",
+     "counterparty": "SUB-014",
+     "item": "data_mb",
+     "ts": "2026-03-03",
+     "expected": 6.4488,
+     "charged": 6.07,
+     "loss": 0.3788
     }
    ]
   }
@@ -1646,53 +1770,35 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-016",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-015",
   "affected_ids": [
-   "C0001109",
-   "C0001144",
-   "C0002533",
-   "C0002554"
+   "C0001030",
+   "C0002525"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 9.9,
+  "n_affected": 2,
+  "estimated_loss_usd": 2.98,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001109",
-     "counterparty": "SUB-016",
+     "id": "C0001030",
+     "counterparty": "SUB-015",
      "item": "voice_min",
-     "ts": "2026-01-23",
-     "expected": 1.3116,
-     "charged": 1.0,
-     "loss": 0.3116
+     "ts": "2026-01-31",
+     "expected": 0.6224,
+     "charged": 0.37,
+     "loss": 0.2524
     },
     {
-     "id": "C0001144",
-     "counterparty": "SUB-016",
-     "item": "voice_min",
-     "ts": "2026-04-09",
-     "expected": 1.0089,
-     "charged": 0.67,
-     "loss": 0.3389
-    },
-    {
-     "id": "C0002533",
-     "counterparty": "SUB-016",
+     "id": "C0002525",
+     "counterparty": "SUB-015",
      "item": "data_mb",
-     "ts": "2026-01-13",
-     "expected": 22.8858,
-     "charged": 20.9,
-     "loss": 1.9858
-    },
-    {
-     "id": "C0002554",
-     "counterparty": "SUB-016",
-     "item": "data_mb",
-     "ts": "2026-03-10",
-     "expected": 20.3004,
-     "charged": 13.04,
-     "loss": 7.2604
+     "ts": "2026-04-25",
+     "expected": 10.8557,
+     "charged": 8.13,
+     "loss": 2.7257
     }
    ]
   }
@@ -1703,64 +1809,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-017",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-016",
   "affected_ids": [
-   "C0001199",
-   "C0001200",
-   "C0001202",
-   "C0002582",
-   "C0002620",
-   "C0003593"
+   "C0001097",
+   "C0002533",
+   "C0003558"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 17.45,
+  "n_affected": 3,
+  "estimated_loss_usd": 1.72,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001199",
-     "counterparty": "SUB-017",
+     "id": "C0001097",
+     "counterparty": "SUB-016",
      "item": "voice_min",
-     "ts": "2026-02-27",
-     "expected": 1.3011,
-     "charged": 0.92,
-     "loss": 0.3811
+     "ts": "2026-01-29",
+     "expected": 1.027,
+     "charged": 0.77,
+     "loss": 0.257
     },
     {
-     "id": "C0001200",
-     "counterparty": "SUB-017",
-     "item": "voice_min",
-     "ts": "2026-02-28",
-     "expected": 2.3727,
-     "charged": 1.46,
-     "loss": 0.9127
-    },
-    {
-     "id": "C0001202",
-     "counterparty": "SUB-017",
-     "item": "voice_min",
-     "ts": "2026-02-27",
-     "expected": 3.2911,
-     "charged": 2.53,
-     "loss": 0.7611
-    },
-    {
-     "id": "C0002582",
-     "counterparty": "SUB-017",
+     "id": "C0002533",
+     "counterparty": "SUB-016",
      "item": "data_mb",
-     "ts": "2026-01-11",
-     "expected": 23.9439,
-     "charged": 21.15,
-     "loss": 2.7939
+     "ts": "2026-01-09",
+     "expected": 15.3056,
+     "charged": 13.98,
+     "loss": 1.3256
     },
     {
-     "id": "C0002620",
-     "counterparty": "SUB-017",
-     "item": "data_mb",
-     "ts": "2026-04-23",
-     "expected": 46.8961,
-     "charged": 34.45,
-     "loss": 12.4461
+     "id": "C0003558",
+     "counterparty": "SUB-016",
+     "item": "sms",
+     "ts": "2026-02-07",
+     "expected": 0.3542,
+     "charged": 0.22,
+     "loss": 0.1342
     }
    ]
   }
@@ -1771,23 +1858,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-018",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-017",
   "affected_ids": [
-   "C0002630"
+   "C0001190",
+   "C0002584",
+   "C0002587"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 0.53,
+  "n_affected": 3,
+  "estimated_loss_usd": 6.83,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0002630",
-     "counterparty": "SUB-018",
+     "id": "C0001190",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-03-22",
+     "expected": 0.7076,
+     "charged": 0.45,
+     "loss": 0.2576
+    },
+    {
+     "id": "C0002584",
+     "counterparty": "SUB-017",
+     "item": "data_mb",
+     "ts": "2026-01-13",
+     "expected": 11.2176,
+     "charged": 8.62,
+     "loss": 2.5976
+    },
+    {
+     "id": "C0002587",
+     "counterparty": "SUB-017",
      "item": "data_mb",
      "ts": "2026-01-19",
-     "expected": 1.5426,
-     "charged": 1.01,
-     "loss": 0.5326
+     "expected": 11.6569,
+     "charged": 7.68,
+     "loss": 3.9769
     }
    ]
   }
@@ -1798,33 +1907,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-019",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-018",
   "affected_ids": [
-   "C0001360",
-   "C0002704"
+   "C0002637",
+   "C0002646",
+   "C0003656"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 1.07,
+  "n_affected": 3,
+  "estimated_loss_usd": 11.01,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001360",
-     "counterparty": "SUB-019",
-     "item": "voice_min",
-     "ts": "2026-03-27",
-     "expected": 1.3108,
-     "charged": 1.21,
-     "loss": 0.1008
+     "id": "C0002637",
+     "counterparty": "SUB-018",
+     "item": "data_mb",
+     "ts": "2026-01-30",
+     "expected": 13.2914,
+     "charged": 8.29,
+     "loss": 5.0014
     },
     {
-     "id": "C0002704",
-     "counterparty": "SUB-019",
+     "id": "C0002646",
+     "counterparty": "SUB-018",
      "item": "data_mb",
-     "ts": "2026-03-13",
-     "expected": 2.4432,
-     "charged": 1.47,
-     "loss": 0.9732
+     "ts": "2026-02-17",
+     "expected": 15.0932,
+     "charged": 9.2,
+     "loss": 5.8932
+    },
+    {
+     "id": "C0003656",
+     "counterparty": "SUB-018",
+     "item": "sms",
+     "ts": "2026-04-18",
+     "expected": 0.4546,
+     "charged": 0.34,
+     "loss": 0.1146
     }
    ]
   }
@@ -1835,64 +1956,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-020",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-019",
   "affected_ids": [
-   "C0001402",
-   "C0001404",
-   "C0002730",
-   "C0002732",
-   "C0002748",
-   "C0002765"
+   "C0001301",
+   "C0001304",
+   "C0002696"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 15.4,
+  "n_affected": 3,
+  "estimated_loss_usd": 3.43,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001402",
-     "counterparty": "SUB-020",
+     "id": "C0001301",
+     "counterparty": "SUB-019",
      "item": "voice_min",
-     "ts": "2026-02-06",
-     "expected": 2.4501,
-     "charged": 2.11,
-     "loss": 0.3401
+     "ts": "2026-01-13",
+     "expected": 3.5229,
+     "charged": 2.28,
+     "loss": 1.2429
     },
     {
-     "id": "C0001404",
-     "counterparty": "SUB-020",
+     "id": "C0001304",
+     "counterparty": "SUB-019",
      "item": "voice_min",
-     "ts": "2026-02-10",
-     "expected": 0.3224,
-     "charged": 0.2,
-     "loss": 0.1224
+     "ts": "2026-01-18",
+     "expected": 0.3523,
+     "charged": 0.25,
+     "loss": 0.1023
     },
     {
-     "id": "C0002730",
-     "counterparty": "SUB-020",
+     "id": "C0002696",
+     "counterparty": "SUB-019",
      "item": "data_mb",
-     "ts": "2026-02-01",
-     "expected": 1.6146,
-     "charged": 0.98,
-     "loss": 0.6346
-    },
-    {
-     "id": "C0002732",
-     "counterparty": "SUB-020",
-     "item": "data_mb",
-     "ts": "2026-02-05",
-     "expected": 6.4907,
-     "charged": 5.97,
-     "loss": 0.5207
-    },
-    {
-     "id": "C0002748",
-     "counterparty": "SUB-020",
-     "item": "data_mb",
-     "ts": "2026-03-17",
-     "expected": 29.2988,
-     "charged": 16.28,
-     "loss": 13.0188
+     "ts": "2026-02-13",
+     "expected": 31.0429,
+     "charged": 28.96,
+     "loss": 2.0829
     }
    ]
   }
@@ -1903,23 +2005,65 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-021",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-020",
   "affected_ids": [
-   "C0001455"
+   "C0001424",
+   "C0001429",
+   "C0002733",
+   "C0002758",
+   "C0003695"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 0.05,
+  "n_affected": 5,
+  "estimated_loss_usd": 12.75,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001455",
-     "counterparty": "SUB-021",
+     "id": "C0001424",
+     "counterparty": "SUB-020",
      "item": "voice_min",
-     "ts": "2026-01-16",
-     "expected": 0.712,
-     "charged": 0.66,
-     "loss": 0.052
+     "ts": "2026-04-17",
+     "expected": 2.5219,
+     "charged": 1.4,
+     "loss": 1.1219
+    },
+    {
+     "id": "C0001429",
+     "counterparty": "SUB-020",
+     "item": "voice_min",
+     "ts": "2026-04-22",
+     "expected": 2.8372,
+     "charged": 1.71,
+     "loss": 1.1272
+    },
+    {
+     "id": "C0002733",
+     "counterparty": "SUB-020",
+     "item": "data_mb",
+     "ts": "2026-01-26",
+     "expected": 4.944,
+     "charged": 4.55,
+     "loss": 0.394
+    },
+    {
+     "id": "C0002758",
+     "counterparty": "SUB-020",
+     "item": "data_mb",
+     "ts": "2026-04-09",
+     "expected": 23.0992,
+     "charged": 13.08,
+     "loss": 10.0192
+    },
+    {
+     "id": "C0003695",
+     "counterparty": "SUB-020",
+     "item": "sms",
+     "ts": "2026-01-09",
+     "expected": 0.3101,
+     "charged": 0.22,
+     "loss": 0.0901
     }
    ]
   }
@@ -1930,33 +2074,35 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-022",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-021",
   "affected_ids": [
-   "C0001555",
-   "C0002821"
+   "C0001452",
+   "C0002797"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 1.78,
+  "estimated_loss_usd": 2.93,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001555",
-     "counterparty": "SUB-022",
+     "id": "C0001452",
+     "counterparty": "SUB-021",
      "item": "voice_min",
-     "ts": "2026-03-14",
-     "expected": 1.0948,
-     "charged": 0.8,
-     "loss": 0.2948
+     "ts": "2026-02-14",
+     "expected": 1.0073,
+     "charged": 0.93,
+     "loss": 0.0773
     },
     {
-     "id": "C0002821",
-     "counterparty": "SUB-022",
+     "id": "C0002797",
+     "counterparty": "SUB-021",
      "item": "data_mb",
-     "ts": "2026-03-17",
-     "expected": 23.7171,
-     "charged": 22.23,
-     "loss": 1.4871
+     "ts": "2026-04-01",
+     "expected": 14.912,
+     "charged": 12.06,
+     "loss": 2.852
     }
    ]
   }
@@ -1967,43 +2113,45 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-023",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-022",
   "affected_ids": [
-   "C0002865",
-   "C0002881",
-   "C0002886"
+   "C0002829",
+   "C0003775",
+   "C0003820"
   ],
   "n_affected": 3,
-  "estimated_loss_usd": 21.06,
+  "estimated_loss_usd": 7.26,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0002865",
-     "counterparty": "SUB-023",
+     "id": "C0002829",
+     "counterparty": "SUB-022",
      "item": "data_mb",
-     "ts": "2026-02-18",
-     "expected": 22.1609,
-     "charged": 19.42,
-     "loss": 2.7409
+     "ts": "2026-03-30",
+     "expected": 26.6905,
+     "charged": 19.61,
+     "loss": 7.0805
     },
     {
-     "id": "C0002881",
-     "counterparty": "SUB-023",
-     "item": "data_mb",
-     "ts": "2026-04-02",
-     "expected": 34.5813,
-     "charged": 26.8,
-     "loss": 7.7813
+     "id": "C0003775",
+     "counterparty": "SUB-022",
+     "item": "sms",
+     "ts": "2026-01-17",
+     "expected": 0.2763,
+     "charged": 0.2,
+     "loss": 0.0763
     },
     {
-     "id": "C0002886",
-     "counterparty": "SUB-023",
-     "item": "data_mb",
-     "ts": "2026-04-07",
-     "expected": 35.6464,
-     "charged": 25.11,
-     "loss": 10.5364
+     "id": "C0003820",
+     "counterparty": "SUB-022",
+     "item": "sms",
+     "ts": "2026-04-24",
+     "expected": 0.7895,
+     "charged": 0.69,
+     "loss": 0.0995
     }
    ]
   }
@@ -2014,53 +2162,25 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
-  "counterparty": "SUB-024",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-023",
   "affected_ids": [
-   "C0001686",
-   "C0001698",
-   "C0001727",
-   "C0002924"
+   "C0001583"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 9.84,
+  "n_affected": 1,
+  "estimated_loss_usd": 0.3,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001686",
-     "counterparty": "SUB-024",
+     "id": "C0001583",
+     "counterparty": "SUB-023",
      "item": "voice_min",
-     "ts": "2026-01-24",
-     "expected": 1.0912,
-     "charged": 1.03,
-     "loss": 0.0612
-    },
-    {
-     "id": "C0001698",
-     "counterparty": "SUB-024",
-     "item": "voice_min",
-     "ts": "2026-02-09",
-     "expected": 2.0264,
-     "charged": 1.46,
-     "loss": 0.5664
-    },
-    {
-     "id": "C0001727",
-     "counterparty": "SUB-024",
-     "item": "voice_min",
-     "ts": "2026-03-30",
-     "expected": 2.7279,
-     "charged": 2.43,
-     "loss": 0.2979
-    },
-    {
-     "id": "C0002924",
-     "counterparty": "SUB-024",
-     "item": "data_mb",
-     "ts": "2026-04-02",
-     "expected": 27.6829,
-     "charged": 18.77,
-     "loss": 8.9129
+     "ts": "2026-01-28",
+     "expected": 2.7011,
+     "charged": 2.4,
+     "loss": 0.3011
     }
    ]
   }
@@ -2071,858 +2191,1667 @@
   "rule_id": "TEL-02",
   "rule": "Mis-rated usage",
   "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
+  "counterparty": "SUB-024",
+  "affected_ids": [
+   "C0001676",
+   "C0002925",
+   "C0002928",
+   "C0002940"
+  ],
+  "n_affected": 4,
+  "estimated_loss_usd": 7.19,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001676",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-03-04",
+     "expected": 1.7947,
+     "charged": 0.98,
+     "loss": 0.8147
+    },
+    {
+     "id": "C0002925",
+     "counterparty": "SUB-024",
+     "item": "data_mb",
+     "ts": "2026-03-18",
+     "expected": 18.1659,
+     "charged": 14.13,
+     "loss": 4.0359
+    },
+    {
+     "id": "C0002928",
+     "counterparty": "SUB-024",
+     "item": "data_mb",
+     "ts": "2026-03-24",
+     "expected": 24.1206,
+     "charged": 22.27,
+     "loss": 1.8506
+    },
+    {
+     "id": "C0002940",
+     "counterparty": "SUB-024",
+     "item": "data_mb",
+     "ts": "2026-04-15",
+     "expected": 4.2534,
+     "charged": 3.76,
+     "loss": 0.4934
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-0048",
+  "pack": "telecom",
+  "rule_id": "TEL-02",
+  "rule": "Mis-rated usage",
+  "leak_type": "TEL-02",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "SUB-025",
   "affected_ids": [
-   "C0003892"
+   "C0001735",
+   "C0002978"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 0.07,
+  "n_affected": 2,
+  "estimated_loss_usd": 6.91,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003892",
+     "id": "C0001735",
      "counterparty": "SUB-025",
-     "item": "sms",
-     "ts": "2026-01-12",
-     "expected": 0.3817,
-     "charged": 0.31,
-     "loss": 0.0717
+     "item": "voice_min",
+     "ts": "2026-02-03",
+     "expected": 0.6382,
+     "charged": 0.39,
+     "loss": 0.2482
+    },
+    {
+     "id": "C0002978",
+     "counterparty": "SUB-025",
+     "item": "data_mb",
+     "ts": "2026-03-12",
+     "expected": 19.7552,
+     "charged": 13.09,
+     "loss": 6.6652
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-03-0048",
+  "id": "TEL-TEL-02-OVER-0049",
   "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "SUB-001",
   "affected_ids": [
-   "C0000024"
+   "C0001799"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 0.88,
+  "estimated_loss_usd": 0.99,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000024",
+     "id": "C0001799",
      "counterparty": "SUB-001",
-     "item": "voice_min",
-     "ts": "2026-02-08",
-     "loss": 0.8769
+     "item": "data_mb",
+     "ts": "2026-01-19",
+     "expected": 22.9232,
+     "charged": 23.91,
+     "loss": 0.9868
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-03-0049",
+  "id": "TEL-TEL-02-OVER-0050",
   "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "SUB-002",
   "affected_ids": [
-   "C0000095",
-   "C0003052",
-   "C0003054"
-  ],
-  "n_affected": 3,
-  "estimated_loss_usd": 1.5,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000095",
-     "counterparty": "SUB-002",
-     "item": "voice_min",
-     "ts": "2026-02-09",
-     "loss": 1.0591
-    },
-    {
-     "id": "C0003052",
-     "counterparty": "SUB-002",
-     "item": "sms",
-     "ts": "2026-03-04",
-     "loss": 0.4177
-    },
-    {
-     "id": "C0003054",
-     "counterparty": "SUB-002",
-     "item": "sms",
-     "ts": "2026-03-08",
-     "loss": 0.0278
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0050",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-004",
-  "affected_ids": [
-   "C0000233",
-   "C0000295",
-   "C0001976"
-  ],
-  "n_affected": 3,
-  "estimated_loss_usd": 39.84,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000233",
-     "counterparty": "SUB-004",
-     "item": "voice_min",
-     "ts": "2026-01-25",
-     "loss": 2.2587
-    },
-    {
-     "id": "C0000295",
-     "counterparty": "SUB-004",
-     "item": "voice_min",
-     "ts": "2026-04-21",
-     "loss": 1.1515
-    },
-    {
-     "id": "C0001976",
-     "counterparty": "SUB-004",
-     "item": "data_mb",
-     "ts": "2026-03-14",
-     "loss": 36.4275
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0051",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-005",
-  "affected_ids": [
-   "C0000345",
-   "C0003168"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 2.01,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000345",
-     "counterparty": "SUB-005",
-     "item": "voice_min",
-     "ts": "2026-03-24",
-     "loss": 1.8315
-    },
-    {
-     "id": "C0003168",
-     "counterparty": "SUB-005",
-     "item": "sms",
-     "ts": "2026-03-06",
-     "loss": 0.1761
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0052",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-006",
-  "affected_ids": [
-   "C0000388",
-   "C0000424"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 4.63,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000388",
-     "counterparty": "SUB-006",
-     "item": "voice_min",
-     "ts": "2026-02-17",
-     "loss": 2.5183
-    },
-    {
-     "id": "C0000424",
-     "counterparty": "SUB-006",
-     "item": "voice_min",
-     "ts": "2026-04-16",
-     "loss": 2.1154
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0053",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-007",
-  "affected_ids": [
-   "C0000455"
+   "C0000128"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 2.46,
+  "estimated_loss_usd": 0.06,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000455",
-     "counterparty": "SUB-007",
+     "id": "C0000128",
+     "counterparty": "SUB-002",
      "item": "voice_min",
-     "ts": "2026-02-14",
-     "loss": 2.4618
+     "ts": "2026-04-10",
+     "expected": 0.2462,
+     "charged": 0.31,
+     "loss": 0.0638
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-03-0054",
+  "id": "TEL-TEL-02-OVER-0051",
   "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-008",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-004",
   "affected_ids": [
-   "C0000526",
-   "C0002149",
-   "C0002172"
-  ],
-  "n_affected": 3,
-  "estimated_loss_usd": 29.91,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000526",
-     "counterparty": "SUB-008",
-     "item": "voice_min",
-     "ts": "2026-01-25",
-     "loss": 1.2085
-    },
-    {
-     "id": "C0002149",
-     "counterparty": "SUB-008",
-     "item": "data_mb",
-     "ts": "2026-02-02",
-     "loss": 18.0448
-    },
-    {
-     "id": "C0002172",
-     "counterparty": "SUB-008",
-     "item": "data_mb",
-     "ts": "2026-03-10",
-     "loss": 10.66
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0055",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-009",
-  "affected_ids": [
-   "C0000594",
-   "C0002205"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 30.75,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000594",
-     "counterparty": "SUB-009",
-     "item": "voice_min",
-     "ts": "2026-01-28",
-     "loss": 2.327
-    },
-    {
-     "id": "C0002205",
-     "counterparty": "SUB-009",
-     "item": "data_mb",
-     "ts": "2026-02-02",
-     "loss": 28.4226
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0056",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-011",
-  "affected_ids": [
-   "C0000747",
-   "C0002315",
-   "C0002316"
-  ],
-  "n_affected": 3,
-  "estimated_loss_usd": 20.57,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000747",
-     "counterparty": "SUB-011",
-     "item": "voice_min",
-     "ts": "2026-02-17",
-     "loss": 2.3327
-    },
-    {
-     "id": "C0002315",
-     "counterparty": "SUB-011",
-     "item": "data_mb",
-     "ts": "2026-03-16",
-     "loss": 9.8575
-    },
-    {
-     "id": "C0002316",
-     "counterparty": "SUB-011",
-     "item": "data_mb",
-     "ts": "2026-03-20",
-     "loss": 8.3831
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0057",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-013",
-  "affected_ids": [
-   "C0003477"
+   "C0003102"
   ],
   "n_affected": 1,
   "estimated_loss_usd": 0.05,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003477",
-     "counterparty": "SUB-013",
-     "item": "sms",
-     "ts": "2026-04-17",
-     "loss": 0.0474
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0058",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-015",
-  "affected_ids": [
-   "C0002517",
-   "C0003532"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 43.25,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0002517",
-     "counterparty": "SUB-015",
-     "item": "data_mb",
-     "ts": "2026-04-15",
-     "loss": 43.0478
-    },
-    {
-     "id": "C0003532",
-     "counterparty": "SUB-015",
-     "item": "sms",
-     "ts": "2026-03-06",
-     "loss": 0.1975
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0059",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-016",
-  "affected_ids": [
-   "C0001131"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 1.41,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001131",
-     "counterparty": "SUB-016",
-     "item": "voice_min",
-     "ts": "2026-03-12",
-     "loss": 1.4125
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0060",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-017",
-  "affected_ids": [
-   "C0001188",
-   "C0001236",
-   "C0003617"
-  ],
-  "n_affected": 3,
-  "estimated_loss_usd": 1.87,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001188",
-     "counterparty": "SUB-017",
-     "item": "voice_min",
-     "ts": "2026-02-05",
-     "loss": 0.3062
-    },
-    {
-     "id": "C0001236",
-     "counterparty": "SUB-017",
-     "item": "voice_min",
-     "ts": "2026-04-24",
-     "loss": 1.0715
-    },
-    {
-     "id": "C0003617",
-     "counterparty": "SUB-017",
-     "item": "sms",
-     "ts": "2026-04-29",
-     "loss": 0.4885
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0061",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-018",
-  "affected_ids": [
-   "C0001259",
-   "C0002658"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 3.84,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001259",
-     "counterparty": "SUB-018",
-     "item": "voice_min",
-     "ts": "2026-02-03",
-     "loss": 1.2294
-    },
-    {
-     "id": "C0002658",
-     "counterparty": "SUB-018",
-     "item": "data_mb",
-     "ts": "2026-03-26",
-     "loss": 2.6124
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0062",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-019",
-  "affected_ids": [
-   "C0001322"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 0.35,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001322",
-     "counterparty": "SUB-019",
-     "item": "voice_min",
-     "ts": "2026-01-12",
-     "loss": 0.347
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0063",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-020",
-  "affected_ids": [
-   "C0003708"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 0.03,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0003708",
-     "counterparty": "SUB-020",
-     "item": "sms",
-     "ts": "2026-02-03",
-     "loss": 0.031
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0064",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-021",
-  "affected_ids": [
-   "C0001459",
-   "C0003774"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 0.7,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001459",
-     "counterparty": "SUB-021",
-     "item": "voice_min",
-     "ts": "2026-01-25",
-     "loss": 0.534
-    },
-    {
-     "id": "C0003774",
-     "counterparty": "SUB-021",
-     "item": "sms",
-     "ts": "2026-04-25",
-     "loss": 0.1632
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0065",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-022",
-  "affected_ids": [
-   "C0003777",
-   "C0003811"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 0.92,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0003777",
-     "counterparty": "SUB-022",
-     "item": "sms",
-     "ts": "2026-01-10",
-     "loss": 0.4453
-    },
-    {
-     "id": "C0003811",
-     "counterparty": "SUB-022",
-     "item": "sms",
-     "ts": "2026-03-23",
-     "loss": 0.4796
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-03-0066",
-  "pack": "telecom",
-  "rule_id": "TEL-03",
-  "rule": "Credits / waivers without approval",
-  "leak_type": "TEL-03",
-  "counterparty": "SUB-024",
-  "affected_ids": [
-   "C0001675",
-   "C0001746"
-  ],
-  "n_affected": 2,
-  "estimated_loss_usd": 4.36,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND c.status = 'waived' AND coalesce(trim(c.approved_by), '') = ''\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0001675",
-     "counterparty": "SUB-024",
-     "item": "voice_min",
-     "ts": "2026-01-10",
-     "loss": 3.5852
-    },
-    {
-     "id": "C0001746",
-     "counterparty": "SUB-024",
-     "item": "voice_min",
-     "ts": "2026-04-24",
-     "loss": 0.7794
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-04-0067",
-  "pack": "telecom",
-  "rule_id": "TEL-04",
-  "rule": "Interconnect / wholesale not collected",
-  "leak_type": "TEL-04",
-  "counterparty": "SUB-001",
-  "affected_ids": [
-   "C0003927"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 1343.26,
-  "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0003927",
-     "counterparty": "SUB-001",
-     "item": "interconnect_termination",
-     "ts": "2026-02-10",
-     "amount": 1343.26,
-     "settled": 0.0,
-     "loss": 1343.26
-    }
-   ]
-  }
- },
- {
-  "id": "TEL-TEL-04-0068",
-  "pack": "telecom",
-  "rule_id": "TEL-04",
-  "rule": "Interconnect / wholesale not collected",
-  "leak_type": "TEL-04",
-  "counterparty": "SUB-004",
-  "affected_ids": [
-   "C0003964"
-  ],
-  "n_affected": 1,
-  "estimated_loss_usd": 1599.58,
-  "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0003964",
+     "id": "C0003102",
      "counterparty": "SUB-004",
-     "item": "interconnect_termination",
-     "ts": "2026-02-27",
-     "amount": 1599.58,
-     "settled": 0.0,
-     "loss": 1599.58
+     "item": "sms",
+     "ts": "2026-01-09",
+     "expected": 0.3791,
+     "charged": 0.43,
+     "loss": 0.0509
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-04-0069",
+  "id": "TEL-TEL-02-OVER-0052",
   "pack": "telecom",
-  "rule_id": "TEL-04",
-  "rule": "Interconnect / wholesale not collected",
-  "leak_type": "TEL-04",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "SUB-005",
   "affected_ids": [
-   "C0003974"
+   "C0003164"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 382.56,
+  "estimated_loss_usd": 0.11,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003974",
+     "id": "C0003164",
      "counterparty": "SUB-005",
-     "item": "interconnect_termination",
-     "ts": "2026-03-16",
-     "amount": 1687.82,
-     "settled": 1305.26,
-     "loss": 382.56
+     "item": "sms",
+     "ts": "2026-02-16",
+     "expected": 0.6072,
+     "charged": 0.72,
+     "loss": 0.1128
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-04-0070",
+  "id": "TEL-TEL-02-OVER-0053",
   "pack": "telecom",
-  "rule_id": "TEL-04",
-  "rule": "Interconnect / wholesale not collected",
-  "leak_type": "TEL-04",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-006",
+  "affected_ids": [
+   "C0000383",
+   "C0000426",
+   "C0002042"
+  ],
+  "n_affected": 3,
+  "estimated_loss_usd": 3.23,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000383",
+     "counterparty": "SUB-006",
+     "item": "voice_min",
+     "ts": "2026-01-22",
+     "expected": 1.3209,
+     "charged": 1.47,
+     "loss": 0.1491
+    },
+    {
+     "id": "C0000426",
+     "counterparty": "SUB-006",
+     "item": "voice_min",
+     "ts": "2026-04-09",
+     "expected": 3.0822,
+     "charged": 3.46,
+     "loss": 0.3778
+    },
+    {
+     "id": "C0002042",
+     "counterparty": "SUB-006",
+     "item": "data_mb",
+     "ts": "2026-02-17",
+     "expected": 14.7288,
+     "charged": 17.43,
+     "loss": 2.7012
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0054",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "SUB-007",
   "affected_ids": [
-   "C0003997"
+   "C0003223"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 286.89,
+  "estimated_loss_usd": 0.05,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003997",
+     "id": "C0003223",
      "counterparty": "SUB-007",
-     "item": "interconnect_termination",
-     "ts": "2026-02-25",
-     "amount": 286.89,
-     "settled": 0.0,
-     "loss": 286.89
+     "item": "sms",
+     "ts": "2026-01-20",
+     "expected": 0.2962,
+     "charged": 0.35,
+     "loss": 0.0538
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-04-0071",
+  "id": "TEL-TEL-02-OVER-0055",
   "pack": "telecom",
-  "rule_id": "TEL-04",
-  "rule": "Interconnect / wholesale not collected",
-  "leak_type": "TEL-04",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-009",
+  "affected_ids": [
+   "C0000596"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 0.6,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000596",
+     "counterparty": "SUB-009",
+     "item": "voice_min",
+     "ts": "2026-01-27",
+     "expected": 2.4624,
+     "charged": 3.06,
+     "loss": 0.5976
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0056",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "SUB-010",
   "affected_ids": [
-   "C0004024"
+   "C0003336"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 255.45,
+  "estimated_loss_usd": 0.13,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0004024",
+     "id": "C0003336",
      "counterparty": "SUB-010",
-     "item": "interconnect_termination",
-     "ts": "2026-03-23",
-     "amount": 343.99,
-     "settled": 88.54,
-     "loss": 255.45
+     "item": "sms",
+     "ts": "2026-02-04",
+     "expected": 0.5326,
+     "charged": 0.66,
+     "loss": 0.1274
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-04-0072",
+  "id": "TEL-TEL-02-OVER-0057",
   "pack": "telecom",
-  "rule_id": "TEL-04",
-  "rule": "Interconnect / wholesale not collected",
-  "leak_type": "TEL-04",
-  "counterparty": "SUB-015",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-011",
   "affected_ids": [
-   "C0004074"
+   "C0000733",
+   "C0002319"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 482.9,
+  "n_affected": 2,
+  "estimated_loss_usd": 3.55,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0004074",
-     "counterparty": "SUB-015",
-     "item": "interconnect_termination",
-     "ts": "2026-02-09",
-     "amount": 1241.5,
-     "settled": 758.6,
-     "loss": 482.9
+     "id": "C0000733",
+     "counterparty": "SUB-011",
+     "item": "voice_min",
+     "ts": "2026-01-27",
+     "expected": 0.7326,
+     "charged": 0.92,
+     "loss": 0.1874
+    },
+    {
+     "id": "C0002319",
+     "counterparty": "SUB-011",
+     "item": "data_mb",
+     "ts": "2026-04-05",
+     "expected": 28.9738,
+     "charged": 32.34,
+     "loss": 3.3662
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-04-0073",
+  "id": "TEL-TEL-02-OVER-0058",
   "pack": "telecom",
-  "rule_id": "TEL-04",
-  "rule": "Interconnect / wholesale not collected",
-  "leak_type": "TEL-04",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-012",
+  "affected_ids": [
+   "C0000789",
+   "C0000797",
+   "C0000826",
+   "C0000843"
+  ],
+  "n_affected": 4,
+  "estimated_loss_usd": 1.05,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000789",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-01-07",
+     "expected": 1.6659,
+     "charged": 1.98,
+     "loss": 0.3141
+    },
+    {
+     "id": "C0000797",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-01-26",
+     "expected": 2.1419,
+     "charged": 2.59,
+     "loss": 0.4481
+    },
+    {
+     "id": "C0000826",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-03-15",
+     "expected": 0.5236,
+     "charged": 0.62,
+     "loss": 0.0964
+    },
+    {
+     "id": "C0000843",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-04-12",
+     "expected": 1.1423,
+     "charged": 1.33,
+     "loss": 0.1877
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0059",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-014",
+  "affected_ids": [
+   "C0000938",
+   "C0000971",
+   "C0000985"
+  ],
+  "n_affected": 3,
+  "estimated_loss_usd": 0.46,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000938",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-01-06",
+     "expected": 1.3487,
+     "charged": 1.56,
+     "loss": 0.2113
+    },
+    {
+     "id": "C0000971",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-02-28",
+     "expected": 0.8992,
+     "charged": 1.07,
+     "loss": 0.1708
+    },
+    {
+     "id": "C0000985",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-03-17",
+     "expected": 0.4496,
+     "charged": 0.53,
+     "loss": 0.0804
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0060",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "SUB-017",
   "affected_ids": [
-   "C0004103"
+   "C0001168"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 765.39,
+  "estimated_loss_usd": 0.47,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0004103",
+     "id": "C0001168",
      "counterparty": "SUB-017",
-     "item": "interconnect_termination",
-     "ts": "2026-04-11",
-     "amount": 765.39,
-     "settled": 0.0,
-     "loss": 765.39
+     "item": "voice_min",
+     "ts": "2026-02-14",
+     "expected": 1.8315,
+     "charged": 2.3,
+     "loss": 0.4685
     }
    ]
   }
  },
  {
-  "id": "TEL-TEL-04-0074",
+  "id": "TEL-TEL-02-OVER-0061",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-018",
+  "affected_ids": [
+   "C0001217"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 0.07,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001217",
+     "counterparty": "SUB-018",
+     "item": "voice_min",
+     "ts": "2026-01-05",
+     "expected": 0.373,
+     "charged": 0.44,
+     "loss": 0.067
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0062",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-019",
+  "affected_ids": [
+   "C0001329"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 0.26,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001329",
+     "counterparty": "SUB-019",
+     "item": "voice_min",
+     "ts": "2026-02-23",
+     "expected": 3.2411,
+     "charged": 3.5,
+     "loss": 0.2589
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0063",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-020",
+  "affected_ids": [
+   "C0002751"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 4.56,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0002751",
+     "counterparty": "SUB-020",
+     "item": "data_mb",
+     "ts": "2026-03-13",
+     "expected": 17.3814,
+     "charged": 21.94,
+     "loss": 4.5586
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0064",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-021",
+  "affected_ids": [
+   "C0003754"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 0.1,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0003754",
+     "counterparty": "SUB-021",
+     "item": "sms",
+     "ts": "2026-03-03",
+     "expected": 0.4056,
+     "charged": 0.51,
+     "loss": 0.1044
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0065",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-024",
+  "affected_ids": [
+   "C0002944"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 2.12,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0002944",
+     "counterparty": "SUB-024",
+     "item": "data_mb",
+     "ts": "2026-04-21",
+     "expected": 9.6044,
+     "charged": 11.72,
+     "loss": 2.1157
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-02-OVER-0066",
+  "pack": "telecom",
+  "rule_id": "TEL-02-OVER",
+  "rule": "Mis-rated usage (overbilling risk)",
+  "leak_type": "TEL-02-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "SUB-025",
+  "affected_ids": [
+   "C0001759",
+   "C0002965"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 1.63,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001759",
+     "counterparty": "SUB-025",
+     "item": "voice_min",
+     "ts": "2026-03-01",
+     "expected": 0.9573,
+     "charged": 1.2,
+     "loss": 0.2427
+    },
+    {
+     "id": "C0002965",
+     "counterparty": "SUB-025",
+     "item": "data_mb",
+     "ts": "2026-02-01",
+     "expected": 20.8705,
+     "charged": 22.26,
+     "loss": 1.3895
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0067",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-003",
+  "affected_ids": [
+   "C0000211",
+   "C0000217",
+   "C0003093"
+  ],
+  "n_affected": 3,
+  "estimated_loss_usd": 2.97,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000211",
+     "counterparty": "SUB-003",
+     "item": "voice_min",
+     "ts": "2026-04-02",
+     "usage_ts": "2026-04-02",
+     "approved_by": "ops.manager",
+     "approved_at": "2026-03-26",
+     "beneficiary": "SUB-003",
+     "reason": "approval dated before usage",
+     "loss": 1.5233
+    },
+    {
+     "id": "C0000217",
+     "counterparty": "SUB-003",
+     "item": "voice_min",
+     "ts": "2026-04-11",
+     "usage_ts": "2026-04-08",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-003",
+     "reason": "no approver",
+     "loss": 1.2796
+    },
+    {
+     "id": "C0003093",
+     "counterparty": "SUB-003",
+     "item": "sms",
+     "ts": "2026-04-11",
+     "usage_ts": "2026-04-09",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-003",
+     "reason": "no approver",
+     "loss": 0.163
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0068",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-004",
+  "affected_ids": [
+   "C0000254",
+   "C0000287",
+   "C0003142"
+  ],
+  "n_affected": 3,
+  "estimated_loss_usd": 4.21,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000254",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-02-17",
+     "usage_ts": "2026-02-14",
+     "approved_by": "SUB-004",
+     "approved_at": "2026-02-17",
+     "beneficiary": "SUB-004",
+     "reason": "approver not in approvers list",
+     "loss": 1.9318
+    },
+    {
+     "id": "C0000287",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-04-02",
+     "usage_ts": "2026-04-01",
+     "approved_by": "SUB-004",
+     "approved_at": "2026-04-02",
+     "beneficiary": "SUB-004",
+     "reason": "approver not in approvers list",
+     "loss": 1.7938
+    },
+    {
+     "id": "C0003142",
+     "counterparty": "SUB-004",
+     "item": "sms",
+     "ts": "2026-04-23",
+     "usage_ts": "2026-04-20",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-004",
+     "reason": "no approver",
+     "loss": 0.4875
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0069",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-005",
+  "affected_ids": [
+   "C0000310"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 1.21,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000310",
+     "counterparty": "SUB-005",
+     "item": "voice_min",
+     "ts": "2026-01-21",
+     "usage_ts": "2026-01-19",
+     "approved_by": "SUB-005",
+     "approved_at": "2026-01-21",
+     "beneficiary": "SUB-005",
+     "reason": "approver not in approvers list",
+     "loss": 1.2104
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0070",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-006",
+  "affected_ids": [
+   "C0002037"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 28.34,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0002037",
+     "counterparty": "SUB-006",
+     "item": "data_mb",
+     "ts": "2026-02-01",
+     "usage_ts": "2026-01-30",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-02-01",
+     "beneficiary": "SUB-006",
+     "reason": "approver not in approvers list",
+     "loss": 28.3404
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0071",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-008",
+  "affected_ids": [
+   "C0000515",
+   "C0000535",
+   "C0002131",
+   "C0002148"
+  ],
+  "n_affected": 4,
+  "estimated_loss_usd": 45.24,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000515",
+     "counterparty": "SUB-008",
+     "item": "voice_min",
+     "ts": "2026-01-08",
+     "usage_ts": "2026-01-06",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-008",
+     "reason": "no approver",
+     "loss": 1.3547
+    },
+    {
+     "id": "C0000535",
+     "counterparty": "SUB-008",
+     "item": "voice_min",
+     "ts": "2026-02-11",
+     "usage_ts": "2026-02-11",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-008",
+     "reason": "no approver",
+     "loss": 0.2084
+    },
+    {
+     "id": "C0002131",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-01-17",
+     "usage_ts": "2026-01-17",
+     "approved_by": "SUB-008",
+     "approved_at": "2026-01-17",
+     "beneficiary": "SUB-008",
+     "reason": "approver not in approvers list",
+     "loss": 35.354
+    },
+    {
+     "id": "C0002148",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-03-07",
+     "usage_ts": "2026-03-06",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-03-07",
+     "beneficiary": "SUB-008",
+     "reason": "approver not in approvers list",
+     "loss": 8.3186
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0072",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-010",
+  "affected_ids": [
+   "C0002277",
+   "C0003344",
+   "C0003365"
+  ],
+  "n_affected": 3,
+  "estimated_loss_usd": 11.66,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0002277",
+     "counterparty": "SUB-010",
+     "item": "data_mb",
+     "ts": "2026-04-12",
+     "usage_ts": "2026-04-12",
+     "approved_by": "SUB-010",
+     "approved_at": "2026-04-12",
+     "beneficiary": "SUB-010",
+     "reason": "approver not in approvers list",
+     "loss": 10.7858
+    },
+    {
+     "id": "C0003344",
+     "counterparty": "SUB-010",
+     "item": "sms",
+     "ts": "2026-03-07",
+     "usage_ts": "2026-03-06",
+     "approved_by": "SUB-010",
+     "approved_at": "2026-03-07",
+     "beneficiary": "SUB-010",
+     "reason": "approver not in approvers list",
+     "loss": 0.7228
+    },
+    {
+     "id": "C0003365",
+     "counterparty": "SUB-010",
+     "item": "sms",
+     "ts": "2026-04-29",
+     "usage_ts": "2026-04-27",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-04-29",
+     "beneficiary": "SUB-010",
+     "reason": "approver not in approvers list",
+     "loss": 0.1522
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0073",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-011",
+  "affected_ids": [
+   "C0000742",
+   "C0003376"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 0.53,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000742",
+     "counterparty": "SUB-011",
+     "item": "voice_min",
+     "ts": "2026-02-14",
+     "usage_ts": "2026-02-12",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-011",
+     "reason": "no approver",
+     "loss": 0.407
+    },
+    {
+     "id": "C0003376",
+     "counterparty": "SUB-011",
+     "item": "sms",
+     "ts": "2026-01-29",
+     "usage_ts": "2026-01-29",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-01-29",
+     "beneficiary": "SUB-011",
+     "reason": "approver not in approvers list",
+     "loss": 0.1261
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0074",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-012",
+  "affected_ids": [
+   "C0000791",
+   "C0000793",
+   "C0000827",
+   "C0003439"
+  ],
+  "n_affected": 4,
+  "estimated_loss_usd": 3.14,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000791",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-01-10",
+     "usage_ts": "2026-01-10",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-012",
+     "reason": "no approver",
+     "loss": 0.8091
+    },
+    {
+     "id": "C0000793",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-01-14",
+     "usage_ts": "2026-01-13",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-012",
+     "reason": "no approver",
+     "loss": 1.8563
+    },
+    {
+     "id": "C0000827",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-03-17",
+     "usage_ts": "2026-03-17",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-012",
+     "reason": "no approver",
+     "loss": 0.1428
+    },
+    {
+     "id": "C0003439",
+     "counterparty": "SUB-012",
+     "item": "sms",
+     "ts": "2026-04-27",
+     "usage_ts": "2026-04-24",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-012",
+     "reason": "no approver",
+     "loss": 0.3366
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0075",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-013",
+  "affected_ids": [
+   "C0000867",
+   "C0000910"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 3.94,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000867",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-01-20",
+     "usage_ts": "2026-01-18",
+     "approved_by": "ops.manager",
+     "approved_at": "2026-01-12",
+     "beneficiary": "SUB-013",
+     "reason": "approval dated before usage",
+     "loss": 2.2144
+    },
+    {
+     "id": "C0000910",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-03-29",
+     "usage_ts": "2026-03-27",
+     "approved_by": "SUB-013",
+     "approved_at": "2026-03-29",
+     "beneficiary": "SUB-013",
+     "reason": "approver not in approvers list",
+     "loss": 1.7272
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0076",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-016",
+  "affected_ids": [
+   "C0001086"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 0.64,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001086",
+     "counterparty": "SUB-016",
+     "item": "voice_min",
+     "ts": "2026-01-15",
+     "usage_ts": "2026-01-14",
+     "approved_by": "SUB-016",
+     "approved_at": "2026-01-15",
+     "beneficiary": "SUB-016",
+     "reason": "approver not in approvers list",
+     "loss": 0.6357
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0077",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-017",
+  "affected_ids": [
+   "C0001181",
+   "C0003591"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 1.26,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001181",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-03-03",
+     "usage_ts": "2026-03-02",
+     "approved_by": "SUB-017",
+     "approved_at": "2026-03-03",
+     "beneficiary": "SUB-017",
+     "reason": "approver not in approvers list",
+     "loss": 0.8325
+    },
+    {
+     "id": "C0003591",
+     "counterparty": "SUB-017",
+     "item": "sms",
+     "ts": "2026-02-11",
+     "usage_ts": "2026-02-09",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-017",
+     "reason": "no approver",
+     "loss": 0.431
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0078",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-018",
+  "affected_ids": [
+   "C0002633",
+   "C0002664",
+   "C0002666"
+  ],
+  "n_affected": 3,
+  "estimated_loss_usd": 33.47,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0002633",
+     "counterparty": "SUB-018",
+     "item": "data_mb",
+     "ts": "2026-01-17",
+     "usage_ts": "2026-01-15",
+     "approved_by": "SUB-018",
+     "approved_at": "2026-01-17",
+     "beneficiary": "SUB-018",
+     "reason": "approver not in approvers list",
+     "loss": 10.9535
+    },
+    {
+     "id": "C0002664",
+     "counterparty": "SUB-018",
+     "item": "data_mb",
+     "ts": "2026-03-23",
+     "usage_ts": "2026-03-23",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-018",
+     "reason": "no approver",
+     "loss": 14.5914
+    },
+    {
+     "id": "C0002666",
+     "counterparty": "SUB-018",
+     "item": "data_mb",
+     "ts": "2026-03-28",
+     "usage_ts": "2026-03-25",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-018",
+     "reason": "no approver",
+     "loss": 7.9258
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0079",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-019",
+  "affected_ids": [
+   "C0001338",
+   "C0003691"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 2.57,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001338",
+     "counterparty": "SUB-019",
+     "item": "voice_min",
+     "ts": "2026-03-09",
+     "usage_ts": "2026-03-07",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-03-09",
+     "beneficiary": "SUB-019",
+     "reason": "approver not in approvers list",
+     "loss": 2.3956
+    },
+    {
+     "id": "C0003691",
+     "counterparty": "SUB-019",
+     "item": "sms",
+     "ts": "2026-04-16",
+     "usage_ts": "2026-04-16",
+     "approved_by": "ops.manager",
+     "approved_at": "2026-04-13",
+     "beneficiary": "SUB-019",
+     "reason": "approval dated before usage",
+     "loss": 0.1725
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0080",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-023",
+  "affected_ids": [
+   "C0002862",
+   "C0003829"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 4.7,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0002862",
+     "counterparty": "SUB-023",
+     "item": "data_mb",
+     "ts": "2026-01-30",
+     "usage_ts": "2026-01-28",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-023",
+     "reason": "no approver",
+     "loss": 4.4729
+    },
+    {
+     "id": "C0003829",
+     "counterparty": "SUB-023",
+     "item": "sms",
+     "ts": "2026-02-06",
+     "usage_ts": "2026-02-03",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-023",
+     "reason": "no approver",
+     "loss": 0.2313
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0081",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-024",
+  "affected_ids": [
+   "C0001693",
+   "C0002910",
+   "C0002929"
+  ],
+  "n_affected": 3,
+  "estimated_loss_usd": 34.09,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001693",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-03-31",
+     "usage_ts": "2026-03-30",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-03-31",
+     "beneficiary": "SUB-024",
+     "reason": "approver not in approvers list",
+     "loss": 1.2962
+    },
+    {
+     "id": "C0002910",
+     "counterparty": "SUB-024",
+     "item": "data_mb",
+     "ts": "2026-02-05",
+     "usage_ts": "2026-02-04",
+     "approved_by": null,
+     "approved_at": null,
+     "beneficiary": "SUB-024",
+     "reason": "no approver",
+     "loss": 11.8454
+    },
+    {
+     "id": "C0002929",
+     "counterparty": "SUB-024",
+     "item": "data_mb",
+     "ts": "2026-03-26",
+     "usage_ts": "2026-03-26",
+     "approved_by": "temp.contractor",
+     "approved_at": "2026-03-26",
+     "beneficiary": "SUB-024",
+     "reason": "approver not in approvers list",
+     "loss": 20.9466
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-03-0082",
+  "pack": "telecom",
+  "rule_id": "TEL-03",
+  "rule": "Credits / waivers without approval",
+  "leak_type": "TEL-03",
+  "kind": "unapproved_waiver",
+  "category": "recoverable",
+  "counterparty": "SUB-025",
+  "affected_ids": [
+   "C0002992"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 2.49,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.ts AS usage_ts, c.approved_by, c.approved_at,\n       coalesce(nullif(trim(c.beneficiary), ''), c.counterparty) AS beneficiary,\n       CASE WHEN coalesce(trim(c.approved_by), '') = '' THEN 'no approver'\n            WHEN (SELECT count(*) FROM approvers) > 0\n                 AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))) THEN 'approver not in approvers list'\n            WHEN c.approved_at IS NOT NULL AND c.approved_at < x.ts THEN 'approval dated before usage'\n            WHEN lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))) THEN 'approver is the beneficiary'\n       END AS reason,\n       x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('voice_min', 'data_mb', 'sms') AND lower(c.status) = 'waived'\n  AND (coalesce(trim(c.approved_by), '') = ''\n       OR ((SELECT count(*) FROM approvers) > 0\n           AND NOT EXISTS (SELECT 1 FROM approvers a WHERE lower(trim(a.approver_id)) = lower(trim(c.approved_by))))\n       OR (c.approved_at IS NOT NULL AND c.approved_at < x.ts)\n       OR lower(trim(c.approved_by)) = lower(trim(coalesce(nullif(trim(c.beneficiary), ''), c.counterparty))))\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0002992",
+     "counterparty": "SUB-025",
+     "item": "data_mb",
+     "ts": "2026-04-27",
+     "usage_ts": "2026-04-27",
+     "approved_by": "ops.manager",
+     "approved_at": "2026-04-23",
+     "beneficiary": "SUB-025",
+     "reason": "approval dated before usage",
+     "loss": 2.4916
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-04-0083",
   "pack": "telecom",
   "rule_id": "TEL-04",
   "rule": "Interconnect / wholesale not collected",
   "leak_type": "TEL-04",
-  "counterparty": "SUB-018",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "CARRIER-03",
   "affected_ids": [
-   "C0004114"
+   "C0003990",
+   "C0004002"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 2910.99,
+  "n_affected": 2,
+  "estimated_loss_usd": 1163.23,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-04-30' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0004114",
-     "counterparty": "SUB-018",
+     "id": "C0003990",
+     "counterparty": "CARRIER-03",
+     "item": "interconnect_termination",
+     "ts": "2026-02-21",
+     "amount": 1103.85,
+     "settled": 0.0,
+     "loss": 1103.85
+    },
+    {
+     "id": "C0004002",
+     "counterparty": "CARRIER-03",
+     "item": "interconnect_termination",
+     "ts": "2026-03-29",
+     "amount": 262.0,
+     "settled": 202.62,
+     "loss": 59.38
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-04-0084",
+  "pack": "telecom",
+  "rule_id": "TEL-04",
+  "rule": "Interconnect / wholesale not collected",
+  "leak_type": "TEL-04",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "CARRIER-04",
+  "affected_ids": [
+   "C0004038",
+   "C0004051"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 1669.8,
+  "evidence": {
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-04-30' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0004038",
+     "counterparty": "CARRIER-04",
      "item": "interconnect_termination",
      "ts": "2026-03-14",
-     "amount": 2910.99,
+     "amount": 817.14,
      "settled": 0.0,
-     "loss": 2910.99
+     "loss": 817.14
+    },
+    {
+     "id": "C0004051",
+     "counterparty": "CARRIER-04",
+     "item": "interconnect_termination",
+     "ts": "2026-04-11",
+     "amount": 852.66,
+     "settled": 0.0,
+     "loss": 852.66
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-04-0085",
+  "pack": "telecom",
+  "rule_id": "TEL-04",
+  "rule": "Interconnect / wholesale not collected",
+  "leak_type": "TEL-04",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "CARRIER-06",
+  "affected_ids": [
+   "C0004111",
+   "C0004112",
+   "C0004113",
+   "C0004117"
+  ],
+  "n_affected": 4,
+  "estimated_loss_usd": 1146.42,
+  "evidence": {
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-04-30' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0004111",
+     "counterparty": "CARRIER-06",
+     "item": "interconnect_termination",
+     "ts": "2026-02-27",
+     "amount": 506.3,
+     "settled": 193.4,
+     "loss": 312.9
+    },
+    {
+     "id": "C0004112",
+     "counterparty": "CARRIER-06",
+     "item": "interconnect_termination",
+     "ts": "2026-03-01",
+     "amount": 472.11,
+     "settled": 0.0,
+     "loss": 472.11
+    },
+    {
+     "id": "C0004113",
+     "counterparty": "CARRIER-06",
+     "item": "interconnect_termination",
+     "ts": "2026-03-09",
+     "amount": 302.74,
+     "settled": 0.0,
+     "loss": 302.74
+    },
+    {
+     "id": "C0004117",
+     "counterparty": "CARRIER-06",
+     "item": "interconnect_termination",
+     "ts": "2026-03-27",
+     "amount": 150.83,
+     "settled": 92.16,
+     "loss": 58.67
+    }
+   ]
+  }
+ },
+ {
+  "id": "TEL-TEL-04-0086",
+  "pack": "telecom",
+  "rule_id": "TEL-04",
+  "rule": "Interconnect / wholesale not collected",
+  "leak_type": "TEL-04",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "CARRIER-08",
+  "affected_ids": [
+   "C0004186",
+   "C0004189"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 1393.32,
+  "evidence": {
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('interconnect_termination') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-04-30' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0004186",
+     "counterparty": "CARRIER-08",
+     "item": "interconnect_termination",
+     "ts": "2026-03-07",
+     "amount": 993.07,
+     "settled": 0.0,
+     "loss": 993.07
+    },
+    {
+     "id": "C0004189",
+     "counterparty": "CARRIER-08",
+     "item": "interconnect_termination",
+     "ts": "2026-03-15",
+     "amount": 538.97,
+     "settled": 138.72,
+     "loss": 400.25
     }
    ]
   }

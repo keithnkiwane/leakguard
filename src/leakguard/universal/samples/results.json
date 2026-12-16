@@ -1,25 +1,26 @@
 {
  "telecom": {
   "pack": "telecom",
-  "title": "Telecom & mobile money",
+  "title": "Telecom billing",
   "summary": "Unbilled usage, mis-rated usage, credits without approval and unpaid interconnect invoices (live engine). SIM-box, prepaid, agent float and commission detectors run in the offline full pipeline.",
   "mapping": {
-   "agreements": "Tariff plans, interconnect rates, agent commission schedule",
-   "events": "CDRs from the switch, mobile-money transactions",
-   "charges": "Billing records, prepaid deductions, commission payouts",
-   "settlements": "Agent float top-ups / reconciliation ledger"
+   "agreements": "Subscriber tariff plans; interconnect termination rates agreed with other carriers",
+   "events": "CDRs from the switch (subscriber usage); interconnect termination volumes per carrier",
+   "charges": "Billing records to subscribers; termination invoices to other carriers",
+   "settlements": "Payments received (mainly from other carriers for interconnect)"
   },
   "synthetic": true,
   "rows": {
-   "agreements": 100,
-   "events": 4268,
-   "charges": 4117,
-   "settlements": 2984
+   "agreements": 83,
+   "events": 4287,
+   "charges": 4236,
+   "settlements": 3040,
+   "approvers": 2
   },
-  "ground_truth_records": 199,
-  "true_loss_usd": 10582.18,
-  "findings": 74,
-  "estimated_loss_usd": 9000.08,
+  "ground_truth_records": 227,
+  "true_loss_usd": 6201.56,
+  "findings": 86,
+  "estimated_loss_usd": 6356.58,
   "rules": [
    {
     "id": "TEL-01",
@@ -34,21 +35,22 @@
     "params": {
      "grace_days": 4
     },
-    "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+    "logic": "An event happened but no valid charge exists after the grace period (void, reversed and cancelled charges do not count as billed). Loss = expected value.",
     "why_it_leaks": "Usage record (CDR) from the switch never reached billing (lost mediation file, failed rating).",
+    "counts_as_recovery": true,
     "metrics": {
      "findings": 25,
-     "tp_findings": 23,
+     "tp_findings": 25,
      "incidents": 77,
-     "flagged_records": 96,
+     "flagged_records": 101,
      "true_records": 77,
-     "precision": 0.7812,
-     "recall": 0.974,
-     "fpr": 0.0054,
-     "true_loss_usd": 532.3555,
-     "est_loss_all_usd": 617.55,
-     "est_loss_tp_pct": 1.1506,
-     "caught_loss_pct": 0.987
+     "precision": 0.7327,
+     "recall": 0.961,
+     "fpr": 0.0069,
+     "true_loss_usd": 484.3567,
+     "est_loss_all_usd": 637.35,
+     "est_loss_tp_pct": 1.3159,
+     "caught_loss_pct": 0.962
     }
    },
    {
@@ -67,19 +69,20 @@
     },
     "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
     "why_it_leaks": "Usage billed below the subscriber's tariff (wrong plan, expired promo still applied).",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 22,
-     "tp_findings": 20,
-     "incidents": 76,
-     "flagged_records": 63,
-     "true_records": 76,
-     "precision": 0.8571,
-     "recall": 0.7105,
-     "fpr": 0.0024,
-     "true_loss_usd": 161.4387,
-     "est_loss_all_usd": 166.18,
-     "est_loss_tp_pct": 1.0197,
-     "caught_loss_pct": 0.9973
+     "findings": 23,
+     "tp_findings": 21,
+     "incidents": 75,
+     "flagged_records": 70,
+     "true_records": 75,
+     "precision": 0.8429,
+     "recall": 0.7867,
+     "fpr": 0.0028,
+     "true_loss_usd": 143.8222,
+     "est_loss_all_usd": 146.51,
+     "est_loss_tp_pct": 1.0149,
+     "caught_loss_pct": 0.9982
     }
    },
    {
@@ -93,19 +96,20 @@
      "sms"
     ],
     "params": {},
-    "logic": "Charge was waived or written off with no named approver. Loss = expected value.",
+    "logic": "Charge was waived or written off without a valid approval: no approver, approver not in the approvers list (if given), approval dated before the usage, or approver is the beneficiary. Loss = expected value.",
     "why_it_leaks": "Charge credited back by care or billing staff with no named approver.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 19,
-     "tp_findings": 19,
+     "findings": 16,
+     "tp_findings": 16,
      "incidents": 37,
      "flagged_records": 37,
      "true_records": 37,
      "precision": 1.0,
      "recall": 1.0,
      "fpr": 0.0,
-     "true_loss_usd": 189.3364,
-     "est_loss_all_usd": 189.33,
+     "true_loss_usd": 180.4678,
+     "est_loss_all_usd": 180.46,
      "est_loss_tp_pct": 1.0,
      "caught_loss_pct": 1.0
     }
@@ -122,21 +126,22 @@
      "grace_days": 15,
      "tolerance_pct": 0.01
     },
-    "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+    "logic": "Billed charge past due plus grace is not (fully) settled. Disputed charges are excluded and reported separately. Loss = amount - settled.",
     "why_it_leaks": "Termination invoices to other carriers past due and unpaid or short-paid.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 8,
-     "tp_findings": 8,
-     "incidents": 9,
-     "flagged_records": 8,
-     "true_records": 9,
+     "findings": 4,
+     "tp_findings": 4,
+     "incidents": 10,
+     "flagged_records": 10,
+     "true_records": 10,
      "precision": 1.0,
-     "recall": 0.8889,
+     "recall": 1.0,
      "fpr": 0.0,
-     "true_loss_usd": 9699.05,
-     "est_loss_all_usd": 8027.02,
-     "est_loss_tp_pct": 0.8276,
-     "caught_loss_pct": 0.8276
+     "true_loss_usd": 5372.77,
+     "est_loss_all_usd": 5372.77,
+     "est_loss_tp_pct": 1.0,
+     "caught_loss_pct": 1.0
     }
    }
   ]
@@ -154,14 +159,15 @@
   "synthetic": true,
   "rows": {
    "agreements": 200,
-   "events": 2038,
-   "charges": 1987,
-   "settlements": 1596
+   "events": 2029,
+   "charges": 2027,
+   "settlements": 1579,
+   "approvers": 2
   },
-  "ground_truth_records": 84,
-  "true_loss_usd": 2106.91,
-  "findings": 68,
-  "estimated_loss_usd": 2372.0,
+  "ground_truth_records": 90,
+  "true_loss_usd": 2117.06,
+  "findings": 76,
+  "estimated_loss_usd": 2339.5,
   "rules": [
    {
     "id": "BNK-01",
@@ -175,21 +181,22 @@
     "params": {
      "grace_days": 5
     },
-    "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+    "logic": "An event happened but no valid charge exists after the grace period (void, reversed and cancelled charges do not count as billed). Loss = expected value.",
     "why_it_leaks": "Fee trigger fired (overdraft, outgoing wire) but no fee was posted.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 21,
-     "tp_findings": 18,
+     "findings": 22,
+     "tp_findings": 20,
      "incidents": 27,
-     "flagged_records": 34,
+     "flagged_records": 32,
      "true_records": 27,
-     "precision": 0.7941,
-     "recall": 1.0,
-     "fpr": 0.0075,
-     "true_loss_usd": 603.277,
-     "est_loss_all_usd": 738.2,
-     "est_loss_tp_pct": 1.13,
-     "caught_loss_pct": 1.0
+     "precision": 0.7812,
+     "recall": 0.9259,
+     "fpr": 0.0076,
+     "true_loss_usd": 572.0141,
+     "est_loss_all_usd": 684.25,
+     "est_loss_tp_pct": 1.111,
+     "caught_loss_pct": 0.9238
     }
    },
    {
@@ -203,20 +210,21 @@
      "dormancy_fee"
     ],
     "params": {},
-    "logic": "Charge was waived or written off with no named approver. Loss = expected value.",
+    "logic": "Charge was waived or written off without a valid approval: no approver, approver not in the approvers list (if given), approval dated before the usage, or approver is the beneficiary. Loss = expected value.",
     "why_it_leaks": "Fee reversed by staff with no named approver.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 16,
-     "tp_findings": 16,
+     "findings": 17,
+     "tp_findings": 17,
      "incidents": 20,
      "flagged_records": 20,
      "true_records": 20,
      "precision": 1.0,
      "recall": 1.0,
      "fpr": 0.0,
-     "true_loss_usd": 342.4046,
-     "est_loss_all_usd": 342.41,
-     "est_loss_tp_pct": 1.0,
+     "true_loss_usd": 334.8277,
+     "est_loss_all_usd": 334.85,
+     "est_loss_tp_pct": 1.0001,
      "caught_loss_pct": 1.0
     }
    },
@@ -234,6 +242,7 @@
     },
     "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
     "why_it_leaks": "Interest posted below balance x contracted monthly rate (stale rate table, wrong product code).",
+    "counts_as_recovery": true,
     "metrics": {
      "findings": 9,
      "tp_findings": 8,
@@ -242,9 +251,9 @@
      "true_records": 10,
      "precision": 0.9091,
      "recall": 1.0,
-     "fpr": 0.0043,
-     "true_loss_usd": 351.7574,
-     "est_loss_all_usd": 406.65,
+     "fpr": 0.0042,
+     "true_loss_usd": 502.702,
+     "est_loss_all_usd": 554.12,
      "est_loss_tp_pct": 1.0,
      "caught_loss_pct": 1.0
     }
@@ -263,18 +272,19 @@
     },
     "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
     "why_it_leaks": "FX conversion booked with a spread below the agreed spread (manual override, stale rate).",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 17,
-     "tp_findings": 15,
+     "findings": 16,
+     "tp_findings": 13,
      "incidents": 20,
      "flagged_records": 25,
      "true_records": 20,
      "precision": 0.8,
      "recall": 1.0,
-     "fpr": 0.0075,
-     "true_loss_usd": 785.9925,
-     "est_loss_all_usd": 861.27,
-     "est_loss_tp_pct": 0.9093,
+     "fpr": 0.0074,
+     "true_loss_usd": 455.8533,
+     "est_loss_all_usd": 514.62,
+     "est_loss_tp_pct": 1.0,
      "caught_loss_pct": 1.0
     }
    },
@@ -289,20 +299,21 @@
     "params": {
      "grace_days": 5
     },
-    "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+    "logic": "An event happened but no valid charge exists after the grace period (void, reversed and cancelled charges do not count as billed). Loss = expected value.",
     "why_it_leaks": "Account was dormant for the month but the dormancy fee was never posted.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 5,
-     "tp_findings": 5,
-     "incidents": 7,
-     "flagged_records": 7,
-     "true_records": 7,
+     "findings": 6,
+     "tp_findings": 6,
+     "incidents": 6,
+     "flagged_records": 6,
+     "true_records": 6,
      "precision": 1.0,
      "recall": 1.0,
      "fpr": 0.0,
-     "true_loss_usd": 23.4739,
-     "est_loss_all_usd": 23.47,
-     "est_loss_tp_pct": 0.9998,
+     "true_loss_usd": 19.8117,
+     "est_loss_all_usd": 19.81,
+     "est_loss_tp_pct": 0.9999,
      "caught_loss_pct": 1.0
     }
    }
@@ -322,13 +333,14 @@
   "rows": {
    "agreements": 60,
    "events": 4206,
-   "charges": 3847,
-   "settlements": 3165
+   "charges": 3936,
+   "settlements": 3129,
+   "approvers": 2
   },
-  "ground_truth_records": 195,
-  "true_loss_usd": 201731.3,
-  "findings": 42,
-  "estimated_loss_usd": 214977.34,
+  "ground_truth_records": 200,
+  "true_loss_usd": 201447.68,
+  "findings": 45,
+  "estimated_loss_usd": 215104.17,
   "rules": [
    {
     "id": "AIR-01",
@@ -343,21 +355,22 @@
     "params": {
      "grace_days": 15
     },
-    "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+    "logic": "An event happened but no valid charge exists after the grace period (void, reversed and cancelled charges do not count as billed). Loss = expected value.",
     "why_it_leaks": "Movement recorded by ops but never invoiced (missing flight link, ad-hoc / diverted flights).",
+    "counts_as_recovery": true,
     "metrics": {
      "findings": 12,
-     "tp_findings": 10,
+     "tp_findings": 11,
      "incidents": 62,
-     "flagged_records": 75,
+     "flagged_records": 78,
      "true_records": 62,
-     "precision": 0.76,
-     "recall": 0.9194,
+     "precision": 0.7692,
+     "recall": 0.9677,
      "fpr": 0.0057,
-     "true_loss_usd": 97712.7815,
-     "est_loss_all_usd": 113512.27,
-     "est_loss_tp_pct": 0.9537,
-     "caught_loss_pct": 0.9158
+     "true_loss_usd": 81685.6128,
+     "est_loss_all_usd": 96432.35,
+     "est_loss_tp_pct": 1.1424,
+     "caught_loss_pct": 0.9338
     }
    },
    {
@@ -373,6 +386,7 @@
     },
     "logic": "Self-reported revenue is below an independent measurement beyond tolerance. Loss = (measured - reported) x revenue-share rate.",
     "why_it_leaks": "Tenant-reported monthly sales below the airport's own POS / footfall measurement.",
+    "counts_as_recovery": true,
     "metrics": {
      "findings": 6,
      "tp_findings": 6,
@@ -382,10 +396,10 @@
      "precision": 1.0,
      "recall": 0.7778,
      "fpr": 0.0,
-     "true_loss_usd": 15568.0197,
-     "est_loss_all_usd": 15251.88,
-     "est_loss_tp_pct": 0.9797,
-     "caught_loss_pct": 0.9797
+     "true_loss_usd": 18653.2602,
+     "est_loss_all_usd": 18395.35,
+     "est_loss_tp_pct": 0.9862,
+     "caught_loss_pct": 0.9862
     }
    },
    {
@@ -402,19 +416,20 @@
     },
     "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
     "why_it_leaks": "Turnarounds billed below the rate card (old rate card, wrong aircraft class).",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 12,
-     "tp_findings": 11,
+     "findings": 10,
+     "tp_findings": 10,
      "incidents": 32,
-     "flagged_records": 34,
+     "flagged_records": 33,
      "true_records": 32,
-     "precision": 0.9118,
+     "precision": 0.9394,
      "recall": 0.9688,
-     "fpr": 0.0039,
-     "true_loss_usd": 4748.0517,
-     "est_loss_all_usd": 4899.97,
-     "est_loss_tp_pct": 1.0151,
-     "caught_loss_pct": 0.9989
+     "fpr": 0.0026,
+     "true_loss_usd": 3991.4943,
+     "est_loss_all_usd": 4062.59,
+     "est_loss_tp_pct": 1.0178,
+     "caught_loss_pct": 0.9981
     }
    },
    {
@@ -432,21 +447,22 @@
      "grace_days": 15,
      "tolerance_pct": 0.01
     },
-    "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+    "logic": "Billed charge past due plus grace is not (fully) settled. Disputed charges are excluded and reported separately. Loss = amount - settled.",
     "why_it_leaks": "Invoices past due plus grace with no or partial payment.",
+    "counts_as_recovery": true,
     "metrics": {
      "findings": 12,
-     "tp_findings": 12,
-     "incidents": 92,
-     "flagged_records": 87,
-     "true_records": 92,
-     "precision": 1.0,
-     "recall": 0.9457,
-     "fpr": 0.0,
-     "true_loss_usd": 83702.45,
-     "est_loss_all_usd": 81313.22,
-     "est_loss_tp_pct": 0.9715,
-     "caught_loss_pct": 0.9715
+     "tp_findings": 10,
+     "incidents": 91,
+     "flagged_records": 111,
+     "true_records": 91,
+     "precision": 0.7297,
+     "recall": 0.8901,
+     "fpr": 0.0078,
+     "true_loss_usd": 96499.11,
+     "est_loss_all_usd": 95595.68,
+     "est_loss_tp_pct": 0.9614,
+     "caught_loss_pct": 0.9298
     }
    }
   ]
@@ -465,13 +481,14 @@
   "rows": {
    "agreements": 75,
    "events": 2452,
-   "charges": 2227,
-   "settlements": 1944
+   "charges": 2282,
+   "settlements": 1922,
+   "approvers": 2
   },
-  "ground_truth_records": 110,
-  "true_loss_usd": 265167.23,
-  "findings": 48,
-  "estimated_loss_usd": 264786.95,
+  "ground_truth_records": 119,
+  "true_loss_usd": 282432.16,
+  "findings": 51,
+  "estimated_loss_usd": 288165.22,
   "rules": [
    {
     "id": "CON-01",
@@ -484,19 +501,20 @@
     "params": {
      "grace_days": 30
     },
-    "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+    "logic": "An event happened but no valid charge exists after the grace period (void, reversed and cancelled charges do not count as billed). Loss = expected value.",
     "why_it_leaks": "Signed change order never added to a progress claim.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 10,
-     "tp_findings": 10,
+     "findings": 7,
+     "tp_findings": 7,
      "incidents": 11,
      "flagged_records": 11,
      "true_records": 11,
      "precision": 1.0,
      "recall": 1.0,
      "fpr": 0.0,
-     "true_loss_usd": 96824.2018,
-     "est_loss_all_usd": 96824.2,
+     "true_loss_usd": 84098.9456,
+     "est_loss_all_usd": 84098.95,
      "est_loss_tp_pct": 1.0,
      "caught_loss_pct": 1.0
     }
@@ -512,8 +530,9 @@
     "params": {
      "grace_days": 30
     },
-    "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+    "logic": "An event happened but no valid charge exists after the grace period (void, reversed and cancelled charges do not count as billed). Loss = expected value.",
     "why_it_leaks": "Approved timesheet hours never invoiced.",
+    "counts_as_recovery": true,
     "metrics": {
      "findings": 14,
      "tp_findings": 14,
@@ -523,10 +542,10 @@
      "precision": 0.9268,
      "recall": 0.9268,
      "fpr": 0.0028,
-     "true_loss_usd": 73766.9379,
-     "est_loss_all_usd": 71973.95,
-     "est_loss_tp_pct": 0.9757,
-     "caught_loss_pct": 0.9183
+     "true_loss_usd": 69808.781,
+     "est_loss_all_usd": 74292.62,
+     "est_loss_tp_pct": 1.0642,
+     "caught_loss_pct": 0.9678
     }
    },
    {
@@ -541,19 +560,20 @@
      "grace_days": 30,
      "tolerance_pct": 0.01
     },
-    "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+    "logic": "Billed charge past due plus grace is not (fully) settled. Disputed charges are excluded and reported separately. Loss = amount - settled.",
     "why_it_leaks": "Retention became due at practical completion but was never (fully) paid.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 3,
+     "findings": 4,
      "tp_findings": 3,
      "incidents": 4,
-     "flagged_records": 4,
+     "flagged_records": 5,
      "true_records": 4,
-     "precision": 1.0,
+     "precision": 0.8,
      "recall": 1.0,
-     "fpr": 0.0,
-     "true_loss_usd": 52797.94,
-     "est_loss_all_usd": 52797.94,
+     "fpr": 0.0333,
+     "true_loss_usd": 63628.53,
+     "est_loss_all_usd": 63949.9,
      "est_loss_tp_pct": 1.0,
      "caught_loss_pct": 1.0
     }
@@ -572,19 +592,20 @@
     },
     "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
     "why_it_leaks": "Materials passed through at cost or with less than the contract markup.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 14,
-     "tp_findings": 14,
+     "findings": 13,
+     "tp_findings": 13,
      "incidents": 42,
      "flagged_records": 43,
      "true_records": 42,
      "precision": 0.9535,
      "recall": 0.9762,
      "fpr": 0.0025,
-     "true_loss_usd": 32835.5471,
-     "est_loss_all_usd": 34248.27,
-     "est_loss_tp_pct": 1.043,
-     "caught_loss_pct": 0.996
+     "true_loss_usd": 34002.356,
+     "est_loss_all_usd": 35476.22,
+     "est_loss_tp_pct": 1.0433,
+     "caught_loss_pct": 0.9984
     }
    },
    {
@@ -601,17 +622,18 @@
     },
     "logic": "Charge raised more than max_days after the event. Loss = amount x cost of capital x extra days / 365 (an assumption, stated in the rule).",
     "why_it_leaks": "Milestone completed but claimed more than 30 days later: cash tied up; loss = financing cost at an ASSUMED 12%/yr.",
+    "counts_as_recovery": true,
     "metrics": {
-     "findings": 7,
-     "tp_findings": 7,
-     "incidents": 12,
-     "flagged_records": 12,
-     "true_records": 12,
+     "findings": 6,
+     "tp_findings": 6,
+     "incidents": 11,
+     "flagged_records": 11,
+     "true_records": 11,
      "precision": 1.0,
      "recall": 1.0,
      "fpr": 0.0,
-     "true_loss_usd": 8942.6052,
-     "est_loss_all_usd": 8942.59,
+     "true_loss_usd": 10274.4438,
+     "est_loss_all_usd": 10274.44,
      "est_loss_tp_pct": 1.0,
      "caught_loss_pct": 1.0
     }

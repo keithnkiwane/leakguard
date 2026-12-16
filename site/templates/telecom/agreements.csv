@@ -1,4 +1,4 @@
 agreement_id,counterparty,item,basis,rate
 AG-SUB-001-voice_min,SUB-001,voice_min,per_unit,0.046154
-AG-SUB-001-data_mb,SUB-001,data_mb,per_unit,0.012308
-AG-SUB-001-sms,SUB-001,sms,per_unit,0.015234
+AG-SUB-002-voice_min,SUB-002,voice_min,per_unit,0.049231
+AG-SUB-003-voice_min,SUB-003,voice_min,per_unit,0.030467

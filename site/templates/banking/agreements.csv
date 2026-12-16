@@ -1,4 +1,4 @@
 agreement_id,counterparty,item,basis,rate
 AG-ACC-001-overdraft_fee,ACC-001,overdraft_fee,per_unit,22.014862
-AG-ACC-001-wire_fee,ACC-001,wire_fee,per_unit,21.017319
-AG-ACC-001-dormancy_fee,ACC-001,dormancy_fee,per_unit,4.930685
+AG-ACC-002-overdraft_fee,ACC-002,overdraft_fee,per_unit,29.689759
+AG-ACC-003-overdraft_fee,ACC-003,overdraft_fee,per_unit,34.537898

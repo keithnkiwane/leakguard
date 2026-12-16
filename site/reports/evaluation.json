@@ -1,0 +1,909 @@
+{
+ "minutes_per_record_assumption": 5.0,
+ "minutes_note": "ASSUMPTION: 5 minutes of analyst time per flagged record (configurable: minutes_per_record). Not measured from real analysts.",
+ "telecom_full_pipeline": {
+  "default": {
+   "leakguard": {
+    "flagged_records": 180389,
+    "true_positive_records": 180304,
+    "false_positive_records": 85,
+    "true_leak_records": 180433,
+    "precision": 0.9995,
+    "recall": 0.9993,
+    "alerts_per_true_leak": 0.9998,
+    "minutes_per_record_assumption": 5.0,
+    "analyst_hours": 15032.4167,
+    "alerts": 2488,
+    "caught_loss_pct": 0.9997,
+    "true_loss_usd": 9753.9477
+   },
+   "baseline": {
+    "flagged_records": 286025,
+    "true_positive_records": 177776,
+    "false_positive_records": 108249,
+    "true_leak_records": 180433,
+    "precision": 0.6215,
+    "recall": 0.9853,
+    "alerts_per_true_leak": 1.5852,
+    "minutes_per_record_assumption": 5.0,
+    "analyst_hours": 23835.4167,
+    "alerts": 30483,
+    "caught_loss_pct": 0.9899,
+    "true_loss_usd": 9753.9477
+   }
+  },
+  "hard_dev": {
+   "leakguard": {
+    "flagged_records": 67769,
+    "true_positive_records": 67559,
+    "false_positive_records": 210,
+    "true_leak_records": 77584,
+    "precision": 0.9969,
+    "recall": 0.8708,
+    "alerts_per_true_leak": 0.8735,
+    "minutes_per_record_assumption": 5.0,
+    "analyst_hours": 5647.4167,
+    "alerts": 1821,
+    "caught_loss_pct": 0.9847,
+    "true_loss_usd": 7637.4924
+   },
+   "baseline": {
+    "flagged_records": 216189,
+    "true_positive_records": 49788,
+    "false_positive_records": 166401,
+    "true_leak_records": 77584,
+    "precision": 0.2303,
+    "recall": 0.6417,
+    "alerts_per_true_leak": 2.7865,
+    "minutes_per_record_assumption": 5.0,
+    "analyst_hours": 18015.75,
+    "alerts": 30869,
+    "caught_loss_pct": 0.9587,
+    "true_loss_usd": 7637.4924
+   }
+  },
+  "holdout": {
+   "leakguard": {
+    "flagged_records": 67651,
+    "true_positive_records": 67573,
+    "false_positive_records": 78,
+    "true_leak_records": 73942,
+    "precision": 0.9988,
+    "recall": 0.9139,
+    "alerts_per_true_leak": 0.9149,
+    "minutes_per_record_assumption": 5.0,
+    "analyst_hours": 5637.5833,
+    "alerts": 2300,
+    "caught_loss_pct": 0.9753,
+    "true_loss_usd": 7295.4713
+   },
+   "baseline": {
+    "flagged_records": 223710,
+    "true_positive_records": 40822,
+    "false_positive_records": 182888,
+    "true_leak_records": 73942,
+    "precision": 0.1825,
+    "recall": 0.5521,
+    "alerts_per_true_leak": 3.0255,
+    "minutes_per_record_assumption": 5.0,
+    "analyst_hours": 18642.5,
+    "alerts": 30828,
+    "caught_loss_pct": 0.9648,
+    "true_loss_usd": 7295.4713
+   }
+  }
+ },
+ "holdout_per_rule": {
+  "unbilled_usage": {
+   "incidents": 18,
+   "recall_wilson95": [
+    0.8784,
+    0.889
+   ]
+  },
+  "interconnect_bypass": {
+   "incidents": 20,
+   "recall_wilson95": [
+    0.9998,
+    1.0
+   ]
+  },
+  "misrating": {
+   "incidents": 1500,
+   "recall_wilson95": [
+    0.996,
+    0.9975
+   ]
+  },
+  "prepaid_mismatch": {
+   "incidents": 852,
+   "recall_wilson95": [
+    0.6979,
+    0.7166
+   ]
+  },
+  "float_mismatch": {
+   "incidents": 70,
+   "recall_wilson95": [
+    0.948,
+    1.0
+   ]
+  },
+  "commission_abuse": {
+   "incidents": 27,
+   "recall_wilson95": [
+    0.533,
+    0.5623
+   ]
+  }
+ },
+ "interconnect_share_of_holdout_true_loss": 0.4568,
+ "live_packs": {
+  "telecom": {
+   "flagged_records": 218,
+   "true_positive_records": 180,
+   "false_positive_records": 38,
+   "true_leak_records": 199,
+   "precision": 0.8257,
+   "recall": 0.9045,
+   "alerts_per_true_leak": 1.0955,
+   "minutes_per_record_assumption": 5.0,
+   "analyst_hours": 18.1667,
+   "alerts": 68,
+   "caught_loss_pct": 0.997,
+   "true_loss_usd": 6181.4167
+  },
+  "banking": {
+   "flagged_records": 94,
+   "true_positive_records": 81,
+   "false_positive_records": 13,
+   "true_leak_records": 83,
+   "precision": 0.8617,
+   "recall": 0.9759,
+   "alerts_per_true_leak": 1.1325,
+   "minutes_per_record_assumption": 5.0,
+   "analyst_hours": 7.8333,
+   "alerts": 70,
+   "caught_loss_pct": 0.9769,
+   "true_loss_usd": 1885.2088
+  },
+  "airports": {
+   "flagged_records": 199,
+   "true_positive_records": 179,
+   "false_positive_records": 20,
+   "true_leak_records": 194,
+   "precision": 0.8995,
+   "recall": 0.9227,
+   "alerts_per_true_leak": 1.0258,
+   "minutes_per_record_assumption": 5.0,
+   "analyst_hours": 16.5833,
+   "alerts": 40,
+   "caught_loss_pct": 0.938,
+   "true_loss_usd": 200829.4773
+  },
+  "construction": {
+   "flagged_records": 110,
+   "true_positive_records": 105,
+   "false_positive_records": 5,
+   "true_leak_records": 109,
+   "precision": 0.9545,
+   "recall": 0.9633,
+   "alerts_per_true_leak": 1.0092,
+   "minutes_per_record_assumption": 5.0,
+   "analyst_hours": 9.1667,
+   "alerts": 43,
+   "caught_loss_pct": 0.9912,
+   "true_loss_usd": 261813.0564
+  }
+ },
+ "tolerance_sweep": {
+  "telecom": {
+   "TEL-02": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 100,
+     "false_positive_records": 41,
+     "precision": 0.59,
+     "recall": 0.7867
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 87,
+     "false_positive_records": 28,
+     "precision": 0.6782,
+     "recall": 0.7867
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 70,
+     "false_positive_records": 11,
+     "precision": 0.8429,
+     "recall": 0.7867
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 70,
+     "false_positive_records": 11,
+     "precision": 0.8429,
+     "recall": 0.7867
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 67,
+     "false_positive_records": 8,
+     "precision": 0.8806,
+     "recall": 0.7867
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 53,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.7067
+    }
+   ],
+   "TEL-02-OVER": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 26,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.963
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 26,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.963
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 26,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.963
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 26,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.963
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 26,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.963
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 24,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8889
+    }
+   ],
+   "TEL-04": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 22,
+     "false_positive_records": 12,
+     "precision": 0.4545,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 10,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 10,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 10,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 10,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 10,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ]
+  },
+  "banking": {
+   "BNK-03": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 18,
+     "false_positive_records": 8,
+     "precision": 0.5556,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 14,
+     "false_positive_records": 4,
+     "precision": 0.7143,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 11,
+     "false_positive_records": 1,
+     "precision": 0.9091,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 11,
+     "false_positive_records": 1,
+     "precision": 0.9091,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 10,
+     "false_positive_records": 1,
+     "precision": 0.9,
+     "recall": 0.9
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 8,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8
+    }
+   ],
+   "BNK-03-OVER": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 2,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 2,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 2,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 2,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 2,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 2,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "BNK-04": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 50,
+     "false_positive_records": 30,
+     "precision": 0.4,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 33,
+     "false_positive_records": 13,
+     "precision": 0.6061,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 25,
+     "false_positive_records": 5,
+     "precision": 0.8,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 25,
+     "false_positive_records": 5,
+     "precision": 0.8,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 22,
+     "false_positive_records": 4,
+     "precision": 0.8182,
+     "recall": 0.9
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 15,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.75
+    }
+   ],
+   "BNK-04-OVER": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 5,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 5,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 5,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 5,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 5,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 3,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.6
+    }
+   ]
+  },
+  "airports": {
+   "AIR-02": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 38,
+     "false_positive_records": 29,
+     "precision": 0.2368,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 24,
+     "false_positive_records": 15,
+     "precision": 0.375,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": false,
+     "flagged_records": 9,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": true,
+     "flagged_records": 7,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.7778
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 7,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.7778
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 2,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.2222
+    }
+   ],
+   "AIR-03": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 61,
+     "false_positive_records": 29,
+     "precision": 0.5246,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 42,
+     "false_positive_records": 10,
+     "precision": 0.7619,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 33,
+     "false_positive_records": 2,
+     "precision": 0.9394,
+     "recall": 0.9688
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 32,
+     "false_positive_records": 2,
+     "precision": 0.9375,
+     "recall": 0.9375
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 29,
+     "false_positive_records": 2,
+     "precision": 0.931,
+     "recall": 0.8438
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 23,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.7188
+    }
+   ],
+   "AIR-03-OVER": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 6,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 6,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 6,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 6,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 6,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 6,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "AIR-04": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 224,
+     "false_positive_records": 143,
+     "precision": 0.3616,
+     "recall": 0.8901
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 81,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8901
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 81,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8901
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 80,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8791
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 78,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8571
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 77,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8462
+    }
+   ]
+  },
+  "construction": {
+   "CON-03": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 4,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 4,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 4,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 4,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 4,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 4,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   ],
+   "CON-04": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 67,
+     "false_positive_records": 25,
+     "precision": 0.6269,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 54,
+     "false_positive_records": 12,
+     "precision": 0.7778,
+     "recall": 1.0
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 43,
+     "false_positive_records": 2,
+     "precision": 0.9535,
+     "recall": 0.9762
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 39,
+     "false_positive_records": 2,
+     "precision": 0.9487,
+     "recall": 0.881
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 36,
+     "false_positive_records": 2,
+     "precision": 0.9444,
+     "recall": 0.8095
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 23,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.5476
+    }
+   ],
+   "CON-04-OVER": [
+    {
+     "tolerance_pct": 0.0,
+     "configured": false,
+     "flagged_records": 9,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.9
+    },
+    {
+     "tolerance_pct": 0.005,
+     "configured": false,
+     "flagged_records": 9,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.9
+    },
+    {
+     "tolerance_pct": 0.01,
+     "configured": true,
+     "flagged_records": 9,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.9
+    },
+    {
+     "tolerance_pct": 0.02,
+     "configured": false,
+     "flagged_records": 9,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.9
+    },
+    {
+     "tolerance_pct": 0.05,
+     "configured": false,
+     "flagged_records": 8,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.8
+    },
+    {
+     "tolerance_pct": 0.1,
+     "configured": false,
+     "flagged_records": 4,
+     "false_positive_records": 0,
+     "precision": 1.0,
+     "recall": 0.4
+    }
+   ]
+  }
+ }
+}

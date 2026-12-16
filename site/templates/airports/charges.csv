@@ -1,4 +1,4 @@
-charge_id,event_id,counterparty,item,ts,due_ts,amount,status,approved_by
-C0000001,E0000001,AL-001,landing,2026-01-03,2026-02-02,1804.98,billed,
-C0000002,E0000002,AL-001,landing,2026-01-10,2026-02-09,848.18,billed,
-C0000003,E0000003,AL-001,landing,2026-01-12,2026-02-11,743.35,billed,
+charge_id,event_id,counterparty,item,ts,due_ts,amount,status,approved_by,approved_at,beneficiary
+C0000001,E0000001,AL-001,landing,2026-01-03,2026-02-02,1804.98,billed,,,AL-001
+C0000002,E0000002,AL-001,landing,2026-01-10,2026-02-09,848.18,void,,,AL-001
+C0000003,E0000003,AL-001,landing,2026-01-12,2026-02-11,743.35,billed,,,AL-001

@@ -18,9 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
 from leakguard.universal.__main__ import pack_report  # noqa: E402
-from leakguard.universal.core import COLUMN_TYPES, RULE_KINDS, run_pack  # noqa: E402
+from leakguard.universal.core import COLUMN_TYPES, OPTIONAL_CHARGE_COLUMNS, RULE_KINDS, run_pack, with_overbilling  # noqa: E402
 from leakguard.universal.packs import PACKS, telecom  # noqa: E402
-from leakguard.universal.service import COLUMN_DOCS, MAX_BYTES  # noqa: E402
+from leakguard.universal.packs.telecom import MOBILE_MONEY_NOTE  # noqa: E402
+from leakguard.universal.service import COLUMN_DOCS, MAX_BYTES, analyze  # noqa: E402
+from leakguard.universal.stats import MINUTES_NOTE, MINUTES_PER_RECORD, from_rule_metrics, recall_ci  # noqa: E402
 from leakguard.universal.web import RL_KEYED, RL_NOTE, RL_PUBLIC, RL_WINDOW  # noqa: E402
 
 SITE = "https://leakguard.bykeith.com"
@@ -85,7 +87,7 @@ def table(headers, rows):
     return f"<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>"
 
 
-NAV = [("/", "Overview"), ("/analyze", "Analyze (live)"), ("/docs/api", "API docs"), ("/packs/telecom", "Telecom pack"),
+NAV = [("/", "Overview"), ("/analyze", "Analyze (live)"), ("/docs/api", "API docs"), ("/packs/telecom", "Telecom billing pack"),
        ("/packs/banking", "Banking pack"), ("/packs/airports", "Airports pack"), ("/packs/construction", "Construction pack"),
        ("/packs/telecom-full", "Telecom full pipeline"), ("/evaluation", "Evaluation"), ("/review", "Review guide (for AI)"),
        ("/llms.txt", "llms.txt")]
@@ -197,7 +199,7 @@ def main():
 
     # ---------------- live API: functions + vendored engine (stdlib + duckdb only) ----------------
     (OUT / "api").mkdir()
-    for fn in ("analyze", "packs", "schema"):
+    for fn in ("analyze",):
         (OUT / "api" / f"{fn}.py").write_text(FUNCTION)
     shutil.copytree(ROOT / "src/leakguard/universal", OUT / "leakguard/universal",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "generate.py", "__main__.py"))
@@ -288,7 +290,13 @@ It works for any industry: every pack maps its data onto one ledger chain and re
 <p>Each pack needs agreements, events and charges (settlements optional). Columns are the same for every pack; only the item codes differ. See the <a href="/docs/api">API docs</a> for the column list.</p>{forms}""",
          "Upload CSVs or run a synthetic sample to detect revenue leakage live.")
 
-    cols = table(["Table", "Column", "Type", "Meaning"], [[t, f"<code>{c}</code>", ty, e(COLUMN_DOCS[c])] for t, cs in COLUMN_TYPES.items() for c, ty in cs.items()])
+    cols = table(["Table", "Column", "Type", "Required", "Meaning"],
+                 [[t, f"<code>{c}</code>", ty, "optional" if t == "approvers" or c in OPTIONAL_CHARGE_COLUMNS else "yes", e(COLUMN_DOCS[c])]
+                  for t, cs in COLUMN_TYPES.items() for c, ty in ({**cs, **OPTIONAL_CHARGE_COLUMNS} if t == "charges" else cs).items()])
+    params_tbl = table(["Parameter", "Where", "Meaning"], [
+        ["<code>as_of</code>", "query string, form field or JSON field", "Review date YYYY-MM-DD used by grace periods (unbilled, uncollected, billing lag). Samples default to the pack's fixed as_of; uploads default to the latest date in the data, with a warning."],
+        ["<code>tolerance_pct</code>", "query string, form field or JSON field", "Optional override (0 &le; t &lt; 1) of tolerance_pct for every tolerance-based rule. The thresholds actually used are printed in <code>thresholds</code>."],
+        ["<code>minutes_per_record</code>", "query string, form field or JSON field", "ASSUMPTION used for analyst hours in <code>workload</code> (default 5). Samples only."]])
     page("/docs/api", "API docs", f"""<h1>LeakGuard live JSON API</h1><p>{e(NOT_STORED)} Deterministic: the same files always give the same findings.</p>
 <h2>Rate limiting and API key</h2>
 <p>Per-IP rate limit: <strong>{RL_PUBLIC} requests per {RL_WINDOW} seconds</strong>. Requests with a valid API key (header <code>X-API-Key</code>) get <strong>{RL_KEYED} per {RL_WINDOW} seconds</strong>. The key is optional and only set if the operator configures <code>LEAKGUARD_LIVE_API_KEY</code>. Over the limit the API answers <code>429 Too Many Requests</code> with <code>Retry-After</code> and headers <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>.</p>
@@ -297,10 +305,12 @@ It works for any industry: every pack maps its data onto one ledger chain and re
         ["GET", "<code>/api/packs</code>", "List packs with item codes, rule counts, schema, sample and template links"],
         ["GET", "<code>/api/schema/&lt;pack&gt;</code>", "Tables, columns, types, item codes, rules with thresholds and SQL logic"],
         ["GET", "<code>/api/analyze?pack=&lt;pack&gt;&amp;sample=1</code>", "Run the labeled SYNTHETIC sample; includes precision/recall vs ground truth"],
-        ["POST", "<code>/api/analyze</code>", "multipart/form-data: <code>pack</code> + files <code>agreements</code>, <code>events</code>, <code>charges</code>, optional <code>settlements</code>; or JSON <code>{pack, sample}</code> / <code>{pack, files: {table: csv_text}}</code>"],
+        ["POST", "<code>/api/analyze</code>", "multipart/form-data: <code>pack</code> + files <code>agreements</code>, <code>events</code>, <code>charges</code>, optional <code>settlements</code> and <code>approvers</code>; optional fields <code>as_of</code>, <code>tolerance_pct</code>, <code>minutes_per_record</code>; or JSON <code>{pack, sample}</code> / <code>{pack, files: {table: csv_text}}</code>"],
         ["any", "<code>format=html</code>", "Return a server-rendered HTML page instead of JSON"]])}
 <p>Packs: {", ".join(f"<code>{n}</code>" for n in reports)} (alias <code>airport</code> = airports). Errors return JSON <code>{{"error": "..."}}</code> with HTTP 400/404/413.</p>
-<h2>Response (JSON)</h2><p><code>pack, mode (sample|upload), synthetic, stored (always false), rows, warnings, total_findings, total_estimated_loss_usd, by_rule[], findings[]</code> (each with id, rule_id, counterparty, affected_ids, n_affected, estimated_loss_usd, evidence.sql, evidence.sample_rows) and, for samples, <code>evaluation</code> per rule.</p>
+<h2>Parameters</h2>{params_tbl}
+<p><strong>Backward compatibility:</strong> files in the earlier format (charges without <code>approved_at</code> / <code>beneficiary</code>, no <code>approvers.csv</code>, no <code>as_of</code>) still work. Required: <code>pack</code>, <code>agreements</code>, <code>events</code>, <code>charges</code> with the columns marked "yes". Without an approvers list, waiver checks skip the "approver in list" test; without <code>approved_at</code>, the approval-date test is skipped; without <code>beneficiary</code>, the beneficiary defaults to the charge's counterparty.</p>
+<h2>Response (JSON)</h2><p><code>pack, mode (sample|upload), synthetic, stored (always false), rows, warnings, as_of, as_of_source, thresholds, total_findings, total_estimated_loss_usd</code> (recoverable only), <code>overbilling_risk</code> (charged above the agreed rate; not counted as recovery), <code>disputed</code> (disputed charges excluded from "uncollected"), <code>by_rule[], findings[]</code> (each with id, rule_id, counterparty, affected_ids, n_affected, estimated_loss_usd, evidence.sql, evidence.sample_rows) and, for samples, <code>evaluation</code> per rule (with <code>recall_wilson95</code>), <code>workload</code> and <code>tolerance_sweep</code>.</p>
 <h2>Columns (all packs)</h2>{cols}
 <h2>Examples</h2><pre>{e(curl_examples())}</pre>""", "LeakGuard live JSON API documentation.")
 
@@ -316,13 +326,32 @@ It works for any industry: every pack maps its data onto one ledger chain and re
         csvs = " &middot; ".join(f'<a href="/data/packs/{n}/{k}.csv">{k}.csv</a>' for k in TABLES + ["ground_truth"])
         tl = " &middot; ".join(f'<a href="/templates/{n}/{t}.csv">{t}.csv</a>' for t in TABLES)
         sql = "".join(f"<h3>{e(r.id)} {e(r.name)}</h3><pre>{e(next((f['evidence']['sql'] for f in results[n]['findings'] if f['rule_id'] == r.id), ''))}</pre>"
-                      for r in mod.RULES)
-        extra = '<p>The telecom pack also has a richer offline pipeline with six detectors: <a href="/packs/telecom-full">telecom full pipeline</a>.</p>' if n == "telecom" else ""
+                      for r in with_overbilling(mod.RULES))
+        extra = (f'<p>{e(MOBILE_MONEY_NOTE).replace(" (/packs/telecom-full)", " below")} <a href="/packs/telecom-full">Telecom full pipeline</a> '
+                 '(offline, richer schema: SIM-box, prepaid, agent float mismatch, commission abuse).</p>') if n == "telecom" else ""
+        a_ = analyze(n, sample=True)
+        per = a_["evaluation"]
+        prow = [[f"<code>{rid}</code>", e(next(r["name"] for r in rep["rules"] + rep["overbilling_rules"] if r["id"] == rid)),
+                 "overbilling risk" if rid.endswith("-OVER") else "recoverable", e(json.dumps(a_["thresholds"].get(rid, {}))),
+                 str(m["incidents"]), str(m["true_records"]), str(m["flagged_records"]),
+                 str(m["flagged_records"] - round((m["precision"] or 0) * m["flagged_records"])),
+                 pct(m["precision"]), pct(m["recall"]), f"{pct(m['recall_wilson95'][0])} - {pct(m['recall_wilson95'][1])}",
+                 pct(m["caught_loss_pct"])] for rid, m in per.items()]
+        w = a_["workload"]
+        swrows = [[f"<code>{rid}</code>", f'{100 * x["tolerance_pct"]:g}%' + (" (configured)" if x["configured"] else ""), str(x["flagged_records"]),
+                   str(x["false_positive_records"]), pct(x["precision"]), pct(x["recall"])] for rid, rows in a_["tolerance_sweep"].items() for x in rows]
+        stage2 = f"""<h2>Per-rule results on the SYNTHETIC sample (review date as_of {e(a_["as_of"])}, {e(a_["as_of_source"])})</h2>
+<p>Precision {pct(w["precision"])}, {w["false_positive_records"]} false-positive records, {w["alerts_per_true_leak"]:.2f} alerts per true leak, about {w["analyst_hours"]:.1f} analyst hours across {w["alerts"]} alerts. {e(MINUTES_NOTE.format(m=w["minutes_per_record_assumption"]))}</p>
+{table(["Rule", "Name", "Category", "Thresholds used", "Incidents", "True leak records", "Flagged records", "FP records", "Precision", "Recall", "Recall 95% Wilson CI", "Caught"], prow)}
+<p><strong>Overbilling risk</strong> (charged above the agreed rate; reported separately, not counted as recoverable): {a_["overbilling_risk"]["findings"]} findings, {usd(a_["overbilling_risk"]["amount_usd"])}.
+<strong>Disputed</strong> charges excluded from "uncollected" and listed separately: {a_["disputed"]["count"]}, {usd(a_["disputed"]["open_amount_usd"])} open.</p>
+<h3>Tolerance sweep</h3>{table(["Rule", "tolerance_pct", "Flagged records", "FP records", "Precision", "Recall"], swrows)}"""
         page(f"/packs/{n}", f"{rep['title']} pack", f"""<h1>{e(rep["title"])} pack</h1><p>{e(rep["summary"])}</p>{extra}
 <p><a href="/api/analyze?pack={n}&amp;sample=1&amp;format=html"><strong>Run live on the sample</strong></a> &middot; <a href="/analyze">upload your CSVs</a> &middot;
 <a href="/api/schema/{n}">schema JSON</a> &middot; templates: {tl}</p>
 {table(["Canonical table", f"{rep['title']} meaning"], [[k, e(v)] for k, v in rep["mapping"].items()])}
 <p>Item codes: {", ".join(f"<code>{e(i)}</code>" for i in sorted({i for r in mod.RULES for i in r.items}))}</p>
+{stage2}
 <h2>Rules ({len(rep["rules"])}) and results on the SYNTHETIC sample</h2>
 <p>Sample rows: {e(", ".join(f"{k} {v:,}" for k, v in rep["rows"].items()))}. Injected leak records (ground truth): {rep["ground_truth_records"]}, true leaked value {usd(rep["true_loss_usd"])}.</p>
 {table(["Rule", "Name", "Kind", "Items", "Params", "Why it leaks", "Findings", "Leak records", "Precision", "Recall", "Caught", "True loss", "Estimated loss"], rrows)}
@@ -363,23 +392,84 @@ It works for any industry: every pack maps its data onto one ledger chain and re
 <p><strong>Root cause:</strong> {e(str(t.get("root_cause")))}</p><ol>{steps}</ol>
 <p>Estimated recovery {usd(t.get("estimated_recovery_usd"))}: {e(str(t.get("recovery_basis")))}</p>""", f"Evidence for synthetic finding {i}.")
 
+    # ---------- workload story: precision and analyst workload first ----------
+    full = json.loads((ROOT / "evals/results.json").read_text())  # full record counts (incidents, flagged, true records)
+    minutes = MINUTES_PER_RECORD
+    wrows, per_rule = [], []
+    for ds in ["holdout", "hard_dev", "default"]:
+        for key, label in (("leakguard", "LeakGuard"), ("baseline", "Baseline")):
+            by = full[ds][key]
+            w = from_rule_metrics(list(by.values()), minutes)
+            wrows.append([ds, label, pct(w["precision"]), f'{w["false_positive_records"]:,}', f'{w["flagged_records"]:,}',
+                          f'{w["alerts_per_true_leak"]:.2f}', f'{w["analyst_hours"]:,.1f}', str(w["alerts"]), pct(w["caught_loss_pct"])])
+    holdf = full["holdout"]
+    for lt in TELECOM_NAMES:
+        a_, b_ = holdf["leakguard"][lt], holdf["baseline"][lt]
+        lo, hi = recall_ci(a_)
+        share = a_["true_loss_usd"] / sum(holdf["leakguard"][x]["true_loss_usd"] for x in TELECOM_NAMES)
+        per_rule.append([e(TELECOM_NAMES[lt]), str(a_["incidents"]), f'{a_["true_records"]:,}', pct(a_["precision"]), pct(a_["recall"]),
+                         f"{pct(lo)} - {pct(hi)}", pct(a_["caught_loss_pct"]), usd(a_["true_loss_usd"]), pct(share),
+                         pct(b_["precision"]), f'{b_["flagged_records"] - round((b_["precision"] or 0) * b_["flagged_records"]):,}'])
+    ic = holdf["leakguard"]["interconnect_bypass"]["true_loss_usd"]
+    ic_share = ic / sum(holdf["leakguard"][x]["true_loss_usd"] for x in TELECOM_NAMES)
+    hw = from_rule_metrics(list(holdf["leakguard"].values()), minutes)
+    hb = from_rule_metrics(list(holdf["baseline"].values()), minutes)
     erows = []
     for ds in ["default", "hard_dev", "holdout"]:
         for lt in TELECOM_NAMES:
-            a, b = ev[ds]["leakguard"]["by_leak_type"][lt], ev[ds]["baseline"]["by_leak_type"][lt]
-            erows.append([ds, e(TELECOM_NAMES[lt]), pct(a["precision"]), pct(a["recall"]), pct(a["caught_loss_pct"]),
-                          pct(b["precision"]), pct(b["recall"]), pct(b["caught_loss_pct"])])
-        erows.append([f"<strong>{ds} total</strong>", "all", "", "", f"<strong>{pct(ev[ds]['leakguard']['caught_loss_pct'])}</strong>", "", "",
-                      f"<strong>{pct(ev[ds]['baseline']['caught_loss_pct'])}</strong>"])
-    urows = [[e(rep["title"]), f"<code>{r['id']}</code>", e(r["name"]), pct(r["metrics"]["precision"]), pct(r["metrics"]["recall"]),
-              f'{r["metrics"]["fpr"]:.4f}', pct(r["metrics"]["caught_loss_pct"])] for rep in reports.values() for r in rep["rules"]]
+            a_, b_ = ev[ds]["leakguard"]["by_leak_type"][lt], ev[ds]["baseline"]["by_leak_type"][lt]
+            erows.append([ds, e(TELECOM_NAMES[lt]), pct(a_["precision"]), pct(a_["recall"]), pct(a_["caught_loss_pct"]),
+                          pct(b_["precision"]), pct(b_["recall"]), pct(b_["caught_loss_pct"])])
+    urows = []
+    for rep in reports.values():
+        for r in rep["rules"] + rep["overbilling_rules"]:
+            m = r["metrics"]
+            urows.append([e(rep["title"]), f"<code>{r['id']}</code>", e(r["name"]), str(m["incidents"]), str(m["true_records"]),
+                          pct(m["precision"]), pct(m["recall"]), f"{pct(r['recall_wilson95'][0])} - {pct(r['recall_wilson95'][1])}",
+                          str(m["flagged_records"] - round((m["precision"] or 0) * m["flagged_records"])), pct(m["caught_loss_pct"])])
+    prows = [[e(rep["title"]), pct(rep["workload"]["precision"]), str(rep["workload"]["false_positive_records"]),
+              f'{rep["workload"]["alerts_per_true_leak"]:.2f}', f'{rep["workload"]["analyst_hours"]:.1f}', str(rep["workload"]["alerts"]),
+              pct(rep["workload"]["caught_loss_pct"]), str(rep["disputed"].get("count", 0)), usd(rep["overbilling_risk"]["amount_usd"])]
+             for rep in reports.values()]
+    sweeps = {n: analyze(n, sample=True)["tolerance_sweep"] for n in reports}
+    srows = []
+    for n, sw in sweeps.items():
+        for rid, rows in sw.items():
+            for x in rows:
+                srows.append([e(reports[n]["title"]), f"<code>{rid}</code>", f'{100 * x["tolerance_pct"]:g}%' + (" (configured)" if x["configured"] else ""),
+                              str(x["flagged_records"]), str(x["false_positive_records"]), pct(x["precision"]), pct(x["recall"])])
     page("/evaluation", "Evaluation", f"""<h1>Evaluation</h1><p><strong>{e(NOTICE)}</strong></p>
-<h2>Universal packs (live engine, one synthetic sample each, no separate holdout yet)</h2>
-{table(["Pack", "Rule", "Name", "Precision", "Recall", "False-positive rate", "Caught loss"], urows)}
-<h2>Telecom full pipeline: LeakGuard vs a simple rules baseline</h2><p>default and hard_dev were used while tuning; holdout was scored once after the detectors were frozen (commit ec59313).</p>
+<h2>Telecom full pipeline, holdout: precision and analyst workload</h2>
+<p>On the holdout the baseline finds about the same dollars as LeakGuard (caught {pct(hb["caught_loss_pct"])} vs {pct(hw["caught_loss_pct"])} of {usd(hw["true_loss_usd"])}),
+but it does so by flagging far more noise: precision {pct(hb["precision"])} vs {pct(hw["precision"])}, {hb["false_positive_records"]:,} false-positive records vs {hw["false_positive_records"]:,}.
+So the useful comparison is <strong>precision</strong> and <strong>analyst workload</strong>, not caught %.</p>
+<p class="muted">Definitions: an alert is one finding; flagged records are the records inside alerts. Precision = true leak records among flagged records.
+False positives = flagged records that are not true leak records. Alerts per true leak = flagged records / true leak records.
+Analyst hours = flagged records x minutes per record. {e(MINUTES_NOTE.format(m=minutes))}</p>
+{table(["Dataset", "System", "Precision", "False-positive records", "Flagged records", "Alerts per true leak", "Analyst hours (assumed)", "Alerts", "Caught loss"], wrows)}
+<h2>Holdout, per rule (LeakGuard) with 95% Wilson interval for recall</h2>
+{table(["Rule", "Incidents", "True leak records", "Precision", "Recall", "Recall 95% CI", "Caught", "True loss", "Share of true loss", "Baseline precision", "Baseline FP records"], per_rule)}
+<p>One rule dominates the dollar total: interconnect bypass (SIM box) is {pct(ic_share)} of the holdout true loss ({usd(ic)} of {usd(hw["true_loss_usd"])}). Dollar-weighted totals mostly reflect that one rule; per-rule rows are the fair view.</p>
+<h2>Live packs (SYNTHETIC samples): workload and per-rule results</h2>
+{table(["Pack", "Precision", "FP records", "Alerts per true leak", "Analyst hours (assumed)", "Alerts", "Caught loss", "Disputed charges excluded", "Overbilling risk"], prows)}
+{table(["Pack", "Rule", "Name", "Incidents", "True leak records", "Precision", "Recall", "Recall 95% CI", "FP records", "Caught loss"], urows)}
+<h2>Tolerance sweep (live packs, SYNTHETIC samples)</h2>
+<p>Precision/recall of each tolerance-based rule when its tolerance_pct is varied. The configured value is marked.</p>
+{table(["Pack", "Rule", "tolerance_pct", "Flagged records", "FP records", "Precision", "Recall"], srows)}
+<h2>Telecom full pipeline, all datasets, per leak type</h2><p>default and hard_dev were used while tuning; holdout was scored once after the detectors were frozen (commit ec59313).</p>
 {table(["Dataset", "Leak type", "LG precision", "LG recall", "LG caught", "Baseline precision", "Baseline recall", "Baseline caught"], erows)}""",
          "Evaluation metrics on synthetic data.")
+    EVAL_SUMMARY = {"minutes_per_record_assumption": minutes, "minutes_note": MINUTES_NOTE.format(m=minutes),
+                    "telecom_full_pipeline": {ds: {k: {kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in
+                                                        from_rule_metrics(list(full[ds][k].values()), minutes).items()}
+                                                   for k in ("leakguard", "baseline")} for ds in ev},
+                    "holdout_per_rule": {lt: {"incidents": holdf["leakguard"][lt]["incidents"],
+                                              "recall_wilson95": [round(x, 4) if x is not None else None for x in recall_ci(holdf["leakguard"][lt])]}
+                                         for lt in TELECOM_NAMES},
+                    "interconnect_share_of_holdout_true_loss": round(ic_share, 4),
+                    "live_packs": {n: rep["workload"] for n, rep in reports.items()}, "tolerance_sweep": sweeps}
 
+    dump("evaluation.json", EVAL_SUMMARY)
     guide = (ROOT / "REVIEW_GUIDE.md").read_text()
     page("/review", "Review guide for AI agents", md_to_html(guide), "What a reviewing AI should evaluate in LeakGuard and where the weaknesses are.")
 
@@ -403,10 +493,12 @@ Every pack uses one canonical ledger chain: agreements -> events -> charges -> s
 - GET {SITE}/api/packs : packs, item codes, rule counts, schema/template/sample links
 - GET {SITE}/api/schema/<pack> : tables, columns, types, item codes, rules and thresholds
 - GET {SITE}/api/analyze?pack=<pack>&sample=1 : run the labeled SYNTHETIC sample (includes precision/recall vs ground truth)
-- POST {SITE}/api/analyze : multipart/form-data with pack + CSV files agreements, events, charges, optional settlements; or JSON {{"pack": "...", "sample": true}} or {{"pack": "...", "files": {{"events": "<csv text>", ...}}}}
+- POST {SITE}/api/analyze : multipart/form-data with pack + CSV files agreements, events, charges, optional settlements and approvers; optional fields as_of (review date YYYY-MM-DD), tolerance_pct, minutes_per_record; or JSON {{"pack": "...", "sample": true}} or {{"pack": "...", "files": {{"events": "<csv text>", ...}}}}
 - Packs: {", ".join(reports)} (alias airport). Max upload {MAX_BYTES} bytes. Money USD, dates YYYY-MM-DD.
 - Rate limit per IP: {RL_PUBLIC} requests / {RL_WINDOW} s, or {RL_KEYED} / {RL_WINDOW} s with a valid X-API-Key (optional). 429 + Retry-After when exceeded. {RL_NOTE}
 - CSV templates: {SITE}/templates/<pack>/<table>.csv ; API docs: {SITE}/docs/api
+- Columns: required agreements, events, charges (with the documented columns) and optional settlements. OPTIONAL (Stage 2): charges.approved_at (date), charges.beneficiary, approvers.csv (approver_id). Charge status: billed | waived | disputed | void | reversed | cancelled. Void/reversed/cancelled do not count as billed; disputed is excluded from "uncollected" and reported separately. Files in the earlier format still work.
+- as_of: samples use a fixed as_of from the pack config; uploads use the latest date in the data unless as_of is given. Responses include as_of, thresholds used, overbilling_risk (not counted as recovery) and disputed.
 
 Example:
     curl -s -X POST {SITE}/api/analyze -F pack=banking -F agreements=@agreements.csv -F events=@events.csv -F charges=@charges.csv -F settlements=@settlements.csv
@@ -416,12 +508,18 @@ Example:
 - [Full context in one file]({SITE}/llms-full.txt)
 - [Overview]({SITE}/) and [Analyze page]({SITE}/analyze)
 
+## Evaluation (SYNTHETIC): precision and analyst workload first
+{SITE}/evaluation - JSON {SITE}/reports/evaluation.json
+- Telecom full pipeline holdout: precision LeakGuard {pct(hw["precision"])} vs baseline {pct(hb["precision"])}; false-positive records {hw["false_positive_records"]:,} vs {hb["false_positive_records"]:,}; alerts per true leak {hw["alerts_per_true_leak"]:.2f} vs {hb["alerts_per_true_leak"]:.2f}; analyst hours {hw["analyst_hours"]:,.1f} vs {hb["analyst_hours"]:,.1f}; caught {pct(hw["caught_loss_pct"])} vs {pct(hb["caught_loss_pct"])}. {MINUTES_NOTE.format(m=minutes)}
+- Interconnect bypass is {pct(ic_share)} of holdout true loss.
+
 ## Packs
 {pk_lines}
 - [Telecom full pipeline]({SITE}/packs/telecom-full) (offline, richer schema): 6 detectors; holdout caught {pct(hold['leakguard']['caught_loss_pct'])} of {usd(hold['total_true_loss_usd'])} vs baseline {pct(hold['baseline']['caught_loss_pct'])}
 
 ## Snapshot JSON
 - {SITE}/reports/metrics.json
+- {SITE}/reports/evaluation.json
 - {SITE}/reports/rules.json
 - {SITE}/reports/findings-summary.json
 
@@ -446,6 +544,8 @@ Example:
 
 ## Canonical columns (same for every pack)
 {cols_txt}
+- charges (optional): approved_at DATE, beneficiary VARCHAR
+- approvers (optional table): approver_id VARCHAR
 
 ## Rule kinds (universal core)
 {kinds_txt}

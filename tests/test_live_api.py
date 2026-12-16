@@ -38,7 +38,7 @@ def test_packs_and_schema():
     s, _, d = call("GET", "/api/schema/airport")             # alias
     sch = json.loads(d)
     assert s == 200 and sch["pack"] == "airports" and "concession_sales" in sch["items"]
-    assert [c["name"] for c in sch["tables"]["charges"]["columns"]] == list(COLUMN_TYPES["charges"])
+    assert [c["name"] for c in sch["tables"]["charges"]["columns"]] == list(COLUMN_TYPES["charges"]) + ["approved_at", "beneficiary"]
     assert call("GET", "/api/schema?pack=banking")[0] == 200
     assert call("GET", "/api/schema/nope")[0] == 404
 

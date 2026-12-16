@@ -5,59 +5,59 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-001",
   "affected_ids": [
-   "E0000014",
-   "E0000015",
-   "E0000048",
-   "E0000050",
+   "E0000017",
+   "E0000018",
+   "E0000053",
+   "E0001341",
+   "E0001352",
    "E0001357",
-   "E0001374",
-   "E0001961",
-   "E0002007",
-   "E0002023",
-   "E0002033",
+   "E0001361",
+   "E0001954",
    "E0002046"
   ],
-  "n_affected": 11,
-  "estimated_loss_usd": 17280.97,
+  "n_affected": 9,
+  "estimated_loss_usd": 9193.87,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000014",
+     "id": "E0000017",
      "counterparty": "AL-001",
      "item": "landing",
-     "ts": "2026-01-12",
-     "loss": 228.7227
+     "ts": "2026-01-14",
+     "loss": 1829.7815
     },
     {
-     "id": "E0000015",
+     "id": "E0000018",
      "counterparty": "AL-001",
      "item": "landing",
-     "ts": "2026-01-13",
-     "loss": 2620.7808
+     "ts": "2026-01-19",
+     "loss": 2344.4076
     },
     {
-     "id": "E0000048",
+     "id": "E0000053",
      "counterparty": "AL-001",
      "item": "landing",
-     "ts": "2026-03-18",
-     "loss": 200.1324
+     "ts": "2026-04-03",
+     "loss": 390.7346
     },
     {
-     "id": "E0000050",
-     "counterparty": "AL-001",
-     "item": "landing",
-     "ts": "2026-03-23",
-     "loss": 829.1197
-    },
-    {
-     "id": "E0001357",
+     "id": "E0001341",
      "counterparty": "AL-001",
      "item": "parking",
-     "ts": "2026-03-04",
-     "loss": 251.4224
+     "ts": "2026-02-04",
+     "loss": 226.0373
+    },
+    {
+     "id": "E0001352",
+     "counterparty": "AL-001",
+     "item": "parking",
+     "ts": "2026-02-25",
+     "loss": 355.2014
     }
    ]
   }
@@ -68,37 +68,57 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-002",
   "affected_ids": [
    "E0000146",
+   "E0000184",
    "E0000200",
-   "E0002089"
+   "E0001401",
+   "E0002077",
+   "E0002097",
+   "E0002106"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 5746.63,
+  "n_affected": 7,
+  "estimated_loss_usd": 7538.7,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
      "id": "E0000146",
      "counterparty": "AL-002",
      "item": "landing",
      "ts": "2026-03-25",
-     "loss": 233.4429
+     "loss": 178.1406
+    },
+    {
+     "id": "E0000184",
+     "counterparty": "AL-002",
+     "item": "landing",
+     "ts": "2026-05-25",
+     "loss": 491.4224
     },
     {
      "id": "E0000200",
      "counterparty": "AL-002",
      "item": "landing",
      "ts": "2026-06-14",
-     "loss": 1996.339
+     "loss": 1523.4094
     },
     {
-     "id": "E0002089",
+     "id": "E0001401",
+     "counterparty": "AL-002",
+     "item": "parking",
+     "ts": "2026-02-10",
+     "loss": 389.6295
+    },
+    {
+     "id": "E0002077",
      "counterparty": "AL-002",
      "item": "passenger_fee",
-     "ts": "2026-03-02",
-     "loss": 3516.8457
+     "ts": "2026-02-10",
+     "loss": 1596.7971
     }
    ]
   }
@@ -109,56 +129,59 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-003",
   "affected_ids": [
-   "E0000252",
+   "E0000245",
+   "E0000260",
    "E0000262",
-   "E0001446",
-   "E0001461",
-   "E0002174",
+   "E0000266",
+   "E0001471",
    "E0002182",
-   "E0002244",
-   "E0002248"
+   "E0002242",
+   "E0002248",
+   "E0002252"
   ],
-  "n_affected": 8,
-  "estimated_loss_usd": 11258.85,
+  "n_affected": 9,
+  "estimated_loss_usd": 12245.34,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000252",
+     "id": "E0000245",
      "counterparty": "AL-003",
      "item": "landing",
-     "ts": "2026-03-16",
-     "loss": 1485.1535
+     "ts": "2026-03-06",
+     "loss": 3024.3197
+    },
+    {
+     "id": "E0000260",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-03-27",
+     "loss": 2349.8312
     },
     {
      "id": "E0000262",
      "counterparty": "AL-003",
      "item": "landing",
      "ts": "2026-04-02",
-     "loss": 238.8708
+     "loss": 250.2135
     },
     {
-     "id": "E0001446",
+     "id": "E0000266",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-04-13",
+     "loss": 511.3059
+    },
+    {
+     "id": "E0001471",
      "counterparty": "AL-003",
      "item": "parking",
-     "ts": "2026-02-02",
-     "loss": 699.9484
-    },
-    {
-     "id": "E0001461",
-     "counterparty": "AL-003",
-     "item": "parking",
-     "ts": "2026-04-15",
-     "loss": 583.2903
-    },
-    {
-     "id": "E0002174",
-     "counterparty": "AL-003",
-     "item": "passenger_fee",
-     "ts": "2026-01-31",
-     "loss": 2988.5544
+     "ts": "2026-05-06",
+     "loss": 437.3898
     }
    ]
   }
@@ -169,53 +192,23 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-004",
   "affected_ids": [
-   "E0000368",
-   "E0000381",
-   "E0001511",
-   "E0002291",
-   "E0002348"
+   "E0002303"
   ],
-  "n_affected": 5,
-  "estimated_loss_usd": 6585.95,
+  "n_affected": 1,
+  "estimated_loss_usd": 1736.56,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000368",
-     "counterparty": "AL-004",
-     "item": "landing",
-     "ts": "2026-03-23",
-     "loss": 2743.7342
-    },
-    {
-     "id": "E0000381",
-     "counterparty": "AL-004",
-     "item": "landing",
-     "ts": "2026-04-06",
-     "loss": 1542.7034
-    },
-    {
-     "id": "E0001511",
-     "counterparty": "AL-004",
-     "item": "parking",
-     "ts": "2026-04-03",
-     "loss": 163.5337
-    },
-    {
-     "id": "E0002291",
+     "id": "E0002303",
      "counterparty": "AL-004",
      "item": "passenger_fee",
-     "ts": "2026-01-26",
-     "loss": 1589.2731
-    },
-    {
-     "id": "E0002348",
-     "counterparty": "AL-004",
-     "item": "passenger_fee",
-     "ts": "2026-05-14",
-     "loss": 546.71
+     "ts": "2026-02-22",
+     "loss": 1736.5643
     }
    ]
   }
@@ -226,54 +219,55 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-005",
   "affected_ids": [
-   "E0000430",
-   "E0000431",
-   "E0000472",
-   "E0001571",
-   "E0001585",
-   "E0002417"
+   "E0000447",
+   "E0000493",
+   "E0001553",
+   "E0002384",
+   "E0002444"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 4834.15,
+  "n_affected": 5,
+  "estimated_loss_usd": 10318.06,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000430",
+     "id": "E0000447",
      "counterparty": "AL-005",
      "item": "landing",
-     "ts": "2026-01-02",
-     "loss": 1095.8807
+     "ts": "2026-02-02",
+     "loss": 1857.4472
     },
     {
-     "id": "E0000431",
+     "id": "E0000493",
      "counterparty": "AL-005",
      "item": "landing",
-     "ts": "2026-01-03",
-     "loss": 519.1014
+     "ts": "2026-04-24",
+     "loss": 2516.2461
     },
     {
-     "id": "E0000472",
-     "counterparty": "AL-005",
-     "item": "landing",
-     "ts": "2026-03-26",
-     "loss": 1672.66
-    },
-    {
-     "id": "E0001571",
+     "id": "E0001553",
      "counterparty": "AL-005",
      "item": "parking",
-     "ts": "2026-04-08",
-     "loss": 166.9747
+     "ts": "2026-02-01",
+     "loss": 280.3435
     },
     {
-     "id": "E0001585",
+     "id": "E0002384",
      "counterparty": "AL-005",
-     "item": "parking",
-     "ts": "2026-05-12",
-     "loss": 190.8282
+     "item": "passenger_fee",
+     "ts": "2026-01-18",
+     "loss": 2409.5565
+    },
+    {
+     "id": "E0002444",
+     "counterparty": "AL-005",
+     "item": "passenger_fee",
+     "ts": "2026-04-18",
+     "loss": 3254.466
     }
    ]
   }
@@ -284,55 +278,61 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-006",
   "affected_ids": [
+   "E0000552",
    "E0000560",
-   "E0002501",
-   "E0002515",
+   "E0000581",
+   "E0000599",
+   "E0001630",
+   "E0002496",
    "E0002523",
+   "E0002546",
    "E0002549",
-   "E0002589",
+   "E0002586",
    "E0002591"
   ],
-  "n_affected": 7,
-  "estimated_loss_usd": 14574.94,
+  "n_affected": 11,
+  "estimated_loss_usd": 7577.26,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
+    {
+     "id": "E0000552",
+     "counterparty": "AL-006",
+     "item": "landing",
+     "ts": "2026-01-27",
+     "loss": 756.6769
+    },
     {
      "id": "E0000560",
      "counterparty": "AL-006",
      "item": "landing",
      "ts": "2026-02-09",
-     "loss": 195.3441
+     "loss": 185.1443
     },
     {
-     "id": "E0002501",
+     "id": "E0000581",
      "counterparty": "AL-006",
-     "item": "passenger_fee",
-     "ts": "2026-01-06",
-     "loss": 2393.0703
+     "item": "landing",
+     "ts": "2026-03-20",
+     "loss": 1915.8415
     },
     {
-     "id": "E0002515",
+     "id": "E0000599",
      "counterparty": "AL-006",
-     "item": "passenger_fee",
-     "ts": "2026-01-29",
-     "loss": 4066.1017
+     "item": "landing",
+     "ts": "2026-04-12",
+     "loss": 974.0202
     },
     {
-     "id": "E0002523",
+     "id": "E0001630",
      "counterparty": "AL-006",
-     "item": "passenger_fee",
-     "ts": "2026-02-10",
-     "loss": 4637.8972
-    },
-    {
-     "id": "E0002549",
-     "counterparty": "AL-006",
-     "item": "passenger_fee",
-     "ts": "2026-03-27",
-     "loss": 931.815
+     "item": "parking",
+     "ts": "2026-04-22",
+     "loss": 93.2766
     }
    ]
   }
@@ -343,55 +343,55 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-007",
   "affected_ids": [
-   "E0000650",
-   "E0000659",
-   "E0000672",
-   "E0000678",
-   "E0001696",
-   "E0002649",
-   "E0002663"
+   "E0001695",
+   "E0002652",
+   "E0002660",
+   "E0002669",
+   "E0002690"
   ],
-  "n_affected": 7,
-  "estimated_loss_usd": 10812.39,
+  "n_affected": 5,
+  "estimated_loss_usd": 3085.57,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000650",
-     "counterparty": "AL-007",
-     "item": "landing",
-     "ts": "2026-01-24",
-     "loss": 1221.915
-    },
-    {
-     "id": "E0000659",
-     "counterparty": "AL-007",
-     "item": "landing",
-     "ts": "2026-02-07",
-     "loss": 655.1231
-    },
-    {
-     "id": "E0000672",
-     "counterparty": "AL-007",
-     "item": "landing",
-     "ts": "2026-02-28",
-     "loss": 2193.5583
-    },
-    {
-     "id": "E0000678",
-     "counterparty": "AL-007",
-     "item": "landing",
-     "ts": "2026-03-05",
-     "loss": 2031.6178
-    },
-    {
-     "id": "E0001696",
+     "id": "E0001695",
      "counterparty": "AL-007",
      "item": "parking",
-     "ts": "2026-06-04",
-     "loss": 159.8528
+     "ts": "2026-06-03",
+     "loss": 157.1389
+    },
+    {
+     "id": "E0002652",
+     "counterparty": "AL-007",
+     "item": "passenger_fee",
+     "ts": "2026-03-07",
+     "loss": 521.6632
+    },
+    {
+     "id": "E0002660",
+     "counterparty": "AL-007",
+     "item": "passenger_fee",
+     "ts": "2026-03-20",
+     "loss": 557.2311
+    },
+    {
+     "id": "E0002669",
+     "counterparty": "AL-007",
+     "item": "passenger_fee",
+     "ts": "2026-03-30",
+     "loss": 995.9024
+    },
+    {
+     "id": "E0002690",
+     "counterparty": "AL-007",
+     "item": "passenger_fee",
+     "ts": "2026-05-11",
+     "loss": 853.6306
     }
    ]
   }
@@ -402,57 +402,61 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-008",
   "affected_ids": [
-   "E0000771",
-   "E0000776",
-   "E0001717",
+   "E0000757",
+   "E0000767",
+   "E0000838",
+   "E0001711",
+   "E0001729",
+   "E0002744",
    "E0002760",
-   "E0002783",
-   "E0002784",
-   "E0002813",
+   "E0002777",
+   "E0002793",
    "E0002821",
-   "E0002829"
+   "E0002824"
   ],
-  "n_affected": 9,
-  "estimated_loss_usd": 14705.18,
+  "n_affected": 11,
+  "estimated_loss_usd": 12893.85,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000771",
+     "id": "E0000757",
      "counterparty": "AL-008",
      "item": "landing",
-     "ts": "2026-01-20",
-     "loss": 1690.6134
+     "ts": "2026-01-01",
+     "loss": 2734.0467
     },
     {
-     "id": "E0000776",
+     "id": "E0000767",
      "counterparty": "AL-008",
      "item": "landing",
-     "ts": "2026-01-28",
-     "loss": 932.9681
+     "ts": "2026-01-12",
+     "loss": 2011.6732
     },
     {
-     "id": "E0001717",
+     "id": "E0000838",
+     "counterparty": "AL-008",
+     "item": "landing",
+     "ts": "2026-05-26",
+     "loss": 1965.9533
+    },
+    {
+     "id": "E0001711",
      "counterparty": "AL-008",
      "item": "parking",
-     "ts": "2026-03-10",
-     "loss": 424.4194
+     "ts": "2026-02-20",
+     "loss": 345.6706
     },
     {
-     "id": "E0002760",
+     "id": "E0001729",
      "counterparty": "AL-008",
-     "item": "passenger_fee",
-     "ts": "2026-02-24",
-     "loss": 2304.3267
-    },
-    {
-     "id": "E0002783",
-     "counterparty": "AL-008",
-     "item": "passenger_fee",
-     "ts": "2026-04-08",
-     "loss": 569.3042
+     "item": "parking",
+     "ts": "2026-04-27",
+     "loss": 230.4471
     }
    ]
   }
@@ -463,37 +467,56 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-009",
   "affected_ids": [
-   "E0000894",
+   "E0000869",
+   "E0000915",
+   "E0000937",
    "E0001758",
-   "E0002876"
+   "E0002884",
+   "E0002910"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 3304.21,
+  "n_affected": 6,
+  "estimated_loss_usd": 4944.57,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000894",
+     "id": "E0000869",
      "counterparty": "AL-009",
      "item": "landing",
-     "ts": "2026-03-15",
-     "loss": 1517.6053
+     "ts": "2026-02-10",
+     "loss": 1096.7396
+    },
+    {
+     "id": "E0000915",
+     "counterparty": "AL-009",
+     "item": "landing",
+     "ts": "2026-04-19",
+     "loss": 1107.9308
+    },
+    {
+     "id": "E0000937",
+     "counterparty": "AL-009",
+     "item": "landing",
+     "ts": "2026-05-17",
+     "loss": 380.5015
     },
     {
      "id": "E0001758",
      "counterparty": "AL-009",
      "item": "parking",
      "ts": "2026-02-24",
-     "loss": 256.9461
+     "loss": 625.943
     },
     {
-     "id": "E0002876",
+     "id": "E0002884",
      "counterparty": "AL-009",
      "item": "passenger_fee",
-     "ts": "2026-03-07",
-     "loss": 1529.6627
+     "ts": "2026-03-28",
+     "loss": 1066.7431
     }
    ]
   }
@@ -504,57 +527,39 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-010",
   "affected_ids": [
-   "E0000974",
-   "E0000996",
-   "E0001006",
-   "E0001033",
-   "E0001060",
-   "E0001061",
-   "E0001834",
-   "E0001845",
+   "E0000980",
+   "E0000997",
    "E0003016"
   ],
-  "n_affected": 9,
-  "estimated_loss_usd": 9636.59,
+  "n_affected": 3,
+  "estimated_loss_usd": 11042.63,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0000974",
+     "id": "E0000980",
      "counterparty": "AL-010",
      "item": "landing",
-     "ts": "2026-01-01",
-     "loss": 974.4118
+     "ts": "2026-01-17",
+     "loss": 3301.268
     },
     {
-     "id": "E0000996",
+     "id": "E0000997",
      "counterparty": "AL-010",
      "item": "landing",
      "ts": "2026-02-11",
-     "loss": 1834.6347
+     "loss": 2979.4837
     },
     {
-     "id": "E0001006",
+     "id": "E0003016",
      "counterparty": "AL-010",
-     "item": "landing",
-     "ts": "2026-02-24",
-     "loss": 449.1429
-    },
-    {
-     "id": "E0001033",
-     "counterparty": "AL-010",
-     "item": "landing",
-     "ts": "2026-03-27",
-     "loss": 1179.9518
-    },
-    {
-     "id": "E0001060",
-     "counterparty": "AL-010",
-     "item": "landing",
-     "ts": "2026-05-23",
-     "loss": 997.2496
+     "item": "passenger_fee",
+     "ts": "2026-06-10",
+     "loss": 4761.8739
     }
    ]
   }
@@ -565,45 +570,39 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-011",
   "affected_ids": [
    "E0001083",
-   "E0001173",
-   "E0003051",
+   "E0001861",
    "E0003115"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 10510.93,
+  "n_affected": 3,
+  "estimated_loss_usd": 3114.73,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
      "id": "E0001083",
      "counterparty": "AL-011",
      "item": "landing",
      "ts": "2026-01-07",
-     "loss": 790.3937
+     "loss": 1080.1117
     },
     {
-     "id": "E0001173",
+     "id": "E0001861",
      "counterparty": "AL-011",
-     "item": "landing",
-     "ts": "2026-05-29",
-     "loss": 1861.9851
-    },
-    {
-     "id": "E0003051",
-     "counterparty": "AL-011",
-     "item": "passenger_fee",
-     "ts": "2026-02-26",
-     "loss": 5146.3103
+     "item": "parking",
+     "ts": "2026-01-09",
+     "loss": 70.5715
     },
     {
      "id": "E0003115",
      "counterparty": "AL-011",
      "item": "passenger_fee",
      "ts": "2026-06-07",
-     "loss": 2712.2446
+     "loss": 1964.0439
     }
    ]
   }
@@ -614,37 +613,58 @@
   "rule_id": "AIR-01",
   "rule": "Unbilled landing, parking and passenger fees",
   "leak_type": "AIR-01",
+  "kind": "unbilled",
+  "category": "recoverable",
   "counterparty": "AL-012",
   "affected_ids": [
-   "E0001911",
-   "E0003152",
+   "E0001203",
+   "E0001206",
+   "E0001217",
+   "E0001234",
+   "E0001904",
+   "E0001925",
+   "E0001937",
    "E0003220"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 4261.48,
+  "n_affected": 8,
+  "estimated_loss_usd": 12741.21,
   "evidence": {
-   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id)\nORDER BY x.counterparty, x.event_id",
+   "sql": "SELECT x.event_id AS id, x.counterparty, x.item, x.ts, x.expected_amount AS loss\nFROM expected x\nWHERE x.item IN ('landing', 'parking', 'passenger_fee') AND x.source = 'system'\n  AND x.ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.event_id = x.event_id AND lower(coalesce(c.status, '')) NOT IN ('void', 'reversed', 'cancelled'))\nORDER BY x.counterparty, x.event_id",
    "sample_rows": [
     {
-     "id": "E0001911",
+     "id": "E0001203",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-01-20",
+     "loss": 3184.0752
+    },
+    {
+     "id": "E0001206",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-01-23",
+     "loss": 3125.3284
+    },
+    {
+     "id": "E0001217",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-02-04",
+     "loss": 1785.902
+    },
+    {
+     "id": "E0001234",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-03-02",
+     "loss": 1926.8942
+    },
+    {
+     "id": "E0001904",
      "counterparty": "AL-012",
      "item": "parking",
-     "ts": "2026-02-02",
-     "loss": 161.4797
-    },
-    {
-     "id": "E0003152",
-     "counterparty": "AL-012",
-     "item": "passenger_fee",
-     "ts": "2026-02-15",
-     "loss": 1642.5079
-    },
-    {
-     "id": "E0003220",
-     "counterparty": "AL-012",
-     "item": "passenger_fee",
-     "ts": "2026-06-12",
-     "loss": 2457.4927
+     "ts": "2026-01-04",
+     "loss": 614.6421
     }
    ]
   }
@@ -655,12 +675,14 @@
   "rule_id": "AIR-02",
   "rule": "Concession revenue-share under-reported",
   "leak_type": "AIR-02",
+  "kind": "share_underreport",
+  "category": "recoverable",
   "counterparty": "AL-001",
   "affected_ids": [
    "E0004066"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 335.33,
+  "estimated_loss_usd": 201.92,
   "evidence": {
    "sql": "SELECT r.event_id AS id, r.counterparty, r.item, r.ts, m.value AS measured, r.value AS reported, a.rate,\n       (m.value - r.value) * a.rate AS loss\nFROM events r\nJOIN events m ON m.counterparty = r.counterparty AND m.item = r.item AND m.ts = r.ts AND m.source = 'measured'\nJOIN agreements a ON a.counterparty = r.counterparty AND a.item = r.item\nWHERE r.item IN ('concession_sales') AND r.source = 'reported' AND m.value - r.value > 0.02 * m.value\nORDER BY r.counterparty, r.event_id",
    "sample_rows": [
@@ -671,8 +693,8 @@
      "ts": "2026-01-31",
      "measured": 28928.37,
      "reported": 26583.37,
-     "rate": 0.143,
-     "loss": 335.335
+     "rate": 0.0861,
+     "loss": 201.9162
     }
    ]
   }
@@ -683,13 +705,15 @@
   "rule_id": "AIR-02",
   "rule": "Concession revenue-share under-reported",
   "leak_type": "AIR-02",
+  "kind": "share_underreport",
+  "category": "recoverable",
   "counterparty": "AL-002",
   "affected_ids": [
    "E0004080",
    "E0004082"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 6100.33,
+  "estimated_loss_usd": 4841.85,
   "evidence": {
    "sql": "SELECT r.event_id AS id, r.counterparty, r.item, r.ts, m.value AS measured, r.value AS reported, a.rate,\n       (m.value - r.value) * a.rate AS loss\nFROM events r\nJOIN events m ON m.counterparty = r.counterparty AND m.item = r.item AND m.ts = r.ts AND m.source = 'measured'\nJOIN agreements a ON a.counterparty = r.counterparty AND a.item = r.item\nWHERE r.item IN ('concession_sales') AND r.source = 'reported' AND m.value - r.value > 0.02 * m.value\nORDER BY r.counterparty, r.event_id",
    "sample_rows": [
@@ -700,8 +724,8 @@
      "ts": "2026-03-02",
      "measured": 91177.26,
      "reported": 73385.19,
-     "rate": 0.1984,
-     "loss": 3529.2172
+     "rate": 0.1574,
+     "loss": 2801.1479
     },
     {
      "id": "E0004082",
@@ -710,8 +734,8 @@
      "ts": "2026-04-01",
      "measured": 208353.32,
      "reported": 195391.39,
-     "rate": 0.1984,
-     "loss": 2571.1155
+     "rate": 0.1574,
+     "loss": 2040.7003
     }
    ]
   }
@@ -722,12 +746,14 @@
   "rule_id": "AIR-02",
   "rule": "Concession revenue-share under-reported",
   "leak_type": "AIR-02",
+  "kind": "share_underreport",
+  "category": "recoverable",
   "counterparty": "AL-004",
   "affected_ids": [
    "E0004102"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 2938.08,
+  "estimated_loss_usd": 4316.34,
   "evidence": {
    "sql": "SELECT r.event_id AS id, r.counterparty, r.item, r.ts, m.value AS measured, r.value AS reported, a.rate,\n       (m.value - r.value) * a.rate AS loss\nFROM events r\nJOIN events m ON m.counterparty = r.counterparty AND m.item = r.item AND m.ts = r.ts AND m.source = 'measured'\nJOIN agreements a ON a.counterparty = r.counterparty AND a.item = r.item\nWHERE r.item IN ('concession_sales') AND r.source = 'reported' AND m.value - r.value > 0.02 * m.value\nORDER BY r.counterparty, r.event_id",
    "sample_rows": [
@@ -738,8 +764,8 @@
      "ts": "2026-01-31",
      "measured": 218429.79,
      "reported": 196702.29,
-     "rate": 0.1352,
-     "loss": 2938.0795
+     "rate": 0.1987,
+     "loss": 4316.3417
     }
    ]
   }
@@ -750,12 +776,14 @@
   "rule_id": "AIR-02",
   "rule": "Concession revenue-share under-reported",
   "leak_type": "AIR-02",
+  "kind": "share_underreport",
+  "category": "recoverable",
   "counterparty": "AL-005",
   "affected_ids": [
    "E0004122"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 3956.13,
+  "estimated_loss_usd": 7041.13,
   "evidence": {
    "sql": "SELECT r.event_id AS id, r.counterparty, r.item, r.ts, m.value AS measured, r.value AS reported, a.rate,\n       (m.value - r.value) * a.rate AS loss\nFROM events r\nJOIN events m ON m.counterparty = r.counterparty AND m.item = r.item AND m.ts = r.ts AND m.source = 'measured'\nJOIN agreements a ON a.counterparty = r.counterparty AND a.item = r.item\nWHERE r.item IN ('concession_sales') AND r.source = 'reported' AND m.value - r.value > 0.02 * m.value\nORDER BY r.counterparty, r.event_id",
    "sample_rows": [
@@ -766,8 +794,8 @@
      "ts": "2026-05-31",
      "measured": 191319.66,
      "reported": 153699.54,
-     "rate": 0.1052,
-     "loss": 3956.1318
+     "rate": 0.1872,
+     "loss": 7041.1321
     }
    ]
   }
@@ -778,12 +806,14 @@
   "rule_id": "AIR-02",
   "rule": "Concession revenue-share under-reported",
   "leak_type": "AIR-02",
+  "kind": "share_underreport",
+  "category": "recoverable",
   "counterparty": "AL-008",
   "affected_ids": [
    "E0004148"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 133.9,
+  "estimated_loss_usd": 142.15,
   "evidence": {
    "sql": "SELECT r.event_id AS id, r.counterparty, r.item, r.ts, m.value AS measured, r.value AS reported, a.rate,\n       (m.value - r.value) * a.rate AS loss\nFROM events r\nJOIN events m ON m.counterparty = r.counterparty AND m.item = r.item AND m.ts = r.ts AND m.source = 'measured'\nJOIN agreements a ON a.counterparty = r.counterparty AND a.item = r.item\nWHERE r.item IN ('concession_sales') AND r.source = 'reported' AND m.value - r.value > 0.02 * m.value\nORDER BY r.counterparty, r.event_id",
    "sample_rows": [
@@ -794,8 +824,8 @@
      "ts": "2026-01-01",
      "measured": 23053.62,
      "reported": 21821.48,
-     "rate": 0.1087,
-     "loss": 133.8991
+     "rate": 0.1154,
+     "loss": 142.152
     }
    ]
   }
@@ -806,12 +836,14 @@
   "rule_id": "AIR-02",
   "rule": "Concession revenue-share under-reported",
   "leak_type": "AIR-02",
+  "kind": "share_underreport",
+  "category": "recoverable",
   "counterparty": "AL-009",
   "affected_ids": [
    "E0004160"
   ],
   "n_affected": 1,
-  "estimated_loss_usd": 1788.11,
+  "estimated_loss_usd": 1851.96,
   "evidence": {
    "sql": "SELECT r.event_id AS id, r.counterparty, r.item, r.ts, m.value AS measured, r.value AS reported, a.rate,\n       (m.value - r.value) * a.rate AS loss\nFROM events r\nJOIN events m ON m.counterparty = r.counterparty AND m.item = r.item AND m.ts = r.ts AND m.source = 'measured'\nJOIN agreements a ON a.counterparty = r.counterparty AND a.item = r.item\nWHERE r.item IN ('concession_sales') AND r.source = 'reported' AND m.value - r.value > 0.02 * m.value\nORDER BY r.counterparty, r.event_id",
    "sample_rows": [
@@ -822,8 +854,8 @@
      "ts": "2026-01-01",
      "measured": 167346.17,
      "reported": 154221.93,
-     "rate": 0.1362,
-     "loss": 1788.1121
+     "rate": 0.1411,
+     "loss": 1851.9615
     }
    ]
   }
@@ -834,67 +866,69 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-001",
   "affected_ids": [
    "C0003108",
    "C0003119",
-   "C0003128",
-   "C0003137",
-   "C0003139",
-   "C0003145",
-   "C0003155",
-   "C0003168",
+   "C0003129",
+   "C0003138",
+   "C0003140",
+   "C0003146",
+   "C0003156",
+   "C0003163",
    "C0003169"
   ],
   "n_affected": 9,
-  "estimated_loss_usd": 1677.68,
+  "estimated_loss_usd": 1414.32,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
      "id": "C0003108",
      "counterparty": "AL-001",
      "item": "ground_handling",
      "ts": "2026-01-14",
-     "expected": 1033.6101,
-     "charged": 753.34,
-     "loss": 280.2701
+     "expected": 1146.8372,
+     "charged": 1127.52,
+     "loss": 19.3172
     },
     {
      "id": "C0003119",
      "counterparty": "AL-001",
      "item": "ground_handling",
      "ts": "2026-02-06",
-     "expected": 1033.6101,
-     "charged": 981.74,
-     "loss": 51.8701
+     "expected": 1146.8372,
+     "charged": 1013.0,
+     "loss": 133.8372
     },
     {
-     "id": "C0003128",
+     "id": "C0003129",
      "counterparty": "AL-001",
      "item": "ground_handling",
-     "ts": "2026-03-13",
-     "expected": 1033.6101,
-     "charged": 864.44,
-     "loss": 169.1701
+     "ts": "2026-03-11",
+     "expected": 1146.8372,
+     "charged": 877.06,
+     "loss": 269.7772
     },
     {
-     "id": "C0003137",
-     "counterparty": "AL-001",
-     "item": "ground_handling",
-     "ts": "2026-03-28",
-     "expected": 1033.6101,
-     "charged": 755.86,
-     "loss": 277.7501
-    },
-    {
-     "id": "C0003139",
+     "id": "C0003138",
      "counterparty": "AL-001",
      "item": "ground_handling",
      "ts": "2026-04-02",
-     "expected": 1033.6101,
-     "charged": 753.13,
-     "loss": 280.4801
+     "expected": 1146.8372,
+     "charged": 1089.29,
+     "loss": 57.5472
+    },
+    {
+     "id": "C0003140",
+     "counterparty": "AL-001",
+     "item": "ground_handling",
+     "ts": "2026-04-04",
+     "expected": 1146.8372,
+     "charged": 1063.54,
+     "loss": 83.2972
     }
    ]
   }
@@ -905,23 +939,35 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-002",
   "affected_ids": [
-   "C0003177"
+   "C0003209",
+   "C0003243"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 205.23,
+  "n_affected": 2,
+  "estimated_loss_usd": 307.21,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003177",
+     "id": "C0003209",
      "counterparty": "AL-002",
      "item": "ground_handling",
-     "ts": "2026-01-24",
-     "expected": 1351.7237,
-     "charged": 1146.49,
-     "loss": 205.2337
+     "ts": "2026-03-21",
+     "expected": 759.4323,
+     "charged": 646.48,
+     "loss": 112.9523
+    },
+    {
+     "id": "C0003243",
+     "counterparty": "AL-002",
+     "item": "ground_handling",
+     "ts": "2026-06-17",
+     "expected": 759.4323,
+     "charged": 565.17,
+     "loss": 194.2623
     }
    ]
   }
@@ -932,43 +978,35 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-003",
   "affected_ids": [
-   "C0003268",
-   "C0003273",
-   "C0003285"
+   "C0003258",
+   "C0003273"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 396.27,
+  "n_affected": 2,
+  "estimated_loss_usd": 66.27,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003268",
+     "id": "C0003258",
      "counterparty": "AL-003",
      "item": "ground_handling",
-     "ts": "2026-03-08",
-     "expected": 1040.5346,
-     "charged": 774.37,
-     "loss": 266.1646
+     "ts": "2026-02-01",
+     "expected": 553.6305,
+     "charged": 530.79,
+     "loss": 22.8405
     },
     {
      "id": "C0003273",
      "counterparty": "AL-003",
      "item": "ground_handling",
      "ts": "2026-04-05",
-     "expected": 1040.5346,
-     "charged": 1010.11,
-     "loss": 30.4246
-    },
-    {
-     "id": "C0003285",
-     "counterparty": "AL-003",
-     "item": "ground_handling",
-     "ts": "2026-04-13",
-     "expected": 1040.5346,
-     "charged": 940.85,
-     "loss": 99.6846
+     "expected": 553.6305,
+     "charged": 510.2,
+     "loss": 43.4305
     }
    ]
   }
@@ -979,43 +1017,35 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-004",
   "affected_ids": [
    "C0003323",
-   "C0003345",
-   "C0003347"
+   "C0003361"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 525.4,
+  "n_affected": 2,
+  "estimated_loss_usd": 309.35,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
      "id": "C0003323",
      "counterparty": "AL-004",
      "item": "ground_handling",
      "ts": "2026-02-08",
-     "expected": 930.3299,
-     "charged": 683.92,
-     "loss": 246.4099
+     "expected": 662.8308,
+     "charged": 493.03,
+     "loss": 169.8008
     },
     {
-     "id": "C0003345",
+     "id": "C0003361",
      "counterparty": "AL-004",
      "item": "ground_handling",
-     "ts": "2026-04-10",
-     "expected": 930.3299,
-     "charged": 789.71,
-     "loss": 140.6199
-    },
-    {
-     "id": "C0003347",
-     "counterparty": "AL-004",
-     "item": "ground_handling",
-     "ts": "2026-04-18",
-     "expected": 930.3299,
-     "charged": 791.96,
-     "loss": 138.3699
+     "ts": "2026-06-11",
+     "expected": 662.8308,
+     "charged": 523.28,
+     "loss": 139.5508
     }
    ]
   }
@@ -1026,33 +1056,25 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-005",
   "affected_ids": [
-   "C0003376",
    "C0003412"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 420.75,
+  "n_affected": 1,
+  "estimated_loss_usd": 238.88,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
-    {
-     "id": "C0003376",
-     "counterparty": "AL-005",
-     "item": "ground_handling",
-     "ts": "2026-01-20",
-     "expected": 1386.6053,
-     "charged": 1329.4,
-     "loss": 57.2053
-    },
     {
      "id": "C0003412",
      "counterparty": "AL-005",
      "item": "ground_handling",
      "ts": "2026-04-21",
-     "expected": 1386.6053,
-     "charged": 1023.06,
-     "loss": 363.5453
+     "expected": 1440.2127,
+     "charged": 1201.33,
+     "loss": 238.8827
     }
    ]
   }
@@ -1063,23 +1085,65 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-006",
   "affected_ids": [
-   "C0003453"
+   "C0003453",
+   "C0003461",
+   "C0003482",
+   "C0003487",
+   "C0003496"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 80.4,
+  "n_affected": 5,
+  "estimated_loss_usd": 428.16,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
      "id": "C0003453",
      "counterparty": "AL-006",
      "item": "ground_handling",
      "ts": "2026-03-08",
-     "expected": 894.7717,
-     "charged": 814.37,
-     "loss": 80.4017
+     "expected": 492.3653,
+     "charged": 448.13,
+     "loss": 44.2353
+    },
+    {
+     "id": "C0003461",
+     "counterparty": "AL-006",
+     "item": "ground_handling",
+     "ts": "2026-03-18",
+     "expected": 492.3653,
+     "charged": 358.76,
+     "loss": 133.6053
+    },
+    {
+     "id": "C0003482",
+     "counterparty": "AL-006",
+     "item": "ground_handling",
+     "ts": "2026-05-15",
+     "expected": 492.3653,
+     "charged": 397.39,
+     "loss": 94.9753
+    },
+    {
+     "id": "C0003487",
+     "counterparty": "AL-006",
+     "item": "ground_handling",
+     "ts": "2026-05-29",
+     "expected": 492.3653,
+     "charged": 417.61,
+     "loss": 74.7553
+    },
+    {
+     "id": "C0003496",
+     "counterparty": "AL-006",
+     "item": "ground_handling",
+     "ts": "2026-06-27",
+     "expected": 492.3653,
+     "charged": 411.78,
+     "loss": 80.5853
     }
    ]
   }
@@ -1090,23 +1154,45 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-007",
   "affected_ids": [
-   "C0003513"
+   "C0003521",
+   "C0003531",
+   "C0003536"
   ],
-  "n_affected": 1,
-  "estimated_loss_usd": 98.2,
+  "n_affected": 3,
+  "estimated_loss_usd": 358.39,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003513",
+     "id": "C0003521",
      "counterparty": "AL-007",
      "item": "ground_handling",
-     "ts": "2026-02-24",
-     "expected": 1251.7807,
-     "charged": 1153.58,
-     "loss": 98.2007
+     "ts": "2026-04-06",
+     "expected": 615.5246,
+     "charged": 448.62,
+     "loss": 166.9046
+    },
+    {
+     "id": "C0003531",
+     "counterparty": "AL-007",
+     "item": "ground_handling",
+     "ts": "2026-05-04",
+     "expected": 615.5246,
+     "charged": 509.37,
+     "loss": 106.1546
+    },
+    {
+     "id": "C0003536",
+     "counterparty": "AL-007",
+     "item": "ground_handling",
+     "ts": "2026-05-19",
+     "expected": 615.5246,
+     "charged": 530.19,
+     "loss": 85.3346
     }
    ]
   }
@@ -1117,33 +1203,35 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-008",
   "affected_ids": [
-   "C0003580",
+   "C0003557",
    "C0003608"
   ],
   "n_affected": 2,
-  "estimated_loss_usd": 102.04,
+  "estimated_loss_usd": 98.6,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003580",
+     "id": "C0003557",
      "counterparty": "AL-008",
      "item": "ground_handling",
-     "ts": "2026-02-26",
-     "expected": 553.6305,
-     "charged": 498.12,
-     "loss": 55.5105
+     "ts": "2026-01-13",
+     "expected": 407.788,
+     "charged": 343.47,
+     "loss": 64.318
     },
     {
      "id": "C0003608",
      "counterparty": "AL-008",
      "item": "ground_handling",
      "ts": "2026-06-25",
-     "expected": 553.6305,
-     "charged": 507.1,
-     "loss": 46.5305
+     "expected": 407.788,
+     "charged": 373.51,
+     "loss": 34.278
     }
    ]
   }
@@ -1154,43 +1242,35 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-009",
   "affected_ids": [
-   "C0003627",
-   "C0003631",
-   "C0003639"
+   "C0003620",
+   "C0003632"
   ],
-  "n_affected": 3,
-  "estimated_loss_usd": 156.05,
+  "n_affected": 2,
+  "estimated_loss_usd": 269.04,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003627",
+     "id": "C0003620",
      "counterparty": "AL-009",
      "item": "ground_handling",
-     "ts": "2026-02-25",
-     "expected": 407.788,
-     "charged": 400.92,
-     "loss": 6.868
+     "ts": "2026-02-17",
+     "expected": 915.578,
+     "charged": 872.72,
+     "loss": 42.858
     },
     {
-     "id": "C0003631",
+     "id": "C0003632",
      "counterparty": "AL-009",
      "item": "ground_handling",
-     "ts": "2026-03-06",
-     "expected": 407.788,
-     "charged": 307.05,
-     "loss": 100.738
-    },
-    {
-     "id": "C0003639",
-     "counterparty": "AL-009",
-     "item": "ground_handling",
-     "ts": "2026-03-29",
-     "expected": 407.788,
-     "charged": 359.34,
-     "loss": 48.448
+     "ts": "2026-03-16",
+     "expected": 915.578,
+     "charged": 689.4,
+     "loss": 226.178
     }
    ]
   }
@@ -1201,349 +1281,220 @@
   "rule_id": "AIR-03",
   "rule": "Ground handling under-billed",
   "leak_type": "AIR-03",
-  "counterparty": "AL-010",
-  "affected_ids": [
-   "C0003681",
-   "C0003684",
-   "C0003719"
-  ],
-  "n_affected": 3,
-  "estimated_loss_usd": 190.59,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0003681",
-     "counterparty": "AL-010",
-     "item": "ground_handling",
-     "ts": "2026-01-06",
-     "expected": 455.9655,
-     "charged": 370.41,
-     "loss": 85.5555
-    },
-    {
-     "id": "C0003684",
-     "counterparty": "AL-010",
-     "item": "ground_handling",
-     "ts": "2026-01-16",
-     "expected": 455.9655,
-     "charged": 422.85,
-     "loss": 33.1155
-    },
-    {
-     "id": "C0003719",
-     "counterparty": "AL-010",
-     "item": "ground_handling",
-     "ts": "2026-04-06",
-     "expected": 455.9655,
-     "charged": 384.05,
-     "loss": 71.9155
-    }
-   ]
-  }
- },
- {
-  "id": "AIR-AIR-03-0029",
-  "pack": "airports",
-  "rule_id": "AIR-03",
-  "rule": "Ground handling under-billed",
-  "leak_type": "AIR-03",
+  "kind": "rate_mismatch",
+  "category": "recoverable",
   "counterparty": "AL-011",
   "affected_ids": [
-   "C0003769",
-   "C0003782"
+   "C0003781",
+   "C0003785",
+   "C0003805",
+   "C0003810",
+   "C0003828"
   ],
-  "n_affected": 2,
-  "estimated_loss_usd": 467.58,
+  "n_affected": 5,
+  "estimated_loss_usd": 572.37,
   "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0003769",
+     "id": "C0003781",
      "counterparty": "AL-011",
      "item": "ground_handling",
-     "ts": "2026-02-10",
-     "expected": 1184.2848,
-     "charged": 880.9,
-     "loss": 303.3848
+     "ts": "2026-03-09",
+     "expected": 756.1351,
+     "charged": 718.94,
+     "loss": 37.1951
     },
     {
-     "id": "C0003782",
+     "id": "C0003785",
      "counterparty": "AL-011",
      "item": "ground_handling",
-     "ts": "2026-03-18",
-     "expected": 1184.2848,
-     "charged": 1020.09,
-     "loss": 164.1948
+     "ts": "2026-03-19",
+     "expected": 756.1351,
+     "charged": 614.26,
+     "loss": 141.8751
+    },
+    {
+     "id": "C0003805",
+     "counterparty": "AL-011",
+     "item": "ground_handling",
+     "ts": "2026-05-07",
+     "expected": 756.1351,
+     "charged": 680.31,
+     "loss": 75.8251
+    },
+    {
+     "id": "C0003810",
+     "counterparty": "AL-011",
+     "item": "ground_handling",
+     "ts": "2026-05-25",
+     "expected": 756.1351,
+     "charged": 641.85,
+     "loss": 114.2851
+    },
+    {
+     "id": "C0003828",
+     "counterparty": "AL-011",
+     "item": "ground_handling",
+     "ts": "2026-06-27",
+     "expected": 756.1351,
+     "charged": 552.95,
+     "loss": 203.1851
     }
    ]
   }
  },
  {
-  "id": "AIR-AIR-03-0030",
+  "id": "AIR-AIR-03-OVER-0029",
   "pack": "airports",
-  "rule_id": "AIR-03",
-  "rule": "Ground handling under-billed",
-  "leak_type": "AIR-03",
-  "counterparty": "AL-012",
-  "affected_ids": [
-   "C0003846",
-   "C0003885",
-   "C0003892",
-   "C0003909"
-  ],
-  "n_affected": 4,
-  "estimated_loss_usd": 579.78,
-  "evidence": {
-   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       x.expected_amount - c.amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND c.status = 'billed'\n  AND x.expected_amount - c.amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0003846",
-     "counterparty": "AL-012",
-     "item": "ground_handling",
-     "ts": "2026-02-15",
-     "expected": 979.9415,
-     "charged": 790.92,
-     "loss": 189.0215
-    },
-    {
-     "id": "C0003885",
-     "counterparty": "AL-012",
-     "item": "ground_handling",
-     "ts": "2026-05-11",
-     "expected": 979.9415,
-     "charged": 865.58,
-     "loss": 114.3614
-    },
-    {
-     "id": "C0003892",
-     "counterparty": "AL-012",
-     "item": "ground_handling",
-     "ts": "2026-05-22",
-     "expected": 979.9415,
-     "charged": 934.07,
-     "loss": 45.8714
-    },
-    {
-     "id": "C0003909",
-     "counterparty": "AL-012",
-     "item": "ground_handling",
-     "ts": "2026-06-28",
-     "expected": 979.9415,
-     "charged": 749.42,
-     "loss": 230.5215
-    }
-   ]
-  }
- },
- {
-  "id": "AIR-AIR-04-0031",
-  "pack": "airports",
-  "rule_id": "AIR-04",
-  "rule": "Airline charges not collected",
-  "leak_type": "AIR-04",
+  "rule_id": "AIR-03-OVER",
+  "rule": "Ground handling under-billed (overbilling risk)",
+  "leak_type": "AIR-03-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "AL-001",
   "affected_ids": [
-   "C0000066",
-   "C0000073",
-   "C0001884",
-   "C0001901",
-   "C0001904",
-   "C0001964",
-   "C0003117",
-   "C0003133",
-   "C0003146"
+   "C0003170"
   ],
-  "n_affected": 9,
-  "estimated_loss_usd": 16858.17,
+  "n_affected": 1,
+  "estimated_loss_usd": 177.92,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000066",
+     "id": "C0003170",
      "counterparty": "AL-001",
-     "item": "landing",
-     "ts": "2026-05-18",
-     "amount": 1219.85,
-     "settled": 903.37,
-     "loss": 316.48
-    },
-    {
-     "id": "C0000073",
-     "counterparty": "AL-001",
-     "item": "landing",
-     "ts": "2026-06-12",
-     "amount": 714.76,
-     "settled": 0.0,
-     "loss": 714.76
-    },
-    {
-     "id": "C0001884",
-     "counterparty": "AL-001",
-     "item": "passenger_fee",
-     "ts": "2026-02-05",
-     "amount": 3469.92,
-     "settled": 2184.52,
-     "loss": 1285.4
-    },
-    {
-     "id": "C0001901",
-     "counterparty": "AL-001",
-     "item": "passenger_fee",
-     "ts": "2026-02-28",
-     "amount": 5368.56,
-     "settled": 0.0,
-     "loss": 5368.56
-    },
-    {
-     "id": "C0001904",
-     "counterparty": "AL-001",
-     "item": "passenger_fee",
-     "ts": "2026-03-06",
-     "amount": 2706.1,
-     "settled": 0.0,
-     "loss": 2706.1
+     "item": "ground_handling",
+     "ts": "2026-06-18",
+     "expected": 1146.8372,
+     "charged": 1324.76,
+     "loss": 177.9228
     }
    ]
   }
  },
  {
-  "id": "AIR-AIR-04-0032",
+  "id": "AIR-AIR-03-OVER-0030",
   "pack": "airports",
-  "rule_id": "AIR-04",
-  "rule": "Airline charges not collected",
-  "leak_type": "AIR-04",
-  "counterparty": "AL-002",
-  "affected_ids": [
-   "C0000115",
-   "C0001374",
-   "C0001378",
-   "C0002008",
-   "C0002038",
-   "C0003216"
-  ],
-  "n_affected": 6,
-  "estimated_loss_usd": 4365.02,
-  "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
-   "sample_rows": [
-    {
-     "id": "C0000115",
-     "counterparty": "AL-002",
-     "item": "landing",
-     "ts": "2026-03-12",
-     "amount": 376.0,
-     "settled": 0.0,
-     "loss": 376.0
-    },
-    {
-     "id": "C0001374",
-     "counterparty": "AL-002",
-     "item": "parking",
-     "ts": "2026-05-15",
-     "amount": 200.3,
-     "settled": 0.0,
-     "loss": 200.3
-    },
-    {
-     "id": "C0001378",
-     "counterparty": "AL-002",
-     "item": "parking",
-     "ts": "2026-05-24",
-     "amount": 114.43,
-     "settled": 89.68,
-     "loss": 24.75
-    },
-    {
-     "id": "C0002008",
-     "counterparty": "AL-002",
-     "item": "passenger_fee",
-     "ts": "2026-03-21",
-     "amount": 1876.78,
-     "settled": 1632.74,
-     "loss": 244.04
-    },
-    {
-     "id": "C0002038",
-     "counterparty": "AL-002",
-     "item": "passenger_fee",
-     "ts": "2026-05-19",
-     "amount": 3483.03,
-     "settled": 0.0,
-     "loss": 3483.03
-    }
-   ]
-  }
- },
- {
-  "id": "AIR-AIR-04-0033",
-  "pack": "airports",
-  "rule_id": "AIR-04",
-  "rule": "Airline charges not collected",
-  "leak_type": "AIR-04",
+  "rule_id": "AIR-03-OVER",
+  "rule": "Ground handling under-billed (overbilling risk)",
+  "leak_type": "AIR-03-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
   "counterparty": "AL-003",
   "affected_ids": [
-   "C0000209",
-   "C0000260",
-   "C0000263",
-   "C0000269",
-   "C0001402",
-   "C0001420",
-   "C0001422",
-   "C0002086",
-   "C0002151",
-   "C0003262",
    "C0003289"
   ],
-  "n_affected": 11,
-  "estimated_loss_usd": 5680.71,
+  "n_affected": 1,
+  "estimated_loss_usd": 127.35,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000209",
+     "id": "C0003289",
      "counterparty": "AL-003",
-     "item": "landing",
-     "ts": "2026-02-25",
-     "amount": 633.53,
-     "settled": 321.45,
-     "loss": 312.08
+     "item": "ground_handling",
+     "ts": "2026-04-15",
+     "expected": 553.6305,
+     "charged": 680.98,
+     "loss": 127.3495
+    }
+   ]
+  }
+ },
+ {
+  "id": "AIR-AIR-03-OVER-0031",
+  "pack": "airports",
+  "rule_id": "AIR-03-OVER",
+  "rule": "Ground handling under-billed (overbilling risk)",
+  "leak_type": "AIR-03-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "AL-006",
+  "affected_ids": [
+   "C0003444"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 27.37,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0003444",
+     "counterparty": "AL-006",
+     "item": "ground_handling",
+     "ts": "2026-02-01",
+     "expected": 492.3653,
+     "charged": 519.74,
+     "loss": 27.3747
+    }
+   ]
+  }
+ },
+ {
+  "id": "AIR-AIR-03-OVER-0032",
+  "pack": "airports",
+  "rule_id": "AIR-03-OVER",
+  "rule": "Ground handling under-billed (overbilling risk)",
+  "leak_type": "AIR-03-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "AL-009",
+  "affected_ids": [
+   "C0003662"
+  ],
+  "n_affected": 1,
+  "estimated_loss_usd": 176.52,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0003662",
+     "counterparty": "AL-009",
+     "item": "ground_handling",
+     "ts": "2026-05-30",
+     "expected": 915.578,
+     "charged": 1092.1,
+     "loss": 176.522
+    }
+   ]
+  }
+ },
+ {
+  "id": "AIR-AIR-03-OVER-0033",
+  "pack": "airports",
+  "rule_id": "AIR-03-OVER",
+  "rule": "Ground handling under-billed (overbilling risk)",
+  "leak_type": "AIR-03-OVER",
+  "kind": "overbilling",
+  "category": "overbilling_risk",
+  "counterparty": "AL-012",
+  "affected_ids": [
+   "C0003872",
+   "C0003895"
+  ],
+  "n_affected": 2,
+  "estimated_loss_usd": 109.04,
+  "evidence": {
+   "sql": "SELECT c.charge_id AS id, c.counterparty, c.item, c.ts, x.expected_amount AS expected, c.amount AS charged,\n       c.amount - x.expected_amount AS loss\nFROM charges c JOIN expected x ON x.event_id = c.event_id\nWHERE c.item IN ('ground_handling') AND lower(c.status) IN ('billed', 'disputed')\n  AND c.amount - x.expected_amount > greatest(0.01 * x.expected_amount, 0.05)\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0003872",
+     "counterparty": "AL-012",
+     "item": "ground_handling",
+     "ts": "2026-04-10",
+     "expected": 430.2713,
+     "charged": 467.71,
+     "loss": 37.4387
     },
     {
-     "id": "C0000260",
-     "counterparty": "AL-003",
-     "item": "landing",
-     "ts": "2026-05-27",
-     "amount": 1059.34,
-     "settled": 506.65,
-     "loss": 552.69
-    },
-    {
-     "id": "C0000263",
-     "counterparty": "AL-003",
-     "item": "landing",
-     "ts": "2026-05-28",
-     "amount": 1755.18,
-     "settled": 851.69,
-     "loss": 903.49
-    },
-    {
-     "id": "C0000269",
-     "counterparty": "AL-003",
-     "item": "landing",
-     "ts": "2026-06-10",
-     "amount": 2669.12,
-     "settled": 2494.45,
-     "loss": 174.67
-    },
-    {
-     "id": "C0001402",
-     "counterparty": "AL-003",
-     "item": "parking",
-     "ts": "2026-03-28",
-     "amount": 466.63,
-     "settled": 97.31,
-     "loss": 369.32
+     "id": "C0003895",
+     "counterparty": "AL-012",
+     "item": "ground_handling",
+     "ts": "2026-05-26",
+     "expected": 430.2713,
+     "charged": 501.87,
+     "loss": 71.5987
     }
    ]
   }
@@ -1554,64 +1505,68 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-004",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-001",
   "affected_ids": [
-   "C0000365",
-   "C0001457",
-   "C0001464",
-   "C0002196",
-   "C0002236",
-   "C0003328"
+   "C0000003",
+   "C0000026",
+   "C0000069",
+   "C0000074",
+   "C0001291",
+   "C0001317",
+   "C0001901",
+   "C0001965"
   ],
-  "n_affected": 6,
-  "estimated_loss_usd": 3989.52,
+  "n_affected": 8,
+  "estimated_loss_usd": 8873.86,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000365",
-     "counterparty": "AL-004",
+     "id": "C0000003",
+     "counterparty": "AL-001",
      "item": "landing",
-     "ts": "2026-05-07",
-     "amount": 766.17,
+     "ts": "2026-02-11",
+     "amount": 743.35,
      "settled": 0.0,
-     "loss": 766.17
+     "loss": 743.35
     },
     {
-     "id": "C0001457",
-     "counterparty": "AL-004",
+     "id": "C0000026",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-03-11",
+     "amount": 1172.2,
+     "settled": 0.0,
+     "loss": 1172.2
+    },
+    {
+     "id": "C0000069",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-06-01",
+     "amount": 2163.34,
+     "settled": 1543.38,
+     "loss": 619.96
+    },
+    {
+     "id": "C0000074",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-06-14",
+     "amount": 2239.58,
+     "settled": 0.0,
+     "loss": 2239.58
+    },
+    {
+     "id": "C0001291",
+     "counterparty": "AL-001",
      "item": "parking",
-     "ts": "2026-04-24",
-     "amount": 70.09,
-     "settled": 60.8,
-     "loss": 9.29
-    },
-    {
-     "id": "C0001464",
-     "counterparty": "AL-004",
-     "item": "parking",
-     "ts": "2026-05-10",
-     "amount": 140.17,
-     "settled": 115.28,
-     "loss": 24.89
-    },
-    {
-     "id": "C0002196",
-     "counterparty": "AL-004",
-     "item": "passenger_fee",
-     "ts": "2026-02-05",
-     "amount": 1207.85,
-     "settled": 651.25,
-     "loss": 556.6
-    },
-    {
-     "id": "C0002236",
-     "counterparty": "AL-004",
-     "item": "passenger_fee",
-     "ts": "2026-04-20",
-     "amount": 2199.55,
-     "settled": 497.31,
-     "loss": 1702.24
+     "ts": "2026-02-23",
+     "amount": 207.79,
+     "settled": 161.46,
+     "loss": 46.33
     }
    ]
   }
@@ -1622,66 +1577,71 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-005",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-002",
   "affected_ids": [
-   "C0000433",
-   "C0000454",
-   "C0000484",
-   "C0001490",
-   "C0002327",
-   "C0002355",
-   "C0002369",
-   "C0003400"
+   "C0000122",
+   "C0000140",
+   "C0001345",
+   "C0001374",
+   "C0001995",
+   "C0002010",
+   "C0002028",
+   "C0002035",
+   "C0002054",
+   "C0003178",
+   "C0003208"
   ],
-  "n_affected": 8,
-  "estimated_loss_usd": 7547.85,
+  "n_affected": 11,
+  "estimated_loss_usd": 7279.99,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000433",
-     "counterparty": "AL-005",
+     "id": "C0000122",
+     "counterparty": "AL-002",
      "item": "landing",
-     "ts": "2026-03-08",
-     "amount": 2341.72,
-     "settled": 1585.57,
-     "loss": 756.15
+     "ts": "2026-03-20",
+     "amount": 1210.13,
+     "settled": 761.85,
+     "loss": 448.28
     },
     {
-     "id": "C0000454",
-     "counterparty": "AL-005",
+     "id": "C0000140",
+     "counterparty": "AL-002",
      "item": "landing",
-     "ts": "2026-04-18",
-     "amount": 680.6,
+     "ts": "2026-04-29",
+     "amount": 1394.41,
      "settled": 0.0,
-     "loss": 680.6
+     "loss": 1394.41
     },
     {
-     "id": "C0000484",
-     "counterparty": "AL-005",
-     "item": "landing",
-     "ts": "2026-06-06",
-     "amount": 2757.01,
-     "settled": 0.0,
-     "loss": 2757.01
-    },
-    {
-     "id": "C0001490",
-     "counterparty": "AL-005",
+     "id": "C0001345",
+     "counterparty": "AL-002",
      "item": "parking",
-     "ts": "2026-02-10",
-     "amount": 166.97,
-     "settled": 0.0,
-     "loss": 166.97
+     "ts": "2026-02-17",
+     "amount": 668.03,
+     "settled": 519.51,
+     "loss": 148.52
     },
     {
-     "id": "C0002327",
-     "counterparty": "AL-005",
-     "item": "passenger_fee",
-     "ts": "2026-04-01",
-     "amount": 1652.59,
+     "id": "C0001374",
+     "counterparty": "AL-002",
+     "item": "parking",
+     "ts": "2026-05-15",
+     "amount": 303.05,
      "settled": 0.0,
-     "loss": 1652.59
+     "loss": 303.05
+    },
+    {
+     "id": "C0001995",
+     "counterparty": "AL-002",
+     "item": "passenger_fee",
+     "ts": "2026-02-20",
+     "amount": 2410.26,
+     "settled": 0.0,
+     "loss": 2410.26
     }
    ]
   }
@@ -1692,53 +1652,70 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-006",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-003",
   "affected_ids": [
-   "C0000539",
-   "C0000590",
-   "C0000598",
-   "C0002476"
+   "C0000229",
+   "C0000247",
+   "C0000253",
+   "C0000273",
+   "C0001408",
+   "C0001417",
+   "C0002108",
+   "C0002148",
+   "C0003250",
+   "C0003289"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 7228.5,
+  "n_affected": 10,
+  "estimated_loss_usd": 9084.6,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000539",
-     "counterparty": "AL-006",
+     "id": "C0000229",
+     "counterparty": "AL-003",
      "item": "landing",
-     "ts": "2026-03-05",
-     "amount": 569.05,
-     "settled": 206.51,
-     "loss": 362.54
+     "ts": "2026-03-26",
+     "amount": 1329.35,
+     "settled": 1087.88,
+     "loss": 241.47
     },
     {
-     "id": "C0000590",
-     "counterparty": "AL-006",
+     "id": "C0000247",
+     "counterparty": "AL-003",
      "item": "landing",
-     "ts": "2026-06-02",
-     "amount": 1273.98,
-     "settled": 570.13,
-     "loss": 703.85
-    },
-    {
-     "id": "C0000598",
-     "counterparty": "AL-006",
-     "item": "landing",
-     "ts": "2026-06-10",
-     "amount": 1143.02,
+     "ts": "2026-04-29",
+     "amount": 2045.22,
      "settled": 0.0,
-     "loss": 1143.02
+     "loss": 2045.22
     },
     {
-     "id": "C0002476",
-     "counterparty": "AL-006",
-     "item": "passenger_fee",
-     "ts": "2026-05-20",
-     "amount": 5019.09,
+     "id": "C0000253",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-05-14",
+     "amount": 1325.6,
+     "settled": 1181.05,
+     "loss": 144.55
+    },
+    {
+     "id": "C0000273",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-06-11",
+     "amount": 2578.29,
      "settled": 0.0,
-     "loss": 5019.09
+     "loss": 2578.29
+    },
+    {
+     "id": "C0001408",
+     "counterparty": "AL-003",
+     "item": "parking",
+     "ts": "2026-04-19",
+     "amount": 368.35,
+     "settled": 291.59,
+     "loss": 76.76
     }
    ]
   }
@@ -1749,67 +1726,74 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-007",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-004",
   "affected_ids": [
-   "C0000681",
-   "C0000688",
-   "C0001599",
-   "C0001612",
-   "C0001630",
-   "C0002575",
-   "C0002584",
-   "C0002587",
-   "C0003509"
+   "C0000331",
+   "C0000348",
+   "C0000355",
+   "C0000356",
+   "C0000378",
+   "C0000379",
+   "C0000385",
+   "C0001466",
+   "C0001471",
+   "C0002198",
+   "C0002201",
+   "C0002205",
+   "C0002266",
+   "C0003327"
   ],
-  "n_affected": 9,
-  "estimated_loss_usd": 7653.28,
+  "n_affected": 14,
+  "estimated_loss_usd": 17021.45,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000681",
-     "counterparty": "AL-007",
+     "id": "C0000331",
+     "counterparty": "AL-004",
      "item": "landing",
-     "ts": "2026-05-11",
-     "amount": 1847.59,
-     "settled": 0.0,
-     "loss": 1847.59
+     "ts": "2026-03-20",
+     "amount": 272.99,
+     "settled": 226.95,
+     "loss": 46.04
     },
     {
-     "id": "C0000688",
-     "counterparty": "AL-007",
+     "id": "C0000348",
+     "counterparty": "AL-004",
      "item": "landing",
-     "ts": "2026-05-24",
-     "amount": 2075.78,
+     "ts": "2026-04-13",
+     "amount": 321.51,
      "settled": 0.0,
-     "loss": 2075.78
+     "loss": 321.51
     },
     {
-     "id": "C0001599",
-     "counterparty": "AL-007",
-     "item": "parking",
-     "ts": "2026-02-07",
-     "amount": 228.36,
-     "settled": 0.0,
-     "loss": 228.36
+     "id": "C0000355",
+     "counterparty": "AL-004",
+     "item": "landing",
+     "ts": "2026-04-27",
+     "amount": 2505.85,
+     "settled": 2439.72,
+     "loss": 66.13
     },
     {
-     "id": "C0001612",
-     "counterparty": "AL-007",
-     "item": "parking",
-     "ts": "2026-04-08",
-     "amount": 22.84,
-     "settled": 8.63,
-     "loss": 14.21
+     "id": "C0000356",
+     "counterparty": "AL-004",
+     "item": "landing",
+     "ts": "2026-04-27",
+     "amount": 1758.83,
+     "settled": 1302.52,
+     "loss": 456.31
     },
     {
-     "id": "C0001630",
-     "counterparty": "AL-007",
-     "item": "parking",
-     "ts": "2026-06-04",
-     "amount": 159.85,
+     "id": "C0000378",
+     "counterparty": "AL-004",
+     "item": "landing",
+     "ts": "2026-05-27",
+     "amount": 1768.28,
      "settled": 0.0,
-     "loss": 159.85
+     "loss": 1768.28
     }
    ]
   }
@@ -1820,53 +1804,72 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-008",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-005",
   "affected_ids": [
-   "C0000735",
-   "C0001655",
-   "C0002660",
-   "C0003558"
+   "C0000434",
+   "C0000448",
+   "C0000476",
+   "C0001497",
+   "C0001513",
+   "C0002303",
+   "C0002324",
+   "C0002337",
+   "C0002343",
+   "C0002351",
+   "C0003369",
+   "C0003415"
   ],
-  "n_affected": 4,
-  "estimated_loss_usd": 4000.92,
+  "n_affected": 12,
+  "estimated_loss_usd": 15223.71,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000735",
-     "counterparty": "AL-008",
+     "id": "C0000434",
+     "counterparty": "AL-005",
      "item": "landing",
-     "ts": "2026-02-12",
-     "amount": 1246.04,
+     "ts": "2026-03-05",
+     "amount": 2168.55,
      "settled": 0.0,
-     "loss": 1246.04
+     "loss": 2168.55
     },
     {
-     "id": "C0001655",
-     "counterparty": "AL-008",
+     "id": "C0000448",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-04-09",
+     "amount": 2507.1,
+     "settled": 0.0,
+     "loss": 2507.1
+    },
+    {
+     "id": "C0000476",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-05-23",
+     "amount": 2342.4,
+     "settled": 0.0,
+     "loss": 2342.4
+    },
+    {
+     "id": "C0001497",
+     "counterparty": "AL-005",
      "item": "parking",
-     "ts": "2026-04-04",
-     "amount": 235.79,
-     "settled": 0.0,
-     "loss": 235.79
+     "ts": "2026-02-26",
+     "amount": 232.19,
+     "settled": 52.5,
+     "loss": 179.69
     },
     {
-     "id": "C0002660",
-     "counterparty": "AL-008",
-     "item": "passenger_fee",
-     "ts": "2026-04-07",
-     "amount": 1965.46,
-     "settled": 0.0,
-     "loss": 1965.46
-    },
-    {
-     "id": "C0003558",
-     "counterparty": "AL-008",
-     "item": "ground_handling",
-     "ts": "2026-02-14",
-     "amount": 553.63,
-     "settled": 0.0,
-     "loss": 553.63
+     "id": "C0001513",
+     "counterparty": "AL-005",
+     "item": "parking",
+     "ts": "2026-04-10",
+     "amount": 26.59,
+     "settled": 23.36,
+     "loss": 3.23
     }
    ]
   }
@@ -1877,63 +1880,71 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-009",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-006",
   "affected_ids": [
-   "C0000852",
-   "C0000875",
-   "C0001691",
-   "C0002763",
-   "C0003637"
+   "C0000522",
+   "C0000539",
+   "C0000547",
+   "C0000560",
+   "C0002442",
+   "C0002451",
+   "C0002453",
+   "C0002460",
+   "C0002462",
+   "C0003444",
+   "C0003455"
   ],
-  "n_affected": 5,
-  "estimated_loss_usd": 5459.07,
+  "n_affected": 11,
+  "estimated_loss_usd": 4319.55,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000852",
-     "counterparty": "AL-009",
+     "id": "C0000522",
+     "counterparty": "AL-006",
      "item": "landing",
-     "ts": "2026-03-29",
-     "amount": 887.22,
-     "settled": 424.93,
-     "loss": 462.29
+     "ts": "2026-02-10",
+     "amount": 854.44,
+     "settled": 0.0,
+     "loss": 854.44
     },
     {
-     "id": "C0000875",
-     "counterparty": "AL-009",
+     "id": "C0000539",
+     "counterparty": "AL-006",
      "item": "landing",
-     "ts": "2026-05-07",
-     "amount": 2895.12,
-     "settled": 0.0,
-     "loss": 2895.12
+     "ts": "2026-03-05",
+     "amount": 539.33,
+     "settled": 273.65,
+     "loss": 265.68
     },
     {
-     "id": "C0001691",
-     "counterparty": "AL-009",
-     "item": "parking",
-     "ts": "2026-02-25",
-     "amount": 186.87,
-     "settled": 0.0,
-     "loss": 186.87
+     "id": "C0000547",
+     "counterparty": "AL-006",
+     "item": "landing",
+     "ts": "2026-03-20",
+     "amount": 1457.01,
+     "settled": 825.25,
+     "loss": 631.76
     },
     {
-     "id": "C0002763",
-     "counterparty": "AL-009",
+     "id": "C0000560",
+     "counterparty": "AL-006",
+     "item": "landing",
+     "ts": "2026-04-12",
+     "amount": 2358.58,
+     "settled": 2051.89,
+     "loss": 306.69
+    },
+    {
+     "id": "C0002442",
+     "counterparty": "AL-006",
      "item": "passenger_fee",
-     "ts": "2026-03-27",
-     "amount": 1507.0,
-     "settled": 0.0,
-     "loss": 1507.0
-    },
-    {
-     "id": "C0003637",
-     "counterparty": "AL-009",
-     "item": "ground_handling",
-     "ts": "2026-04-18",
-     "amount": 407.79,
-     "settled": 0.0,
-     "loss": 407.79
+     "ts": "2026-03-28",
+     "amount": 369.79,
+     "settled": 350.56,
+     "loss": 19.23
     }
    ]
   }
@@ -1944,66 +1955,65 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-010",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-007",
   "affected_ids": [
-   "C0000968",
-   "C0001001",
-   "C0001751",
-   "C0001764",
-   "C0002833",
-   "C0002861",
-   "C0003716",
-   "C0003728"
+   "C0000636",
+   "C0000638",
+   "C0000682",
+   "C0001630",
+   "C0002550"
   ],
-  "n_affected": 8,
-  "estimated_loss_usd": 4297.72,
+  "n_affected": 5,
+  "estimated_loss_usd": 1529.12,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0000968",
-     "counterparty": "AL-010",
+     "id": "C0000636",
+     "counterparty": "AL-007",
      "item": "landing",
-     "ts": "2026-03-21",
-     "amount": 1339.82,
-     "settled": 0.0,
-     "loss": 1339.82
+     "ts": "2026-03-14",
+     "amount": 1903.12,
+     "settled": 1713.66,
+     "loss": 189.46
     },
     {
-     "id": "C0001001",
-     "counterparty": "AL-010",
+     "id": "C0000638",
+     "counterparty": "AL-007",
      "item": "landing",
-     "ts": "2026-04-26",
-     "amount": 928.74,
+     "ts": "2026-03-13",
+     "amount": 991.73,
      "settled": 0.0,
-     "loss": 928.74
+     "loss": 991.73
     },
     {
-     "id": "C0001751",
-     "counterparty": "AL-010",
+     "id": "C0000682",
+     "counterparty": "AL-007",
+     "item": "landing",
+     "ts": "2026-05-18",
+     "amount": 220.07,
+     "settled": 175.01,
+     "loss": 45.06
+    },
+    {
+     "id": "C0001630",
+     "counterparty": "AL-007",
      "item": "parking",
-     "ts": "2026-03-31",
-     "amount": 197.7,
-     "settled": 127.48,
-     "loss": 70.22
+     "ts": "2026-06-04",
+     "amount": 274.99,
+     "settled": 0.0,
+     "loss": 274.99
     },
     {
-     "id": "C0001764",
-     "counterparty": "AL-010",
-     "item": "parking",
-     "ts": "2026-05-01",
-     "amount": 197.7,
-     "settled": 141.04,
-     "loss": 56.66
-    },
-    {
-     "id": "C0002833",
-     "counterparty": "AL-010",
+     "id": "C0002550",
+     "counterparty": "AL-007",
      "item": "passenger_fee",
-     "ts": "2026-02-27",
-     "amount": 973.8,
-     "settled": 0.0,
-     "loss": 973.8
+     "ts": "2026-03-29",
+     "amount": 442.84,
+     "settled": 414.96,
+     "loss": 27.88
     }
    ]
   }
@@ -2014,65 +2024,66 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-011",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-008",
   "affected_ids": [
-   "C0001050",
-   "C0001078",
-   "C0001813",
-   "C0001817",
-   "C0002981",
-   "C0003772",
-   "C0003801"
+   "C0000760",
+   "C0000762",
+   "C0000772",
+   "C0002648",
+   "C0002649",
+   "C0003567"
   ],
-  "n_affected": 7,
-  "estimated_loss_usd": 3517.8,
+  "n_affected": 6,
+  "estimated_loss_usd": 3075.14,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001050",
-     "counterparty": "AL-011",
-     "item": "landing",
-     "ts": "2026-02-07",
-     "amount": 752.39,
-     "settled": 0.0,
-     "loss": 752.39
-    },
-    {
-     "id": "C0001078",
-     "counterparty": "AL-011",
+     "id": "C0000760",
+     "counterparty": "AL-008",
      "item": "landing",
      "ts": "2026-03-30",
-     "amount": 676.39,
-     "settled": 531.27,
-     "loss": 145.12
-    },
-    {
-     "id": "C0001813",
-     "counterparty": "AL-011",
-     "item": "parking",
-     "ts": "2026-04-09",
-     "amount": 592.82,
+     "amount": 1444.75,
      "settled": 0.0,
-     "loss": 592.82
+     "loss": 1444.75
     },
     {
-     "id": "C0001817",
-     "counterparty": "AL-011",
-     "item": "parking",
-     "ts": "2026-05-04",
-     "amount": 59.55,
-     "settled": 0.0,
-     "loss": 59.55
+     "id": "C0000762",
+     "counterparty": "AL-008",
+     "item": "landing",
+     "ts": "2026-04-04",
+     "amount": 409.04,
+     "settled": 393.19,
+     "loss": 15.85
     },
     {
-     "id": "C0002981",
-     "counterparty": "AL-011",
+     "id": "C0000772",
+     "counterparty": "AL-008",
+     "item": "landing",
+     "ts": "2026-04-25",
+     "amount": 1389.88,
+     "settled": 1089.26,
+     "loss": 300.62
+    },
+    {
+     "id": "C0002648",
+     "counterparty": "AL-008",
      "item": "passenger_fee",
-     "ts": "2026-06-08",
-     "amount": 2457.25,
-     "settled": 2096.17,
-     "loss": 361.08
+     "ts": "2026-03-07",
+     "amount": 708.81,
+     "settled": 0.0,
+     "loss": 708.81
+    },
+    {
+     "id": "C0002649",
+     "counterparty": "AL-008",
+     "item": "passenger_fee",
+     "ts": "2026-03-12",
+     "amount": 2083.36,
+     "settled": 1666.17,
+     "loss": 417.19
     }
    ]
   }
@@ -2083,68 +2094,286 @@
   "rule_id": "AIR-04",
   "rule": "Airline charges not collected",
   "leak_type": "AIR-04",
-  "counterparty": "AL-012",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-009",
   "affected_ids": [
-   "C0001169",
-   "C0001173",
-   "C0001179",
-   "C0001226",
-   "C0001233",
-   "C0001238",
-   "C0001866",
-   "C0003071",
-   "C0003849",
-   "C0003862"
+   "C0000847",
+   "C0000895",
+   "C0001697",
+   "C0002749",
+   "C0003621"
   ],
-  "n_affected": 10,
-  "estimated_loss_usd": 10714.66,
+  "n_affected": 5,
+  "estimated_loss_usd": 1289.74,
   "evidence": {
-   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND c.status = 'billed'\n  AND c.due_ts <= (SELECT max(ts) FROM events) - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
    "sample_rows": [
     {
-     "id": "C0001169",
-     "counterparty": "AL-012",
+     "id": "C0000847",
+     "counterparty": "AL-009",
      "item": "landing",
-     "ts": "2026-03-02",
-     "amount": 512.72,
-     "settled": 0.0,
-     "loss": 512.72
+     "ts": "2026-03-22",
+     "amount": 645.05,
+     "settled": 604.33,
+     "loss": 40.72
     },
     {
-     "id": "C0001173",
-     "counterparty": "AL-012",
+     "id": "C0000895",
+     "counterparty": "AL-009",
      "item": "landing",
-     "ts": "2026-03-10",
-     "amount": 1367.26,
-     "settled": 774.42,
-     "loss": 592.84
+     "ts": "2026-06-04",
+     "amount": 1365.33,
+     "settled": 1288.03,
+     "loss": 77.3
     },
     {
-     "id": "C0001179",
-     "counterparty": "AL-012",
-     "item": "landing",
-     "ts": "2026-03-10",
-     "amount": 1180.82,
-     "settled": 0.0,
-     "loss": 1180.82
+     "id": "C0001697",
+     "counterparty": "AL-009",
+     "item": "parking",
+     "ts": "2026-04-02",
+     "amount": 734.94,
+     "settled": 569.04,
+     "loss": 165.9
     },
     {
-     "id": "C0001226",
-     "counterparty": "AL-012",
-     "item": "landing",
-     "ts": "2026-05-06",
-     "amount": 1421.64,
-     "settled": 0.0,
-     "loss": 1421.64
+     "id": "C0002749",
+     "counterparty": "AL-009",
+     "item": "passenger_fee",
+     "ts": "2026-02-22",
+     "amount": 756.95,
+     "settled": 666.71,
+     "loss": 90.24
     },
     {
-     "id": "C0001233",
+     "id": "C0003621",
+     "counterparty": "AL-009",
+     "item": "ground_handling",
+     "ts": "2026-03-23",
+     "amount": 915.58,
+     "settled": 0.0,
+     "loss": 915.58
+    }
+   ]
+  }
+ },
+ {
+  "id": "AIR-AIR-04-0043",
+  "pack": "airports",
+  "rule_id": "AIR-04",
+  "rule": "Airline charges not collected",
+  "leak_type": "AIR-04",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-010",
+  "affected_ids": [
+   "C0000943",
+   "C0000951",
+   "C0000962",
+   "C0000989",
+   "C0000990",
+   "C0000996",
+   "C0001734",
+   "C0001738",
+   "C0001770",
+   "C0002863",
+   "C0002872",
+   "C0002882",
+   "C0003700"
+  ],
+  "n_affected": 13,
+  "estimated_loss_usd": 12196.44,
+  "evidence": {
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0000943",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-02-02",
+     "amount": 2012.21,
+     "settled": 1362.46,
+     "loss": 649.75
+    },
+    {
+     "id": "C0000951",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-02-22",
+     "amount": 1084.53,
+     "settled": 0.0,
+     "loss": 1084.53
+    },
+    {
+     "id": "C0000962",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-03-11",
+     "amount": 1179.88,
+     "settled": 0.0,
+     "loss": 1179.88
+    },
+    {
+     "id": "C0000989",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-04-07",
+     "amount": 1637.02,
+     "settled": 1465.91,
+     "loss": 171.11
+    },
+    {
+     "id": "C0000990",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-04-16",
+     "amount": 3182.09,
+     "settled": 0.0,
+     "loss": 3182.09
+    }
+   ]
+  }
+ },
+ {
+  "id": "AIR-AIR-04-0044",
+  "pack": "airports",
+  "rule_id": "AIR-04",
+  "rule": "Airline charges not collected",
+  "leak_type": "AIR-04",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-011",
+  "affected_ids": [
+   "C0001082",
+   "C0001089",
+   "C0001096",
+   "C0001126",
+   "C0001798",
+   "C0002922",
+   "C0002932",
+   "C0003783"
+  ],
+  "n_affected": 8,
+  "estimated_loss_usd": 8985.8,
+  "evidence": {
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001082",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-04-03",
+     "amount": 1516.31,
+     "settled": 0.0,
+     "loss": 1516.31
+    },
+    {
+     "id": "C0001089",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-04-16",
+     "amount": 1283.24,
+     "settled": 0.0,
+     "loss": 1283.24
+    },
+    {
+     "id": "C0001096",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-04-18",
+     "amount": 1952.51,
+     "settled": 0.0,
+     "loss": 1952.51
+    },
+    {
+     "id": "C0001126",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-06-11",
+     "amount": 1300.48,
+     "settled": 1100.88,
+     "loss": 199.6
+    },
+    {
+     "id": "C0001798",
+     "counterparty": "AL-011",
+     "item": "parking",
+     "ts": "2026-02-21",
+     "amount": 423.43,
+     "settled": 0.0,
+     "loss": 423.43
+    }
+   ]
+  }
+ },
+ {
+  "id": "AIR-AIR-04-0045",
+  "pack": "airports",
+  "rule_id": "AIR-04",
+  "rule": "Airline charges not collected",
+  "leak_type": "AIR-04",
+  "kind": "uncollected",
+  "category": "recoverable",
+  "counterparty": "AL-012",
+  "affected_ids": [
+   "C0001174",
+   "C0001252",
+   "C0001842",
+   "C0003026",
+   "C0003035",
+   "C0003050",
+   "C0003842",
+   "C0003872"
+  ],
+  "n_affected": 8,
+  "estimated_loss_usd": 6716.28,
+  "evidence": {
+   "sql": "WITH paid AS (SELECT charge_id, sum(amount) AS settled FROM settlements GROUP BY charge_id)\nSELECT c.charge_id AS id, c.counterparty, c.item, c.due_ts AS ts, c.amount, coalesce(p.settled, 0) AS settled,\n       c.amount - coalesce(p.settled, 0) AS loss\nFROM charges c LEFT JOIN paid p ON p.charge_id = c.charge_id\nWHERE c.item IN ('landing', 'parking', 'passenger_fee', 'ground_handling') AND lower(c.status) = 'billed'\n  AND c.due_ts <= DATE '2026-06-29' - INTERVAL 15 DAY\n  AND c.amount - coalesce(p.settled, 0) > 0.01 * c.amount\nORDER BY c.counterparty, c.charge_id",
+   "sample_rows": [
+    {
+     "id": "C0001174",
      "counterparty": "AL-012",
      "item": "landing",
-     "ts": "2026-05-12",
-     "amount": 2128.57,
+     "ts": "2026-03-04",
+     "amount": 4429.63,
+     "settled": 3430.81,
+     "loss": 998.82
+    },
+    {
+     "id": "C0001252",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-06-09",
+     "amount": 1104.44,
+     "settled": 528.96,
+     "loss": 575.48
+    },
+    {
+     "id": "C0001842",
+     "counterparty": "AL-012",
+     "item": "parking",
+     "ts": "2026-02-21",
+     "amount": 447.01,
      "settled": 0.0,
-     "loss": 2128.57
+     "loss": 447.01
+    },
+    {
+     "id": "C0003026",
+     "counterparty": "AL-012",
+     "item": "passenger_fee",
+     "ts": "2026-03-05",
+     "amount": 2027.91,
+     "settled": 0.0,
+     "loss": 2027.91
+    },
+    {
+     "id": "C0003035",
+     "counterparty": "AL-012",
+     "item": "passenger_fee",
+     "ts": "2026-03-20",
+     "amount": 1145.07,
+     "settled": 415.55,
+     "loss": 729.52
     }
    ]
   }

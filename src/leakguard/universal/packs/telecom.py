@@ -7,15 +7,19 @@ RULES_INFO describes the six richer detectors of the full pipeline (SIM-box scor
 run offline from the repo on the telecom schema and are NOT part of the live API."""
 from ..core import Rule
 NAME = "telecom"
-TITLE = "Telecom & mobile money"
+TITLE = "Telecom billing"
 SUMMARY = ("Unbilled usage, mis-rated usage, credits without approval and unpaid interconnect invoices (live engine). "
            "SIM-box, prepaid, agent float and commission detectors run in the offline full pipeline.")
 MAPPING = {
-    "agreements": "Tariff plans, interconnect rates, agent commission schedule",
-    "events": "CDRs from the switch, mobile-money transactions",
-    "charges": "Billing records, prepaid deductions, commission payouts",
-    "settlements": "Agent float top-ups / reconciliation ledger",
+    "agreements": "Subscriber tariff plans; interconnect termination rates agreed with other carriers",
+    "events": "CDRs from the switch (subscriber usage); interconnect termination volumes per carrier",
+    "charges": "Billing records to subscribers; termination invoices to other carriers",
+    "settlements": "Payments received (mainly from other carriers for interconnect)",
 }
+MOBILE_MONEY_NOTE = ("Agent float vs bank ledger mismatches and agent commission abuse are mobile-money checks. They compare "
+                     "agent float top-ups with bank deposits and look for structuring and circular transfers between wallets, "
+                     "which do not map onto the four-table billing chain without hacks. They stay in the offline full pipeline "
+                     "(/packs/telecom-full) and are not part of this live pack.")
 RULES_INFO = [
     {"id": "unbilled_usage", "name": "Unbilled usage", "kind": "unbilled", "logic": "Switch CDR with no billing record after grace (incl. duplicates/partials)."},
     {"id": "interconnect_bypass", "name": "Interconnect bypass (SIM box)", "kind": "pattern score", "logic": "Score on high outbound/low inbound, many distinct callees, fixed cell, short calls."},
@@ -35,13 +39,16 @@ RULES = [
     Rule("TEL-04", "Interconnect / wholesale not collected", "uncollected", ["interconnect_termination"],
          {"grace_days": 15, "tolerance_pct": 0.01}, "Termination invoices to other carriers past due and unpaid or short-paid."),
 ]
+AS_OF = "2026-04-30"   # fixed review date for the SYNTHETIC sample (= last day of the generated period)
+
 SPEC = {
     "name": NAME, "seed": 4404, "days": 120, "counterparties": 25, "cp_prefix": "SUB-",
     "items": {
         "voice_min": {"basis": "per_unit", "rate": (0.02, 0.08), "per_day": 0.6, "qty": (1, 60), "value": (0, 0), "bill_delay": (0, 3), "waivable": True},
         "data_mb": {"basis": "per_unit", "rate": (0.005, 0.02), "per_day": 0.4, "qty": (50, 3000), "value": (0, 0), "bill_delay": (0, 3), "waivable": True},
         "sms": {"basis": "per_unit", "rate": (0.01, 0.04), "per_day": 0.3, "qty": (1, 20), "value": (0, 0), "bill_delay": (0, 3), "waivable": True},
-        "interconnect_termination": {"basis": "per_unit", "rate": (0.01, 0.05), "per_day": 0.1, "qty": (5000, 60000), "value": (0, 0), "bill_delay": (1, 10)},
+        "interconnect_termination": {"cp_prefix": "CARRIER-", "counterparties": 8,
+                                     "basis": "per_unit", "rate": (0.01, 0.05), "per_day": 0.1, "qty": (5000, 60000), "value": (0, 0), "bill_delay": (1, 10)},
     },
     "noise": {"exempt_no_charge": 0.005, "off_book_discount": 0.005, "small_discount": 0.03, "approved_waiver": 0.01, "bank_fee_short": 0.05},
     "leak_rates": {"TEL-01": 0.02, "TEL-02": 0.02, "TEL-03": 0.01, "TEL-04": 0.05},

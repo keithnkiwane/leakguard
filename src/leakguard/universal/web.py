@@ -103,6 +103,13 @@ def handle(method, url, headers, body=b"", base=""):
     return st, ct, data, extra
 
 
+OPTS = ("as_of", "tolerance_pct", "minutes_per_record")
+
+
+def _opts(src):
+    return {k: src.get(k) for k in OPTS if src.get(k) not in (None, "")}
+
+
 def _route(method, path, query, headers, body, base, want_html):
     try:
         if method == "OPTIONS":
@@ -118,7 +125,7 @@ def _route(method, path, query, headers, body, base, want_html):
             if method == "GET":
                 if not query.get("pack"):
                     return _json(200, usage(base))
-                res = analyze(query["pack"], sample=_truthy(query.get("sample", "0")))
+                res = analyze(query["pack"], sample=_truthy(query.get("sample", "0")), **_opts(query))
                 return _page(res) if want_html else _json(200, res)
             if method == "POST":
                 if len(body) > MAX_BYTES + 100_000:
@@ -127,7 +134,7 @@ def _route(method, path, query, headers, body, base, want_html):
                 want_html = want_html or fields.get("format") == "html"
                 pack = fields.get("pack") or query.get("pack")
                 sample = _truthy(fields.get("sample", query.get("sample", "0"))) and not files
-                res = analyze(pack, files=files, sample=sample)
+                res = analyze(pack, files=files, sample=sample, **_opts({**query, **{k: v for k, v in fields.items() if k in OPTS}}))
                 return _page(res) if want_html else _json(200, res)
             return _json(405, {"error": "method not allowed"})
         return _json(404, {"error": "not found", **usage(base)})
@@ -169,17 +176,21 @@ def render(res):
     warn = "".join(f"<li>{e(w)}</li>" for w in res["warnings"])
     by_rule = "".join(f"<tr><td><code>{e(r['rule_id'])}</code></td><td>{e(r['name'])}</td><td><code>{e(r['kind'])}</code></td>"
                       f"<td>{r['findings']}</td><td>{r['records']}</td><td>{_usd(r['estimated_loss_usd'])}</td>"
-                      + (f"<td>{_pct(res['evaluation'][r['rule_id']]['precision'])}</td><td>{_pct(res['evaluation'][r['rule_id']]['recall'])}</td>"
-                         f"<td>{_pct(res['evaluation'][r['rule_id']]['caught_loss_pct'])}</td>" if "evaluation" in res else "") + "</tr>"
+                      + ((lambda m: f"<td>{_pct(m['precision'])}</td><td>{_pct(m['recall'])}</td><td>{_pct(m['recall_wilson95'][0])} - {_pct(m['recall_wilson95'][1])}</td>"
+                                     f"<td>{m['incidents']}</td><td>{_pct(m['caught_loss_pct'])}</td>")(res['evaluation'][r['rule_id']])
+                         if "evaluation" in res else "")
+                      + f"<td><code>{e(json.dumps(r.get('thresholds', {})))}</code></td>" + "</tr>"
                       for r in res["by_rule"])
-    ev_head = "<th>Precision</th><th>Recall</th><th>Caught (vs ground truth)</th>" if "evaluation" in res else ""
+    ev_head = "<th>Precision</th><th>Recall</th><th>Recall 95% CI (Wilson)</th><th>Incidents</th><th>Caught (vs ground truth)</th>" if "evaluation" in res else ""
     rows = "".join(f"<tr><td>{e(f['id'])}</td><td>{e(f['rule'])}</td><td>{e(str(f['counterparty']))}</td><td>{f['n_affected']}</td>"
                    f"<td>{_usd(f['estimated_loss_usd'])}</td><td>{e(', '.join(map(str, f['affected_ids'][:8])))}{' ...' if f['n_affected'] > 8 else ''}</td></tr>"
                    for f in res["findings"][:100])
     return f"""<h1>{e(res['title'])}: {res['total_findings']} findings, {_usd(res['total_estimated_loss_usd'])} estimated leakage</h1>{notice}
-<p>Mode: {e(res['mode'])}. Rows loaded: {e(', '.join(f'{k} {v:,}' for k, v in res['rows'].items()))}. Deterministic: same input, same output.</p>
+<p>Review date (as_of): <strong>{e(res['as_of'])}</strong> ({e(res['as_of_source'])}). Mode: {e(res['mode'])}. Rows loaded: {e(', '.join(f'{k} {v:,}' for k, v in res['rows'].items()))}. Deterministic: same input, same output.</p>
 {f'<h2>Data warnings</h2><ul>{warn}</ul>' if warn else ''}
-<h2>By rule</h2><table><thead><tr><th>Rule</th><th>Name</th><th>Kind</th><th>Findings</th><th>Records</th><th>Estimated loss</th>{ev_head}</tr></thead><tbody>{by_rule}</tbody></table>
+<p>Totals above count recoverable leakage only. <strong>Overbilling risk</strong> (charged above the agreed rate, not recoverable): {res['overbilling_risk']['findings']} findings, {_usd(res['overbilling_risk']['amount_usd'])}.
+<strong>Disputed</strong> charges excluded from 'uncollected': {res['disputed']['count']}, {_usd(res['disputed']['open_amount_usd'])} open.</p>
+<h2>By rule</h2><table><thead><tr><th>Rule</th><th>Name</th><th>Kind</th><th>Findings</th><th>Records</th><th>Estimated loss</th>{ev_head}<th>Thresholds</th></tr></thead><tbody>{by_rule}</tbody></table>
 <h2>Findings (largest first{', first 100' if res['total_findings'] > 100 else ''})</h2>
 <table><thead><tr><th>Finding</th><th>Rule</th><th>Counterparty</th><th>Records</th><th>Estimated loss</th><th>Affected ids</th></tr></thead><tbody>{rows}</tbody></table>
 <p>Same result as JSON: POST the same request without format=html, or <a href="/api/analyze?pack={e(res['pack'])}&amp;sample=1">GET the sample as JSON</a>. <a href="/analyze">Run another analysis</a>.</p>"""

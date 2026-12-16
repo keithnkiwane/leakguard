@@ -22,6 +22,8 @@ RULES = [
     Rule("BNK-05", "Dormant-account fees not charged", "unbilled", ["dormancy_fee"], {"grace_days": 5},
          "Account was dormant for the month but the dormancy fee was never posted."),
 ]
+AS_OF = "2026-06-29"   # fixed review date for the SYNTHETIC sample
+
 SPEC = {
     "name": NAME, "seed": 4101, "days": 180, "counterparties": 40, "cp_prefix": "ACC-",
     "items": {

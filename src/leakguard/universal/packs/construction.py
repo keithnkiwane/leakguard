@@ -22,6 +22,8 @@ RULES = [
     Rule("CON-05", "Progress billing lag", "billing_lag", ["progress_milestone"], {"max_days": 30, "annual_cost_of_capital": 0.12},
          "Milestone completed but claimed more than 30 days later: cash tied up; loss = financing cost at an ASSUMED 12%/yr."),
 ]
+AS_OF = "2026-08-28"   # fixed review date for the SYNTHETIC sample
+
 SPEC = {
     "name": NAME, "seed": 4303, "days": 240, "counterparties": 15, "cp_prefix": "PRJ-",
     "items": {
