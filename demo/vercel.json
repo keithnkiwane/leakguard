@@ -4,6 +4,10 @@
     {
       "source": "/api/schema/:pack",
       "destination": "/api/schema?pack=:pack"
+    },
+    {
+      "source": "/data/packs/:pack/:file",
+      "destination": "/leakguard/universal/samples/:pack/:file"
     }
   ],
   "functions": {

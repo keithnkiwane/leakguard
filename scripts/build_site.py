@@ -182,7 +182,6 @@ def main():
         for k, df in res["tables"].items():
             df.to_csv(sd / f"{k}.csv", index=False)
         res["ground_truth"].to_csv(sd / "ground_truth.csv", index=False)
-        shutil.copytree(sd, OUT / "data/packs" / name)
         td = OUT / "templates" / name
         td.mkdir(parents=True)
         for t in TABLES:
@@ -201,7 +200,8 @@ def main():
     (OUT / "requirements.txt").write_text("duckdb==2.0.1\n")
     (OUT / "vercel.json").write_text(json.dumps({
         "cleanUrls": True,
-        "rewrites": [{"source": "/api/schema/:pack", "destination": "/api/schema?pack=:pack"}],
+        "rewrites": [{"source": "/api/schema/:pack", "destination": "/api/schema?pack=:pack"},
+                     {"source": "/data/packs/:pack/:file", "destination": "/leakguard/universal/samples/:pack/:file"}],
         "functions": {"api/*.py": {"includeFiles": "leakguard/**", "maxDuration": 30, "memory": 1024}},
     }, indent=2) + "\n")
 
