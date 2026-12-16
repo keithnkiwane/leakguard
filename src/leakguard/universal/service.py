@@ -1,7 +1,8 @@
 """Live analysis service used by the HTTP API (stdlib + duckdb only, no pandas).
 
 Uploaded files are written to a private temporary directory for the duration of one request, loaded into an
-in-memory DuckDB, and deleted before the response is returned. Nothing is stored or logged."""
+in-memory DuckDB, and deleted before the response is returned.
+File contents are processed in memory and not stored by the application. The hosting platform keeps standard request logs."""
 import csv
 import io
 import shutil

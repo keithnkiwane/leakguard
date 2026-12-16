@@ -3450,9 +3450,9 @@
     "provider": "mock",
     "model": "mock-template-v1",
     "created_ts": "2026-12-15T14:52:30+00:00",
-    "decided_by": "Demo Reviewer",
+    "decided_by": "Sample approvals (reviewer)",
     "decided_ts": "2026-12-15T14:58:44+00:00",
-    "decision_note": "demo decision on SYNTHETIC data"
+    "decision_note": "sample approval on SYNTHETIC data"
    }
   },
   "F-M-1100": {

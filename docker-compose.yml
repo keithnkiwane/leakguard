@@ -1,4 +1,4 @@
-# LeakGuard demo stack (SYNTHETIC data, Mano Telecom is fictional).
+# LeakGuard local stack (SYNTHETIC data, Mano Telecom is fictional).
 #   docker compose up --build
 # builds the image, generates the default dataset, runs detection and drafts tickets (service "pipeline"),
 # then starts the API (:8000, docs at /docs) and the dashboard (:8501).

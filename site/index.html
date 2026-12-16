@@ -10,7 +10,7 @@
 It works for any industry: every pack maps its data onto one ledger chain and reuses the same deterministic rules.
 <strong>It runs live</strong>: pick a pack, run its synthetic sample or upload your own CSVs, and get findings as HTML or JSON.</p>
 <p><strong>agreements</strong> (what should be charged) &rarr; <strong>events</strong> (what happened) &rarr; <strong>charges</strong> (what was billed) &rarr; <strong>settlements</strong> (what was collected)</p>
-<p>Detection and every number are deterministic SQL (DuckDB). Same input, same output. No LLM decides anything in the live engine. Uploaded files are processed in memory for one request and deleted immediately. Nothing is stored or logged.</p>
+<p>Detection and every number are deterministic SQL (DuckDB). Same input, same output. No LLM decides anything in the live engine. File contents are processed in memory and not stored by the application. The hosting platform keeps standard request logs.</p>
 <h2>Use it</h2><ul>
 <li><a href="/analyze">Analyze page</a>: choose a pack, upload CSVs or run the sample (plain HTML form, works without JavaScript).</li>
 <li><a href="/docs/api">JSON API</a>: <code>GET /api/packs</code>, <code>GET /api/schema/&lt;pack&gt;</code>, <code>GET|POST /api/analyze</code>.</li>

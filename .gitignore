@@ -10,4 +10,4 @@ data/*
 data/sample/*.duckdb
 .vercel/
 # vendored copy of src/leakguard/universal for the Vercel functions (built by scripts/build_site.py)
-demo/leakguard/
+site/leakguard/

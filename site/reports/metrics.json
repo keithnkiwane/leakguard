@@ -322,8 +322,8 @@
    "commission_abuse": 770.06,
    "prepaid_mismatch": 259.91
   },
-  "recovered_to_date_usd": 188.82,
-  "recovered_note": "includes demo approvals made by 'Demo Reviewer' on synthetic tickets",
+  "sample_approvals_usd": 188.82,
+  "sample_approvals_note": "SYNTHETIC sample data: estimated recovery of tickets approved in sample approvals on synthetic tickets",
   "caught_loss_pct": {
    "default": {
     "leakguard": 0.9997,

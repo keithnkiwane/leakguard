@@ -32,5 +32,5 @@ Environment: LEAKGUARD_DB (default data/leakguard.duckdb), LEAKGUARD_STATE (data
 ## Screenshots
 
 docs/screenshots/: 01 overview, 02 findings table, 03 evidence and ticket, 04 evaluation (holdout), 05 FastAPI /docs.
-The recovered-to-date figure in the screenshots includes 3 approvals and 1 rejection by "Demo Reviewer" on SYNTHETIC tickets,
+The sample-approvals figure in the screenshots includes 3 approvals and 1 rejection in sample approvals on SYNTHETIC sample data,
 made only to populate the page.

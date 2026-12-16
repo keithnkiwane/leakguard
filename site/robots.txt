@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leakguard.bykeith.com/sitemap.xml

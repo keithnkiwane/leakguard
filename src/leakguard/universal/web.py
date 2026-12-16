@@ -1,4 +1,4 @@
-"""HTTP layer for the live API (stdlib only). Used by the Vercel functions in demo/api/*.py, by the local dev
+"""HTTP layer for the live API (stdlib only). Used by the Vercel functions in site/api/*.py, by the local dev
 server (scripts/serve_live.py) and by the tests. Routes:
 
   GET  /api/packs                       list packs
@@ -16,11 +16,22 @@ from urllib.parse import parse_qs, urlsplit
 from .service import MAX_BYTES, AnalyzeError, analyze, packs_list, schema
 
 e = html.escape
-NOT_STORED = "Uploaded files are processed in memory for this request only and deleted immediately. Nothing is stored or logged."
+from . import ratelimit  # noqa: E402
+
+NOT_STORED = "File contents are processed in memory and not stored by the application. The hosting platform keeps standard request logs."
+RL_WINDOW, RL_PUBLIC, RL_KEYED = ratelimit.WINDOW, ratelimit.LIMIT_PUBLIC, ratelimit.LIMIT_KEYED
+RL_NOTE = ("Two layers. (1) Vercel Firewall: a platform rule shared across all instances denies any IP that sends more than "
+           f"{RL_KEYED} requests per {RL_WINDOW} s to /api/*. (2) In the function: {RL_PUBLIC} requests per {RL_WINDOW} s per IP, or "
+           f"{RL_KEYED} with a valid X-API-Key. Layer 2 is best effort: its counters live in the memory of one serverless instance, "
+           "and instances do not share memory, so the effective per-instance limit can be higher, up to the firewall ceiling.")
 
 
 def usage(base):
-    return {"name": "LeakGuard live API", "deterministic": True, "stored": False, "notice": NOT_STORED,
+    return {"name": "LeakGuard live API", "deterministic": True, "stored": False, "privacy": NOT_STORED,
+            "rate_limit": {"per_ip": {"requests": RL_PUBLIC, "window_seconds": RL_WINDOW},
+                           "with_api_key": {"requests": RL_KEYED, "window_seconds": RL_WINDOW, "header": "X-API-Key",
+                                            "note": "optional; only active if the operator sets LEAKGUARD_LIVE_API_KEY"},
+                           "honest_limit": RL_NOTE},
             "endpoints": {"GET /api/packs": f"{base}/api/packs", "GET /api/schema/<pack>": f"{base}/api/schema/banking",
                           "GET /api/analyze?pack=<pack>&sample=1": f"{base}/api/analyze?pack=banking&sample=1",
                           "POST /api/analyze": "multipart/form-data fields: pack, agreements, events, charges, settlements (CSV files), "
@@ -68,12 +79,31 @@ def parse_body(headers, body):
 
 
 def handle(method, url, headers, body=b"", base=""):
-    """Return (status, content_type, bytes). headers: dict with lower-case keys."""
+    """Return (status, content_type, bytes, extra_headers). headers: dict with lower-case keys."""
     headers = {k.lower(): v for k, v in headers.items()}
     parts = urlsplit(url)
     path = parts.path.rstrip("/")
     query = {k: v[-1] for k, v in parse_qs(parts.query).items()}
+    if query.get("lg_path"):                 # set by the deployment rewrites so every /api/* call reaches one function
+        path = query["lg_path"].rstrip("/")
     want_html = query.get("format") == "html"
+    extra = {}
+    if method != "OPTIONS":
+        allowed, limit, remaining, retry, _ = ratelimit.check(headers)
+        extra = {"X-RateLimit-Limit": str(limit), "X-RateLimit-Remaining": str(remaining)}
+        if not allowed:
+            extra["Retry-After"] = str(retry)
+            msg = {"error": "rate limit exceeded", "limit": limit, "window_seconds": RL_WINDOW, "retry_after_seconds": retry,
+                   "honest_limit": RL_NOTE}
+            if want_html:
+                return 429, "text/html; charset=utf-8", shell_html("Rate limit", f"<h1>Rate limit exceeded</h1><p>Try again in {retry} seconds.</p>").encode(), extra
+            st, ct, data = _json(429, msg)
+            return st, ct, data, extra
+    st, ct, data = _route(method, path, query, headers, body, base, want_html)
+    return st, ct, data, extra
+
+
+def _route(method, path, query, headers, body, base, want_html):
     try:
         if method == "OPTIONS":
             return 204, "text/plain", b""

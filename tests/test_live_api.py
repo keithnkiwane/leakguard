@@ -13,7 +13,7 @@ PACKS = ["telecom", "banking", "airports", "construction"]
 
 def call(method, url, body=b"", ctype=None):
     headers = {"Content-Type": ctype} if ctype else {}
-    status, content_type, data = handle(method, url, headers, body, "https://example.test")
+    status, content_type, data, _rl = handle(method, url, headers, body, "https://example.test")
     return status, content_type, data
 
 
@@ -78,7 +78,7 @@ def test_json_sample_and_html_format():
     assert s == 200 and "text/html" in ct and b"findings" in d and b"SYNTHETIC" in d
     body, ctype = multipart({"pack": "banking", "format": "html"}, sample_files("banking", ("agreements", "events", "charges")))
     s, ct, d = call("POST", "/api/analyze", body, ctype)
-    assert s == 200 and "text/html" in ct and b"Nothing is stored" in d
+    assert s == 200 and "text/html" in ct and b"not stored by the application" in d
 
 
 def test_validation_errors():

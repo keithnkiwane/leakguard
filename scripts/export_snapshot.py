@@ -1,6 +1,6 @@
-"""Export real pipeline + eval outputs to demo/data/demo.json for the static read-only demo.
+"""Export real pipeline + eval outputs to site/data/snapshot.json for the static read-only snapshot.
 
-    PYTHONPATH=src:. python scripts/export_demo.py
+    PYTHONPATH=src:. python scripts/export_snapshot.py
 
 Everything comes from the same FastAPI app the dashboard uses (read-only findings DB, agent tickets) and from
 evals/results.json. Nothing is typed in by hand. All data is SYNTHETIC."""
@@ -55,7 +55,7 @@ def main() -> None:
         "details": {d["finding"]["id"]: d for d in representatives(client)},
         "evals": evals,
     }
-    path = ROOT / "demo/data/demo.json"
+    path = ROOT / "site/data/snapshot.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, separators=(",", ":"), default=str))
     print(f"wrote {path.relative_to(ROOT)}: {len(out['top_findings'])} top findings, {len(out['details'])} detail findings, "

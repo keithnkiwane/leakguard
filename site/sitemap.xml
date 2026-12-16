@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://leakguard.bykeith.com/</loc></url>
+<url><loc>https://leakguard.bykeith.com/analyze</loc></url>
+<url><loc>https://leakguard.bykeith.com/docs/api</loc></url>
+<url><loc>https://leakguard.bykeith.com/packs/telecom</loc></url>
+<url><loc>https://leakguard.bykeith.com/packs/banking</loc></url>
+<url><loc>https://leakguard.bykeith.com/packs/airports</loc></url>
+<url><loc>https://leakguard.bykeith.com/packs/construction</loc></url>
+<url><loc>https://leakguard.bykeith.com/packs/telecom-full</loc></url>
+<url><loc>https://leakguard.bykeith.com/findings</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-U-0004</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-U-0009</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-B-0016</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-B-0018</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-M-1100</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-M-0596</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-P-0385</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-P-0720</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-F-0008</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-F-0013</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-C-0032</loc></url>
+<url><loc>https://leakguard.bykeith.com/evidence/F-C-0018</loc></url>
+<url><loc>https://leakguard.bykeith.com/evaluation</loc></url>
+<url><loc>https://leakguard.bykeith.com/review</loc></url>
+<url><loc>https://leakguard.bykeith.com/llms.txt</loc></url>
+<url><loc>https://leakguard.bykeith.com/llms-full.txt</loc></url>
+<url><loc>https://leakguard.bykeith.com/api/packs</loc></url>
+<url><loc>https://leakguard.bykeith.com/api/schema/telecom</loc></url>
+<url><loc>https://leakguard.bykeith.com/api/schema/banking</loc></url>
+<url><loc>https://leakguard.bykeith.com/api/schema/airports</loc></url>
+<url><loc>https://leakguard.bykeith.com/api/schema/construction</loc></url>
+</urlset>

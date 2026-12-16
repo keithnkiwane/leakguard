@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://leakguard-demo-keith-442e.vercel.app/sitemap.xml

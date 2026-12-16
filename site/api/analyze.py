@@ -12,13 +12,15 @@ class handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("content-length") or 0)
         body = self.rfile.read(n) if n else b""
         host = self.headers.get("x-forwarded-host") or self.headers.get("host") or ""
-        status, ctype, data = handle(method, self.path, dict(self.headers.items()), body, ("https://" + host) if host else "")
+        status, ctype, data, extra = handle(method, self.path, dict(self.headers.items()), body, ("https://" + host) if host else "")
         self.send_response(status)
         self.send_header("Content-Type", ctype)
+        for k, v in extra.items():
+            self.send_header(k, v)
         self.send_header("Cache-Control", "no-store")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-API-Key")
         self.end_headers()
         self.wfile.write(data)
 

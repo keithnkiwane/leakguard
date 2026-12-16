@@ -2,37 +2,38 @@
 
 > Live, universal revenue-leakage engine (telecom, banking, airports, construction). Finds value that was earned but not
 > billed, billed too low, waived without approval, not collected, or billed late. Upload CSVs or run a labeled SYNTHETIC
-> sample through a JSON API. Deterministic SQL (DuckDB); no LLM decides anything. Uploaded files are processed in memory for one request and deleted immediately. Nothing is stored or logged.
+> sample through a JSON API. Deterministic SQL (DuckDB); no LLM decides anything. File contents are processed in memory and not stored by the application. The hosting platform keeps standard request logs.
 
 Every pack uses one canonical ledger chain: agreements -> events -> charges -> settlements. All pages are server-rendered HTML.
 
 ## Live API (no auth, JSON by default, add format=html for a page)
-- GET https://leakguard-demo-keith-442e.vercel.app/api/packs : packs, item codes, rule counts, schema/template/sample links
-- GET https://leakguard-demo-keith-442e.vercel.app/api/schema/<pack> : tables, columns, types, item codes, rules and thresholds
-- GET https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=<pack>&sample=1 : run the labeled SYNTHETIC sample (includes precision/recall vs ground truth)
-- POST https://leakguard-demo-keith-442e.vercel.app/api/analyze : multipart/form-data with pack + CSV files agreements, events, charges, optional settlements; or JSON {"pack": "...", "sample": true} or {"pack": "...", "files": {"events": "<csv text>", ...}}
+- GET https://leakguard.bykeith.com/api/packs : packs, item codes, rule counts, schema/template/sample links
+- GET https://leakguard.bykeith.com/api/schema/<pack> : tables, columns, types, item codes, rules and thresholds
+- GET https://leakguard.bykeith.com/api/analyze?pack=<pack>&sample=1 : run the labeled SYNTHETIC sample (includes precision/recall vs ground truth)
+- POST https://leakguard.bykeith.com/api/analyze : multipart/form-data with pack + CSV files agreements, events, charges, optional settlements; or JSON {"pack": "...", "sample": true} or {"pack": "...", "files": {"events": "<csv text>", ...}}
 - Packs: telecom, banking, airports, construction (alias airport). Max upload 4400000 bytes. Money USD, dates YYYY-MM-DD.
-- CSV templates: https://leakguard-demo-keith-442e.vercel.app/templates/<pack>/<table>.csv ; API docs: https://leakguard-demo-keith-442e.vercel.app/docs/api
+- Rate limit per IP: 60 requests / 60 s, or 600 / 60 s with a valid X-API-Key (optional). 429 + Retry-After when exceeded. Two layers. (1) Vercel Firewall: a platform rule shared across all instances denies any IP that sends more than 600 requests per 60 s to /api/*. (2) In the function: 60 requests per 60 s per IP, or 600 with a valid X-API-Key. Layer 2 is best effort: its counters live in the memory of one serverless instance, and instances do not share memory, so the effective per-instance limit can be higher, up to the firewall ceiling.
+- CSV templates: https://leakguard.bykeith.com/templates/<pack>/<table>.csv ; API docs: https://leakguard.bykeith.com/docs/api
 
 Example:
-    curl -s -X POST https://leakguard-demo-keith-442e.vercel.app/api/analyze -F pack=banking -F agreements=@agreements.csv -F events=@events.csv -F charges=@charges.csv -F settlements=@settlements.csv
+    curl -s -X POST https://leakguard.bykeith.com/api/analyze -F pack=banking -F agreements=@agreements.csv -F events=@events.csv -F charges=@charges.csv -F settlements=@settlements.csv
 
 ## Start here (reviewing the system)
-- [Review guide for AI reviewers](https://leakguard-demo-keith-442e.vercel.app/review): what to evaluate, known weaknesses. Markdown: https://raw.githubusercontent.com/keithnkiwane/leakguard/main/REVIEW_GUIDE.md
-- [Full context in one file](https://leakguard-demo-keith-442e.vercel.app/llms-full.txt)
-- [Overview](https://leakguard-demo-keith-442e.vercel.app/) and [Analyze page](https://leakguard-demo-keith-442e.vercel.app/analyze)
+- [Review guide for AI reviewers](https://leakguard.bykeith.com/review): what to evaluate, known weaknesses. Markdown: https://raw.githubusercontent.com/keithnkiwane/leakguard/main/REVIEW_GUIDE.md
+- [Full context in one file](https://leakguard.bykeith.com/llms-full.txt)
+- [Overview](https://leakguard.bykeith.com/) and [Analyze page](https://leakguard.bykeith.com/analyze)
 
 ## Packs
-- [Telecom & mobile money pack](https://leakguard-demo-keith-442e.vercel.app/packs/telecom): 4 rules; on its SYNTHETIC sample 74 findings, caught 84.1% of USD 10,582.18 injected leakage. Live: https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=telecom&sample=1
-- [Banking pack](https://leakguard-demo-keith-442e.vercel.app/packs/banking): 5 rules; on its SYNTHETIC sample 68 findings, caught 100.0% of USD 2,106.91 injected leakage. Live: https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=banking&sample=1
-- [Airports pack](https://leakguard-demo-keith-442e.vercel.app/packs/airports): 4 rules; on its SYNTHETIC sample 42 findings, caught 94.6% of USD 201,731.30 injected leakage. Live: https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=airports&sample=1
-- [Construction pack](https://leakguard-demo-keith-442e.vercel.app/packs/construction): 5 rules; on its SYNTHETIC sample 48 findings, caught 97.7% of USD 265,167.23 injected leakage. Live: https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=construction&sample=1
-- [Telecom full pipeline](https://leakguard-demo-keith-442e.vercel.app/packs/telecom-full) (offline, richer schema): 6 detectors; holdout caught 97.5% of USD 7,295.47 vs baseline 96.5%
+- [Telecom & mobile money pack](https://leakguard.bykeith.com/packs/telecom): 4 rules; on its SYNTHETIC sample 74 findings, caught 84.1% of USD 10,582.18 injected leakage. Live: https://leakguard.bykeith.com/api/analyze?pack=telecom&sample=1
+- [Banking pack](https://leakguard.bykeith.com/packs/banking): 5 rules; on its SYNTHETIC sample 68 findings, caught 100.0% of USD 2,106.91 injected leakage. Live: https://leakguard.bykeith.com/api/analyze?pack=banking&sample=1
+- [Airports pack](https://leakguard.bykeith.com/packs/airports): 4 rules; on its SYNTHETIC sample 42 findings, caught 94.6% of USD 201,731.30 injected leakage. Live: https://leakguard.bykeith.com/api/analyze?pack=airports&sample=1
+- [Construction pack](https://leakguard.bykeith.com/packs/construction): 5 rules; on its SYNTHETIC sample 48 findings, caught 97.7% of USD 265,167.23 injected leakage. Live: https://leakguard.bykeith.com/api/analyze?pack=construction&sample=1
+- [Telecom full pipeline](https://leakguard.bykeith.com/packs/telecom-full) (offline, richer schema): 6 detectors; holdout caught 97.5% of USD 7,295.47 vs baseline 96.5%
 
 ## Snapshot JSON
-- https://leakguard-demo-keith-442e.vercel.app/reports/metrics.json
-- https://leakguard-demo-keith-442e.vercel.app/reports/rules.json
-- https://leakguard-demo-keith-442e.vercel.app/reports/findings-summary.json
+- https://leakguard.bykeith.com/reports/metrics.json
+- https://leakguard.bykeith.com/reports/rules.json
+- https://leakguard.bykeith.com/reports/findings-summary.json
 
 ## Code
 - Repo: https://github.com/keithnkiwane/leakguard
@@ -106,19 +107,19 @@ Example:
 
 ## API examples
 # 1. List packs and read a schema
-curl -s https://leakguard-demo-keith-442e.vercel.app/api/packs
-curl -s https://leakguard-demo-keith-442e.vercel.app/api/schema/banking
+curl -s https://leakguard.bykeith.com/api/packs
+curl -s https://leakguard.bykeith.com/api/schema/banking
 
 # 2. Run the labeled SYNTHETIC sample (GET works for agents that cannot POST)
-curl -s "https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=banking&sample=1"
+curl -s "https://leakguard.bykeith.com/api/analyze?pack=banking&sample=1"
 
 # 3. Analyze your own CSVs (download the templates, fill them, post them)
-for t in agreements events charges settlements; do curl -sO https://leakguard-demo-keith-442e.vercel.app/templates/banking/$t.csv; done
-curl -s -X POST https://leakguard-demo-keith-442e.vercel.app/api/analyze -F pack=banking \
+for t in agreements events charges settlements; do curl -sO https://leakguard.bykeith.com/templates/banking/$t.csv; done
+curl -s -X POST https://leakguard.bykeith.com/api/analyze -F pack=banking \
   -F agreements=@agreements.csv -F events=@events.csv -F charges=@charges.csv -F settlements=@settlements.csv
 
 # 4. Same with JSON (CSV text inside JSON)
-curl -s -X POST https://leakguard-demo-keith-442e.vercel.app/api/analyze -H "Content-Type: application/json" \
+curl -s -X POST https://leakguard.bykeith.com/api/analyze -H "Content-Type: application/json" \
   -d '{"pack": "banking", "files": {"agreements": "agreement_id,counterparty,item,basis,rate\n...", "events": "...", "charges": "..."}}'
 
 # Human-readable result page instead of JSON: add format=html (query string or form field)
@@ -126,21 +127,21 @@ curl -s -X POST https://leakguard-demo-keith-442e.vercel.app/api/analyze -H "Con
 ## Review guide
 # LeakGuard review guide (for AI and human reviewers)
 
-You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can run it yourself: GET https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=banking&sample=1 or POST your own CSVs (see the [API docs](https://leakguard-demo-keith-442e.vercel.app/docs/api)). **All sample data is SYNTHETIC**: generated by the code with labeled ground truth. Please tell the owner what is wrong, what is weak, and what to fix first, in priority order.
+You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can run it yourself: GET https://leakguard.bykeith.com/api/analyze?pack=banking&sample=1 or POST your own CSVs (see the [API docs](https://leakguard.bykeith.com/docs/api)). **All sample data is SYNTHETIC**: generated by the code with labeled ground truth. Please tell the owner what is wrong, what is weak, and what to fix first, in priority order.
 
 ## What the system claims
 1. One domain-agnostic ledger chain works across industries: agreements -> events -> charges -> settlements.
 2. Six deterministic rule kinds cover most leakage: unbilled, rate_mismatch, unapproved_waiver, uncollected, share_underreport, billing_lag.
 3. Industry packs only configure items, thresholds and mappings: telecom (4 rules), banking (5), airports (4), construction (5). Telecom also has the original, richer offline pipeline (6 detectors) on its own schema.
-4. It runs live on Vercel (Python function, stdlib + DuckDB): GET /api/packs, GET /api/schema/<pack>, GET or POST /api/analyze. Uploads are processed in memory for one request and deleted; nothing is stored.
+4. It runs live on Vercel (Python function, stdlib + DuckDB): GET /api/packs, GET /api/schema/<pack>, GET or POST /api/analyze. File contents are processed in memory and not stored by the application. The hosting platform keeps standard request logs.
 5. Detection and every number are deterministic. An LLM only explains findings and drafts tickets (telecom pack), and a human approves.
 6. Metrics are computed against ground truth, record by record, and nothing is typed in by hand.
 
 ## Where to look
-- Live API: [packs](https://leakguard-demo-keith-442e.vercel.app/api/packs), [schema](https://leakguard-demo-keith-442e.vercel.app/api/schema/construction), [run a sample](https://leakguard-demo-keith-442e.vercel.app/api/analyze?pack=airports&sample=1), [analyze page](https://leakguard-demo-keith-442e.vercel.app/analyze)
-- Pages (server-rendered HTML, no JavaScript): [overview](https://leakguard-demo-keith-442e.vercel.app/), [packs](https://leakguard-demo-keith-442e.vercel.app/packs/banking), [evaluation](https://leakguard-demo-keith-442e.vercel.app/evaluation)
-- JSON: snapshot [metrics](https://leakguard-demo-keith-442e.vercel.app/reports/metrics.json), [rules](https://leakguard-demo-keith-442e.vercel.app/reports/rules.json), [findings summary](https://leakguard-demo-keith-442e.vercel.app/reports/findings-summary.json)
-- Raw synthetic CSVs per pack: linked at the bottom of each pack page, for example [banking charges](https://leakguard-demo-keith-442e.vercel.app/data/packs/banking/charges.csv)
+- Live API: [packs](https://leakguard.bykeith.com/api/packs), [schema](https://leakguard.bykeith.com/api/schema/construction), [run a sample](https://leakguard.bykeith.com/api/analyze?pack=airports&sample=1), [analyze page](https://leakguard.bykeith.com/analyze)
+- Pages (server-rendered HTML, no JavaScript): [overview](https://leakguard.bykeith.com/), [packs](https://leakguard.bykeith.com/packs/banking), [evaluation](https://leakguard.bykeith.com/evaluation)
+- JSON: snapshot [metrics](https://leakguard.bykeith.com/reports/metrics.json), [rules](https://leakguard.bykeith.com/reports/rules.json), [findings summary](https://leakguard.bykeith.com/reports/findings-summary.json)
+- Raw synthetic CSVs per pack: linked at the bottom of each pack page, for example [banking charges](https://leakguard.bykeith.com/data/packs/banking/charges.csv)
 - Code: [core.py](https://raw.githubusercontent.com/keithnkiwane/leakguard/main/src/leakguard/universal/core.py) (rules as SQL), [service.py](https://raw.githubusercontent.com/keithnkiwane/leakguard/main/src/leakguard/universal/service.py) and [web.py](https://raw.githubusercontent.com/keithnkiwane/leakguard/main/src/leakguard/universal/web.py) (live API), [generate.py](https://raw.githubusercontent.com/keithnkiwane/leakguard/main/src/leakguard/universal/generate.py) (synthetic data and leak injection), [packs](https://github.com/keithnkiwane/leakguard/tree/main/src/leakguard/universal/packs), [telecom detectors](https://github.com/keithnkiwane/leakguard/tree/main/src/leakguard/detectors), [tests](https://github.com/keithnkiwane/leakguard/tree/main/tests), [telecom eval write-up](https://github.com/keithnkiwane/leakguard/blob/main/evals/results.md)
 
 ## Please evaluate
@@ -154,7 +155,7 @@ You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can r
 ## Known weaknesses (please confirm, rank or add to these)
 - **Circular evaluation.** The same author wrote the generator and the rules, so the universal packs score high by design. Real data will be messier. Only the telecom pack has a frozen holdout scored once; the universal packs have one synthetic dataset each.
 - **False positives come from missing data.** The generator adds legitimate exemptions and off-book negotiated discounts that the data does not record. The rules cannot tell these apart from leaks. A real deployment needs exemption, discount and approval tables.
-- **Exact event-to-charge links.** These are assumed (see point 3). This is the biggest gap between the demo and reality.
+- **Exact event-to-charge links.** These are assumed (see point 3). This is the biggest gap between this system and reality.
 - **Assumed financing cost.** Billing-lag loss uses an assumed 12% per year cost of capital, not a measured one.
 - **Hand-set thresholds.** Tolerances and grace periods were chosen by hand, not learned or calibrated per client.
 - **USD only.** The universal core is single-currency. The telecom pack handles a second currency (LRD).
@@ -164,7 +165,7 @@ You are reviewing LeakGuard, a live, universal revenue-leakage engine. You can r
 - **Small samples.** Some rules have under 15 injected leak records in their sample (for example construction retention and telecom interconnect), so one miss moves their numbers a lot.
 - **Weak telecom detectors.** Commission-abuse record recall is about half, and unbilled and prepaid recall drop on the holdout (see the evaluation page).
 - **Untested deployment pieces.** The Docker files were not run in this environment. The API has only a simple optional API key. There is no ingestion from real systems: data comes from CSV or DuckDB only.
-- **Demo approvals.** The "recovered to date" figure in the telecom demo includes approvals made by a demo reviewer on synthetic tickets.
+- **Sample approvals.** The "sample approvals" figure in the telecom full pipeline is SYNTHETIC sample data: estimated recovery of tickets approved in sample approvals on synthetic tickets.
 
 ## How to reproduce
     git clone https://github.com/keithnkiwane/leakguard && cd leakguard
