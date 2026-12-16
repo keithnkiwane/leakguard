@@ -1,0 +1,1824 @@
+{
+ "pack": "airports",
+ "title": "Airports",
+ "summary": "Aeronautical fees not billed, concession revenue share under-reported, ground handling under-billed or unpaid.",
+ "mapping": {
+  "agreements": "Airline tariff (landing per tonne, parking per hour, passenger fee per pax), concession contracts (revenue-share %), handling rate cards",
+  "events": "Movements and stands from ops systems (qty = tonnes / hours / pax); concession sales: 'reported' by tenant vs 'measured' by airport POS feed",
+  "charges": "Invoices raised to airlines and handlers",
+  "settlements": "Payments received"
+ },
+ "synthetic": true,
+ "rows": {
+  "agreements": 60,
+  "events": 4206,
+  "charges": 3847,
+  "settlements": 3165
+ },
+ "ground_truth_records": 195,
+ "true_loss_usd": 201731.3,
+ "findings": [
+  {
+   "id": "AIR-AIR-01-0001",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-001",
+   "affected_ids": [
+    "E0000014",
+    "E0000015",
+    "E0000048",
+    "E0000050",
+    "E0001357",
+    "E0001374",
+    "E0001961",
+    "E0002007",
+    "E0002023",
+    "E0002033",
+    "E0002046"
+   ],
+   "n_affected": 11,
+   "estimated_loss_usd": 17280.97,
+   "sample_rows": [
+    {
+     "id": "E0000014",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-01-12",
+     "loss": 228.7227
+    },
+    {
+     "id": "E0000015",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-01-13",
+     "loss": 2620.7808
+    },
+    {
+     "id": "E0000048",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-03-18",
+     "loss": 200.1324
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0002",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-002",
+   "affected_ids": [
+    "E0000146",
+    "E0000200",
+    "E0002089"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 5746.63,
+   "sample_rows": [
+    {
+     "id": "E0000146",
+     "counterparty": "AL-002",
+     "item": "landing",
+     "ts": "2026-03-25",
+     "loss": 233.4429
+    },
+    {
+     "id": "E0000200",
+     "counterparty": "AL-002",
+     "item": "landing",
+     "ts": "2026-06-14",
+     "loss": 1996.339
+    },
+    {
+     "id": "E0002089",
+     "counterparty": "AL-002",
+     "item": "passenger_fee",
+     "ts": "2026-03-02",
+     "loss": 3516.8457
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0003",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-003",
+   "affected_ids": [
+    "E0000252",
+    "E0000262",
+    "E0001446",
+    "E0001461",
+    "E0002174",
+    "E0002182",
+    "E0002244",
+    "E0002248"
+   ],
+   "n_affected": 8,
+   "estimated_loss_usd": 11258.85,
+   "sample_rows": [
+    {
+     "id": "E0000252",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-03-16",
+     "loss": 1485.1535
+    },
+    {
+     "id": "E0000262",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-04-02",
+     "loss": 238.8708
+    },
+    {
+     "id": "E0001446",
+     "counterparty": "AL-003",
+     "item": "parking",
+     "ts": "2026-02-02",
+     "loss": 699.9484
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0004",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-004",
+   "affected_ids": [
+    "E0000368",
+    "E0000381",
+    "E0001511",
+    "E0002291",
+    "E0002348"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 6585.95,
+   "sample_rows": [
+    {
+     "id": "E0000368",
+     "counterparty": "AL-004",
+     "item": "landing",
+     "ts": "2026-03-23",
+     "loss": 2743.7342
+    },
+    {
+     "id": "E0000381",
+     "counterparty": "AL-004",
+     "item": "landing",
+     "ts": "2026-04-06",
+     "loss": 1542.7034
+    },
+    {
+     "id": "E0001511",
+     "counterparty": "AL-004",
+     "item": "parking",
+     "ts": "2026-04-03",
+     "loss": 163.5337
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0005",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-005",
+   "affected_ids": [
+    "E0000430",
+    "E0000431",
+    "E0000472",
+    "E0001571",
+    "E0001585",
+    "E0002417"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 4834.15,
+   "sample_rows": [
+    {
+     "id": "E0000430",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-01-02",
+     "loss": 1095.8807
+    },
+    {
+     "id": "E0000431",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-01-03",
+     "loss": 519.1014
+    },
+    {
+     "id": "E0000472",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-03-26",
+     "loss": 1672.66
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0006",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-006",
+   "affected_ids": [
+    "E0000560",
+    "E0002501",
+    "E0002515",
+    "E0002523",
+    "E0002549",
+    "E0002589",
+    "E0002591"
+   ],
+   "n_affected": 7,
+   "estimated_loss_usd": 14574.94,
+   "sample_rows": [
+    {
+     "id": "E0000560",
+     "counterparty": "AL-006",
+     "item": "landing",
+     "ts": "2026-02-09",
+     "loss": 195.3441
+    },
+    {
+     "id": "E0002501",
+     "counterparty": "AL-006",
+     "item": "passenger_fee",
+     "ts": "2026-01-06",
+     "loss": 2393.0703
+    },
+    {
+     "id": "E0002515",
+     "counterparty": "AL-006",
+     "item": "passenger_fee",
+     "ts": "2026-01-29",
+     "loss": 4066.1017
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0007",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-007",
+   "affected_ids": [
+    "E0000650",
+    "E0000659",
+    "E0000672",
+    "E0000678",
+    "E0001696",
+    "E0002649",
+    "E0002663"
+   ],
+   "n_affected": 7,
+   "estimated_loss_usd": 10812.39,
+   "sample_rows": [
+    {
+     "id": "E0000650",
+     "counterparty": "AL-007",
+     "item": "landing",
+     "ts": "2026-01-24",
+     "loss": 1221.915
+    },
+    {
+     "id": "E0000659",
+     "counterparty": "AL-007",
+     "item": "landing",
+     "ts": "2026-02-07",
+     "loss": 655.1231
+    },
+    {
+     "id": "E0000672",
+     "counterparty": "AL-007",
+     "item": "landing",
+     "ts": "2026-02-28",
+     "loss": 2193.5583
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0008",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-008",
+   "affected_ids": [
+    "E0000771",
+    "E0000776",
+    "E0001717",
+    "E0002760",
+    "E0002783",
+    "E0002784",
+    "E0002813",
+    "E0002821",
+    "E0002829"
+   ],
+   "n_affected": 9,
+   "estimated_loss_usd": 14705.18,
+   "sample_rows": [
+    {
+     "id": "E0000771",
+     "counterparty": "AL-008",
+     "item": "landing",
+     "ts": "2026-01-20",
+     "loss": 1690.6134
+    },
+    {
+     "id": "E0000776",
+     "counterparty": "AL-008",
+     "item": "landing",
+     "ts": "2026-01-28",
+     "loss": 932.9681
+    },
+    {
+     "id": "E0001717",
+     "counterparty": "AL-008",
+     "item": "parking",
+     "ts": "2026-03-10",
+     "loss": 424.4194
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0009",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-009",
+   "affected_ids": [
+    "E0000894",
+    "E0001758",
+    "E0002876"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 3304.21,
+   "sample_rows": [
+    {
+     "id": "E0000894",
+     "counterparty": "AL-009",
+     "item": "landing",
+     "ts": "2026-03-15",
+     "loss": 1517.6053
+    },
+    {
+     "id": "E0001758",
+     "counterparty": "AL-009",
+     "item": "parking",
+     "ts": "2026-02-24",
+     "loss": 256.9461
+    },
+    {
+     "id": "E0002876",
+     "counterparty": "AL-009",
+     "item": "passenger_fee",
+     "ts": "2026-03-07",
+     "loss": 1529.6627
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0010",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-010",
+   "affected_ids": [
+    "E0000974",
+    "E0000996",
+    "E0001006",
+    "E0001033",
+    "E0001060",
+    "E0001061",
+    "E0001834",
+    "E0001845",
+    "E0003016"
+   ],
+   "n_affected": 9,
+   "estimated_loss_usd": 9636.59,
+   "sample_rows": [
+    {
+     "id": "E0000974",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-01-01",
+     "loss": 974.4118
+    },
+    {
+     "id": "E0000996",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-02-11",
+     "loss": 1834.6347
+    },
+    {
+     "id": "E0001006",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-02-24",
+     "loss": 449.1429
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0011",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-011",
+   "affected_ids": [
+    "E0001083",
+    "E0001173",
+    "E0003051",
+    "E0003115"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 10510.93,
+   "sample_rows": [
+    {
+     "id": "E0001083",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-01-07",
+     "loss": 790.3937
+    },
+    {
+     "id": "E0001173",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-05-29",
+     "loss": 1861.9851
+    },
+    {
+     "id": "E0003051",
+     "counterparty": "AL-011",
+     "item": "passenger_fee",
+     "ts": "2026-02-26",
+     "loss": 5146.3103
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-01-0012",
+   "pack": "airports",
+   "rule_id": "AIR-01",
+   "rule": "Unbilled landing, parking and passenger fees",
+   "leak_type": "AIR-01",
+   "counterparty": "AL-012",
+   "affected_ids": [
+    "E0001911",
+    "E0003152",
+    "E0003220"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 4261.48,
+   "sample_rows": [
+    {
+     "id": "E0001911",
+     "counterparty": "AL-012",
+     "item": "parking",
+     "ts": "2026-02-02",
+     "loss": 161.4797
+    },
+    {
+     "id": "E0003152",
+     "counterparty": "AL-012",
+     "item": "passenger_fee",
+     "ts": "2026-02-15",
+     "loss": 1642.5079
+    },
+    {
+     "id": "E0003220",
+     "counterparty": "AL-012",
+     "item": "passenger_fee",
+     "ts": "2026-06-12",
+     "loss": 2457.4927
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-02-0013",
+   "pack": "airports",
+   "rule_id": "AIR-02",
+   "rule": "Concession revenue-share under-reported",
+   "leak_type": "AIR-02",
+   "counterparty": "AL-001",
+   "affected_ids": [
+    "E0004066"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 335.33,
+   "sample_rows": [
+    {
+     "id": "E0004066",
+     "counterparty": "AL-001",
+     "item": "concession_sales",
+     "ts": "2026-01-31",
+     "measured": 28928.37,
+     "reported": 26583.37,
+     "rate": 0.143,
+     "loss": 335.335
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-02-0014",
+   "pack": "airports",
+   "rule_id": "AIR-02",
+   "rule": "Concession revenue-share under-reported",
+   "leak_type": "AIR-02",
+   "counterparty": "AL-002",
+   "affected_ids": [
+    "E0004080",
+    "E0004082"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 6100.33,
+   "sample_rows": [
+    {
+     "id": "E0004080",
+     "counterparty": "AL-002",
+     "item": "concession_sales",
+     "ts": "2026-03-02",
+     "measured": 91177.26,
+     "reported": 73385.19,
+     "rate": 0.1984,
+     "loss": 3529.2172
+    },
+    {
+     "id": "E0004082",
+     "counterparty": "AL-002",
+     "item": "concession_sales",
+     "ts": "2026-04-01",
+     "measured": 208353.32,
+     "reported": 195391.39,
+     "rate": 0.1984,
+     "loss": 2571.1155
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-02-0015",
+   "pack": "airports",
+   "rule_id": "AIR-02",
+   "rule": "Concession revenue-share under-reported",
+   "leak_type": "AIR-02",
+   "counterparty": "AL-004",
+   "affected_ids": [
+    "E0004102"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2938.08,
+   "sample_rows": [
+    {
+     "id": "E0004102",
+     "counterparty": "AL-004",
+     "item": "concession_sales",
+     "ts": "2026-01-31",
+     "measured": 218429.79,
+     "reported": 196702.29,
+     "rate": 0.1352,
+     "loss": 2938.0795
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-02-0016",
+   "pack": "airports",
+   "rule_id": "AIR-02",
+   "rule": "Concession revenue-share under-reported",
+   "leak_type": "AIR-02",
+   "counterparty": "AL-005",
+   "affected_ids": [
+    "E0004122"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 3956.13,
+   "sample_rows": [
+    {
+     "id": "E0004122",
+     "counterparty": "AL-005",
+     "item": "concession_sales",
+     "ts": "2026-05-31",
+     "measured": 191319.66,
+     "reported": 153699.54,
+     "rate": 0.1052,
+     "loss": 3956.1318
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-02-0017",
+   "pack": "airports",
+   "rule_id": "AIR-02",
+   "rule": "Concession revenue-share under-reported",
+   "leak_type": "AIR-02",
+   "counterparty": "AL-008",
+   "affected_ids": [
+    "E0004148"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 133.9,
+   "sample_rows": [
+    {
+     "id": "E0004148",
+     "counterparty": "AL-008",
+     "item": "concession_sales",
+     "ts": "2026-01-01",
+     "measured": 23053.62,
+     "reported": 21821.48,
+     "rate": 0.1087,
+     "loss": 133.8991
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-02-0018",
+   "pack": "airports",
+   "rule_id": "AIR-02",
+   "rule": "Concession revenue-share under-reported",
+   "leak_type": "AIR-02",
+   "counterparty": "AL-009",
+   "affected_ids": [
+    "E0004160"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 1788.11,
+   "sample_rows": [
+    {
+     "id": "E0004160",
+     "counterparty": "AL-009",
+     "item": "concession_sales",
+     "ts": "2026-01-01",
+     "measured": 167346.17,
+     "reported": 154221.93,
+     "rate": 0.1362,
+     "loss": 1788.1121
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0019",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-001",
+   "affected_ids": [
+    "C0003108",
+    "C0003119",
+    "C0003128",
+    "C0003137",
+    "C0003139",
+    "C0003145",
+    "C0003155",
+    "C0003168",
+    "C0003169"
+   ],
+   "n_affected": 9,
+   "estimated_loss_usd": 1677.68,
+   "sample_rows": [
+    {
+     "id": "C0003108",
+     "counterparty": "AL-001",
+     "item": "ground_handling",
+     "ts": "2026-01-14",
+     "expected": 1033.6101,
+     "charged": 753.34,
+     "loss": 280.2701
+    },
+    {
+     "id": "C0003119",
+     "counterparty": "AL-001",
+     "item": "ground_handling",
+     "ts": "2026-02-06",
+     "expected": 1033.6101,
+     "charged": 981.74,
+     "loss": 51.8701
+    },
+    {
+     "id": "C0003128",
+     "counterparty": "AL-001",
+     "item": "ground_handling",
+     "ts": "2026-03-13",
+     "expected": 1033.6101,
+     "charged": 864.44,
+     "loss": 169.1701
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0020",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-002",
+   "affected_ids": [
+    "C0003177"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 205.23,
+   "sample_rows": [
+    {
+     "id": "C0003177",
+     "counterparty": "AL-002",
+     "item": "ground_handling",
+     "ts": "2026-01-24",
+     "expected": 1351.7237,
+     "charged": 1146.49,
+     "loss": 205.2337
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0021",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-003",
+   "affected_ids": [
+    "C0003268",
+    "C0003273",
+    "C0003285"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 396.27,
+   "sample_rows": [
+    {
+     "id": "C0003268",
+     "counterparty": "AL-003",
+     "item": "ground_handling",
+     "ts": "2026-03-08",
+     "expected": 1040.5346,
+     "charged": 774.37,
+     "loss": 266.1646
+    },
+    {
+     "id": "C0003273",
+     "counterparty": "AL-003",
+     "item": "ground_handling",
+     "ts": "2026-04-05",
+     "expected": 1040.5346,
+     "charged": 1010.11,
+     "loss": 30.4246
+    },
+    {
+     "id": "C0003285",
+     "counterparty": "AL-003",
+     "item": "ground_handling",
+     "ts": "2026-04-13",
+     "expected": 1040.5346,
+     "charged": 940.85,
+     "loss": 99.6846
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0022",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-004",
+   "affected_ids": [
+    "C0003323",
+    "C0003345",
+    "C0003347"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 525.4,
+   "sample_rows": [
+    {
+     "id": "C0003323",
+     "counterparty": "AL-004",
+     "item": "ground_handling",
+     "ts": "2026-02-08",
+     "expected": 930.3299,
+     "charged": 683.92,
+     "loss": 246.4099
+    },
+    {
+     "id": "C0003345",
+     "counterparty": "AL-004",
+     "item": "ground_handling",
+     "ts": "2026-04-10",
+     "expected": 930.3299,
+     "charged": 789.71,
+     "loss": 140.6199
+    },
+    {
+     "id": "C0003347",
+     "counterparty": "AL-004",
+     "item": "ground_handling",
+     "ts": "2026-04-18",
+     "expected": 930.3299,
+     "charged": 791.96,
+     "loss": 138.3699
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0023",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-005",
+   "affected_ids": [
+    "C0003376",
+    "C0003412"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 420.75,
+   "sample_rows": [
+    {
+     "id": "C0003376",
+     "counterparty": "AL-005",
+     "item": "ground_handling",
+     "ts": "2026-01-20",
+     "expected": 1386.6053,
+     "charged": 1329.4,
+     "loss": 57.2053
+    },
+    {
+     "id": "C0003412",
+     "counterparty": "AL-005",
+     "item": "ground_handling",
+     "ts": "2026-04-21",
+     "expected": 1386.6053,
+     "charged": 1023.06,
+     "loss": 363.5453
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0024",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-006",
+   "affected_ids": [
+    "C0003453"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 80.4,
+   "sample_rows": [
+    {
+     "id": "C0003453",
+     "counterparty": "AL-006",
+     "item": "ground_handling",
+     "ts": "2026-03-08",
+     "expected": 894.7717,
+     "charged": 814.37,
+     "loss": 80.4017
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0025",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-007",
+   "affected_ids": [
+    "C0003513"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 98.2,
+   "sample_rows": [
+    {
+     "id": "C0003513",
+     "counterparty": "AL-007",
+     "item": "ground_handling",
+     "ts": "2026-02-24",
+     "expected": 1251.7807,
+     "charged": 1153.58,
+     "loss": 98.2007
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0026",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-008",
+   "affected_ids": [
+    "C0003580",
+    "C0003608"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 102.04,
+   "sample_rows": [
+    {
+     "id": "C0003580",
+     "counterparty": "AL-008",
+     "item": "ground_handling",
+     "ts": "2026-02-26",
+     "expected": 553.6305,
+     "charged": 498.12,
+     "loss": 55.5105
+    },
+    {
+     "id": "C0003608",
+     "counterparty": "AL-008",
+     "item": "ground_handling",
+     "ts": "2026-06-25",
+     "expected": 553.6305,
+     "charged": 507.1,
+     "loss": 46.5305
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0027",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-009",
+   "affected_ids": [
+    "C0003627",
+    "C0003631",
+    "C0003639"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 156.05,
+   "sample_rows": [
+    {
+     "id": "C0003627",
+     "counterparty": "AL-009",
+     "item": "ground_handling",
+     "ts": "2026-02-25",
+     "expected": 407.788,
+     "charged": 400.92,
+     "loss": 6.868
+    },
+    {
+     "id": "C0003631",
+     "counterparty": "AL-009",
+     "item": "ground_handling",
+     "ts": "2026-03-06",
+     "expected": 407.788,
+     "charged": 307.05,
+     "loss": 100.738
+    },
+    {
+     "id": "C0003639",
+     "counterparty": "AL-009",
+     "item": "ground_handling",
+     "ts": "2026-03-29",
+     "expected": 407.788,
+     "charged": 359.34,
+     "loss": 48.448
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0028",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-010",
+   "affected_ids": [
+    "C0003681",
+    "C0003684",
+    "C0003719"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 190.59,
+   "sample_rows": [
+    {
+     "id": "C0003681",
+     "counterparty": "AL-010",
+     "item": "ground_handling",
+     "ts": "2026-01-06",
+     "expected": 455.9655,
+     "charged": 370.41,
+     "loss": 85.5555
+    },
+    {
+     "id": "C0003684",
+     "counterparty": "AL-010",
+     "item": "ground_handling",
+     "ts": "2026-01-16",
+     "expected": 455.9655,
+     "charged": 422.85,
+     "loss": 33.1155
+    },
+    {
+     "id": "C0003719",
+     "counterparty": "AL-010",
+     "item": "ground_handling",
+     "ts": "2026-04-06",
+     "expected": 455.9655,
+     "charged": 384.05,
+     "loss": 71.9155
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0029",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-011",
+   "affected_ids": [
+    "C0003769",
+    "C0003782"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 467.58,
+   "sample_rows": [
+    {
+     "id": "C0003769",
+     "counterparty": "AL-011",
+     "item": "ground_handling",
+     "ts": "2026-02-10",
+     "expected": 1184.2848,
+     "charged": 880.9,
+     "loss": 303.3848
+    },
+    {
+     "id": "C0003782",
+     "counterparty": "AL-011",
+     "item": "ground_handling",
+     "ts": "2026-03-18",
+     "expected": 1184.2848,
+     "charged": 1020.09,
+     "loss": 164.1948
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-03-0030",
+   "pack": "airports",
+   "rule_id": "AIR-03",
+   "rule": "Ground handling under-billed",
+   "leak_type": "AIR-03",
+   "counterparty": "AL-012",
+   "affected_ids": [
+    "C0003846",
+    "C0003885",
+    "C0003892",
+    "C0003909"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 579.78,
+   "sample_rows": [
+    {
+     "id": "C0003846",
+     "counterparty": "AL-012",
+     "item": "ground_handling",
+     "ts": "2026-02-15",
+     "expected": 979.9415,
+     "charged": 790.92,
+     "loss": 189.0215
+    },
+    {
+     "id": "C0003885",
+     "counterparty": "AL-012",
+     "item": "ground_handling",
+     "ts": "2026-05-11",
+     "expected": 979.9415,
+     "charged": 865.58,
+     "loss": 114.3614
+    },
+    {
+     "id": "C0003892",
+     "counterparty": "AL-012",
+     "item": "ground_handling",
+     "ts": "2026-05-22",
+     "expected": 979.9415,
+     "charged": 934.07,
+     "loss": 45.8714
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0031",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-001",
+   "affected_ids": [
+    "C0000066",
+    "C0000073",
+    "C0001884",
+    "C0001901",
+    "C0001904",
+    "C0001964",
+    "C0003117",
+    "C0003133",
+    "C0003146"
+   ],
+   "n_affected": 9,
+   "estimated_loss_usd": 16858.17,
+   "sample_rows": [
+    {
+     "id": "C0000066",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-05-18",
+     "amount": 1219.85,
+     "settled": 903.37,
+     "loss": 316.48
+    },
+    {
+     "id": "C0000073",
+     "counterparty": "AL-001",
+     "item": "landing",
+     "ts": "2026-06-12",
+     "amount": 714.76,
+     "settled": 0.0,
+     "loss": 714.76
+    },
+    {
+     "id": "C0001884",
+     "counterparty": "AL-001",
+     "item": "passenger_fee",
+     "ts": "2026-02-05",
+     "amount": 3469.92,
+     "settled": 2184.52,
+     "loss": 1285.4
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0032",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-002",
+   "affected_ids": [
+    "C0000115",
+    "C0001374",
+    "C0001378",
+    "C0002008",
+    "C0002038",
+    "C0003216"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 4365.02,
+   "sample_rows": [
+    {
+     "id": "C0000115",
+     "counterparty": "AL-002",
+     "item": "landing",
+     "ts": "2026-03-12",
+     "amount": 376.0,
+     "settled": 0.0,
+     "loss": 376.0
+    },
+    {
+     "id": "C0001374",
+     "counterparty": "AL-002",
+     "item": "parking",
+     "ts": "2026-05-15",
+     "amount": 200.3,
+     "settled": 0.0,
+     "loss": 200.3
+    },
+    {
+     "id": "C0001378",
+     "counterparty": "AL-002",
+     "item": "parking",
+     "ts": "2026-05-24",
+     "amount": 114.43,
+     "settled": 89.68,
+     "loss": 24.75
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0033",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-003",
+   "affected_ids": [
+    "C0000209",
+    "C0000260",
+    "C0000263",
+    "C0000269",
+    "C0001402",
+    "C0001420",
+    "C0001422",
+    "C0002086",
+    "C0002151",
+    "C0003262",
+    "C0003289"
+   ],
+   "n_affected": 11,
+   "estimated_loss_usd": 5680.71,
+   "sample_rows": [
+    {
+     "id": "C0000209",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-02-25",
+     "amount": 633.53,
+     "settled": 321.45,
+     "loss": 312.08
+    },
+    {
+     "id": "C0000260",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-05-27",
+     "amount": 1059.34,
+     "settled": 506.65,
+     "loss": 552.69
+    },
+    {
+     "id": "C0000263",
+     "counterparty": "AL-003",
+     "item": "landing",
+     "ts": "2026-05-28",
+     "amount": 1755.18,
+     "settled": 851.69,
+     "loss": 903.49
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0034",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-004",
+   "affected_ids": [
+    "C0000365",
+    "C0001457",
+    "C0001464",
+    "C0002196",
+    "C0002236",
+    "C0003328"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 3989.52,
+   "sample_rows": [
+    {
+     "id": "C0000365",
+     "counterparty": "AL-004",
+     "item": "landing",
+     "ts": "2026-05-07",
+     "amount": 766.17,
+     "settled": 0.0,
+     "loss": 766.17
+    },
+    {
+     "id": "C0001457",
+     "counterparty": "AL-004",
+     "item": "parking",
+     "ts": "2026-04-24",
+     "amount": 70.09,
+     "settled": 60.8,
+     "loss": 9.29
+    },
+    {
+     "id": "C0001464",
+     "counterparty": "AL-004",
+     "item": "parking",
+     "ts": "2026-05-10",
+     "amount": 140.17,
+     "settled": 115.28,
+     "loss": 24.89
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0035",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-005",
+   "affected_ids": [
+    "C0000433",
+    "C0000454",
+    "C0000484",
+    "C0001490",
+    "C0002327",
+    "C0002355",
+    "C0002369",
+    "C0003400"
+   ],
+   "n_affected": 8,
+   "estimated_loss_usd": 7547.85,
+   "sample_rows": [
+    {
+     "id": "C0000433",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-03-08",
+     "amount": 2341.72,
+     "settled": 1585.57,
+     "loss": 756.15
+    },
+    {
+     "id": "C0000454",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-04-18",
+     "amount": 680.6,
+     "settled": 0.0,
+     "loss": 680.6
+    },
+    {
+     "id": "C0000484",
+     "counterparty": "AL-005",
+     "item": "landing",
+     "ts": "2026-06-06",
+     "amount": 2757.01,
+     "settled": 0.0,
+     "loss": 2757.01
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0036",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-006",
+   "affected_ids": [
+    "C0000539",
+    "C0000590",
+    "C0000598",
+    "C0002476"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 7228.5,
+   "sample_rows": [
+    {
+     "id": "C0000539",
+     "counterparty": "AL-006",
+     "item": "landing",
+     "ts": "2026-03-05",
+     "amount": 569.05,
+     "settled": 206.51,
+     "loss": 362.54
+    },
+    {
+     "id": "C0000590",
+     "counterparty": "AL-006",
+     "item": "landing",
+     "ts": "2026-06-02",
+     "amount": 1273.98,
+     "settled": 570.13,
+     "loss": 703.85
+    },
+    {
+     "id": "C0000598",
+     "counterparty": "AL-006",
+     "item": "landing",
+     "ts": "2026-06-10",
+     "amount": 1143.02,
+     "settled": 0.0,
+     "loss": 1143.02
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0037",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-007",
+   "affected_ids": [
+    "C0000681",
+    "C0000688",
+    "C0001599",
+    "C0001612",
+    "C0001630",
+    "C0002575",
+    "C0002584",
+    "C0002587",
+    "C0003509"
+   ],
+   "n_affected": 9,
+   "estimated_loss_usd": 7653.28,
+   "sample_rows": [
+    {
+     "id": "C0000681",
+     "counterparty": "AL-007",
+     "item": "landing",
+     "ts": "2026-05-11",
+     "amount": 1847.59,
+     "settled": 0.0,
+     "loss": 1847.59
+    },
+    {
+     "id": "C0000688",
+     "counterparty": "AL-007",
+     "item": "landing",
+     "ts": "2026-05-24",
+     "amount": 2075.78,
+     "settled": 0.0,
+     "loss": 2075.78
+    },
+    {
+     "id": "C0001599",
+     "counterparty": "AL-007",
+     "item": "parking",
+     "ts": "2026-02-07",
+     "amount": 228.36,
+     "settled": 0.0,
+     "loss": 228.36
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0038",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-008",
+   "affected_ids": [
+    "C0000735",
+    "C0001655",
+    "C0002660",
+    "C0003558"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 4000.92,
+   "sample_rows": [
+    {
+     "id": "C0000735",
+     "counterparty": "AL-008",
+     "item": "landing",
+     "ts": "2026-02-12",
+     "amount": 1246.04,
+     "settled": 0.0,
+     "loss": 1246.04
+    },
+    {
+     "id": "C0001655",
+     "counterparty": "AL-008",
+     "item": "parking",
+     "ts": "2026-04-04",
+     "amount": 235.79,
+     "settled": 0.0,
+     "loss": 235.79
+    },
+    {
+     "id": "C0002660",
+     "counterparty": "AL-008",
+     "item": "passenger_fee",
+     "ts": "2026-04-07",
+     "amount": 1965.46,
+     "settled": 0.0,
+     "loss": 1965.46
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0039",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-009",
+   "affected_ids": [
+    "C0000852",
+    "C0000875",
+    "C0001691",
+    "C0002763",
+    "C0003637"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 5459.07,
+   "sample_rows": [
+    {
+     "id": "C0000852",
+     "counterparty": "AL-009",
+     "item": "landing",
+     "ts": "2026-03-29",
+     "amount": 887.22,
+     "settled": 424.93,
+     "loss": 462.29
+    },
+    {
+     "id": "C0000875",
+     "counterparty": "AL-009",
+     "item": "landing",
+     "ts": "2026-05-07",
+     "amount": 2895.12,
+     "settled": 0.0,
+     "loss": 2895.12
+    },
+    {
+     "id": "C0001691",
+     "counterparty": "AL-009",
+     "item": "parking",
+     "ts": "2026-02-25",
+     "amount": 186.87,
+     "settled": 0.0,
+     "loss": 186.87
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0040",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-010",
+   "affected_ids": [
+    "C0000968",
+    "C0001001",
+    "C0001751",
+    "C0001764",
+    "C0002833",
+    "C0002861",
+    "C0003716",
+    "C0003728"
+   ],
+   "n_affected": 8,
+   "estimated_loss_usd": 4297.72,
+   "sample_rows": [
+    {
+     "id": "C0000968",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-03-21",
+     "amount": 1339.82,
+     "settled": 0.0,
+     "loss": 1339.82
+    },
+    {
+     "id": "C0001001",
+     "counterparty": "AL-010",
+     "item": "landing",
+     "ts": "2026-04-26",
+     "amount": 928.74,
+     "settled": 0.0,
+     "loss": 928.74
+    },
+    {
+     "id": "C0001751",
+     "counterparty": "AL-010",
+     "item": "parking",
+     "ts": "2026-03-31",
+     "amount": 197.7,
+     "settled": 127.48,
+     "loss": 70.22
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0041",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-011",
+   "affected_ids": [
+    "C0001050",
+    "C0001078",
+    "C0001813",
+    "C0001817",
+    "C0002981",
+    "C0003772",
+    "C0003801"
+   ],
+   "n_affected": 7,
+   "estimated_loss_usd": 3517.8,
+   "sample_rows": [
+    {
+     "id": "C0001050",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-02-07",
+     "amount": 752.39,
+     "settled": 0.0,
+     "loss": 752.39
+    },
+    {
+     "id": "C0001078",
+     "counterparty": "AL-011",
+     "item": "landing",
+     "ts": "2026-03-30",
+     "amount": 676.39,
+     "settled": 531.27,
+     "loss": 145.12
+    },
+    {
+     "id": "C0001813",
+     "counterparty": "AL-011",
+     "item": "parking",
+     "ts": "2026-04-09",
+     "amount": 592.82,
+     "settled": 0.0,
+     "loss": 592.82
+    }
+   ]
+  },
+  {
+   "id": "AIR-AIR-04-0042",
+   "pack": "airports",
+   "rule_id": "AIR-04",
+   "rule": "Airline charges not collected",
+   "leak_type": "AIR-04",
+   "counterparty": "AL-012",
+   "affected_ids": [
+    "C0001169",
+    "C0001173",
+    "C0001179",
+    "C0001226",
+    "C0001233",
+    "C0001238",
+    "C0001866",
+    "C0003071",
+    "C0003849",
+    "C0003862"
+   ],
+   "n_affected": 10,
+   "estimated_loss_usd": 10714.66,
+   "sample_rows": [
+    {
+     "id": "C0001169",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-03-02",
+     "amount": 512.72,
+     "settled": 0.0,
+     "loss": 512.72
+    },
+    {
+     "id": "C0001173",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-03-10",
+     "amount": 1367.26,
+     "settled": 774.42,
+     "loss": 592.84
+    },
+    {
+     "id": "C0001179",
+     "counterparty": "AL-012",
+     "item": "landing",
+     "ts": "2026-03-10",
+     "amount": 1180.82,
+     "settled": 0.0,
+     "loss": 1180.82
+    }
+   ]
+  }
+ ],
+ "estimated_loss_usd": 214977.34,
+ "rules": [
+  {
+   "id": "AIR-01",
+   "name": "Unbilled landing, parking and passenger fees",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "landing",
+    "parking",
+    "passenger_fee"
+   ],
+   "params": {
+    "grace_days": 15
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Movement recorded by ops but never invoiced (missing flight link, ad-hoc / diverted flights).",
+   "metrics": {
+    "findings": 12,
+    "tp_findings": 10,
+    "incidents": 62,
+    "flagged_records": 75,
+    "true_records": 62,
+    "precision": 0.76,
+    "recall": 0.9194,
+    "fpr": 0.0057,
+    "true_loss_usd": 97712.7815,
+    "est_loss_all_usd": 113512.27,
+    "est_loss_tp_pct": 0.9537,
+    "caught_loss_pct": 0.9158
+   }
+  },
+  {
+   "id": "AIR-02",
+   "name": "Concession revenue-share under-reported",
+   "kind": "share_underreport",
+   "entity": "event",
+   "items": [
+    "concession_sales"
+   ],
+   "params": {
+    "tolerance_pct": 0.02
+   },
+   "logic": "Self-reported revenue is below an independent measurement beyond tolerance. Loss = (measured - reported) x revenue-share rate.",
+   "why_it_leaks": "Tenant-reported monthly sales below the airport's own POS / footfall measurement.",
+   "metrics": {
+    "findings": 6,
+    "tp_findings": 6,
+    "incidents": 9,
+    "flagged_records": 7,
+    "true_records": 9,
+    "precision": 1.0,
+    "recall": 0.7778,
+    "fpr": 0.0,
+    "true_loss_usd": 15568.0197,
+    "est_loss_all_usd": 15251.88,
+    "est_loss_tp_pct": 0.9797,
+    "caught_loss_pct": 0.9797
+   }
+  },
+  {
+   "id": "AIR-03",
+   "name": "Ground handling under-billed",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "ground_handling"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "Turnarounds billed below the rate card (old rate card, wrong aircraft class).",
+   "metrics": {
+    "findings": 12,
+    "tp_findings": 11,
+    "incidents": 32,
+    "flagged_records": 34,
+    "true_records": 32,
+    "precision": 0.9118,
+    "recall": 0.9688,
+    "fpr": 0.0039,
+    "true_loss_usd": 4748.0517,
+    "est_loss_all_usd": 4899.97,
+    "est_loss_tp_pct": 1.0151,
+    "caught_loss_pct": 0.9989
+   }
+  },
+  {
+   "id": "AIR-04",
+   "name": "Airline charges not collected",
+   "kind": "uncollected",
+   "entity": "charge",
+   "items": [
+    "landing",
+    "parking",
+    "passenger_fee",
+    "ground_handling"
+   ],
+   "params": {
+    "grace_days": 15,
+    "tolerance_pct": 0.01
+   },
+   "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+   "why_it_leaks": "Invoices past due plus grace with no or partial payment.",
+   "metrics": {
+    "findings": 12,
+    "tp_findings": 12,
+    "incidents": 92,
+    "flagged_records": 87,
+    "true_records": 92,
+    "precision": 1.0,
+    "recall": 0.9457,
+    "fpr": 0.0,
+    "true_loss_usd": 83702.45,
+    "est_loss_all_usd": 81313.22,
+    "est_loss_tp_pct": 0.9715,
+    "caught_loss_pct": 0.9715
+   }
+  }
+ ]
+}

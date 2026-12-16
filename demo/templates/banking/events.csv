@@ -1,0 +1,4 @@
+event_id,ts,counterparty,item,qty,value,source
+E0000001,2026-01-05,ACC-001,overdraft_fee,1,0.0,system
+E0000002,2026-01-25,ACC-001,overdraft_fee,1,0.0,system
+E0000003,2026-01-30,ACC-001,overdraft_fee,1,0.0,system

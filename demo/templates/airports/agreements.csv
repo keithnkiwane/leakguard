@@ -1,0 +1,4 @@
+agreement_id,counterparty,item,basis,rate
+AG-AL-001-landing,AL-001,landing,per_unit,9.530112
+AG-AL-001-parking,AL-001,parking,per_unit,20.951864
+AG-AL-001-passenger_fee,AL-001,passenger_fee,per_unit,21.823403

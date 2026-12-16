@@ -48,3 +48,8 @@ ol.steps { padding-left:20px; } ol.steps li { margin:3px 0; }
 .radio label { cursor:pointer; }
 .detail-pick { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
 @media (max-width:860px) { .layout { flex-direction:column; } .side { width:auto; flex-direction:row; flex-wrap:wrap; } .side-foot { margin:0; } .cards, .grid2 { grid-template-columns:1fr 1fr; } }
+/* static AI-readable pages */
+td { white-space:normal; vertical-align:top; max-width:420px; }
+table { display:block; overflow-x:auto; margin:8px 0 14px; }
+h3 { font-size:14px; margin:16px 0 6px; }
+main ul, main ol { padding-left:20px; }

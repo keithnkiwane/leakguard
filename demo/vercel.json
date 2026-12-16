@@ -1,3 +1,16 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/schema/:pack",
+      "destination": "/api/schema?pack=:pack"
+    }
+  ],
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "leakguard/**",
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  }
 }

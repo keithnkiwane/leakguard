@@ -1,0 +1,1700 @@
+{
+ "pack": "construction",
+ "title": "Construction",
+ "summary": "Approved change orders and T&M hours never invoiced, materials billed without markup, retention never collected, slow progress billing.",
+ "mapping": {
+  "agreements": "Contract: T&M hourly rate, materials markup %, change-order pricing, retention terms",
+  "events": "Approved change orders (qty x unit price), timesheets (hours), materials receipts (cost in value), retention release dates, completed milestones",
+  "charges": "Progress claims / invoices to the client",
+  "settlements": "Client payments"
+ },
+ "synthetic": true,
+ "rows": {
+  "agreements": 75,
+  "events": 2452,
+  "charges": 2227,
+  "settlements": 1944
+ },
+ "ground_truth_records": 110,
+ "true_loss_usd": 265167.23,
+ "findings": [
+  {
+   "id": "CON-CON-01-0001",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-004",
+   "affected_ids": [
+    "E0000037"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2088.68,
+   "sample_rows": [
+    {
+     "id": "E0000037",
+     "counterparty": "PRJ-004",
+     "item": "change_order",
+     "ts": "2026-01-27",
+     "loss": 2088.6752
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0002",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-005",
+   "affected_ids": [
+    "E0000053"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 10441.03,
+   "sample_rows": [
+    {
+     "id": "E0000053",
+     "counterparty": "PRJ-005",
+     "item": "change_order",
+     "ts": "2026-01-23",
+     "loss": 10441.0276
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0003",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-006",
+   "affected_ids": [
+    "E0000070"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 4196.59,
+   "sample_rows": [
+    {
+     "id": "E0000070",
+     "counterparty": "PRJ-006",
+     "item": "change_order",
+     "ts": "2026-03-24",
+     "loss": 4196.5919
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0004",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-007",
+   "affected_ids": [
+    "E0000080"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2445.4,
+   "sample_rows": [
+    {
+     "id": "E0000080",
+     "counterparty": "PRJ-007",
+     "item": "change_order",
+     "ts": "2026-05-24",
+     "loss": 2445.395
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0005",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-009",
+   "affected_ids": [
+    "E0000109",
+    "E0000111"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 18516.21,
+   "sample_rows": [
+    {
+     "id": "E0000109",
+     "counterparty": "PRJ-009",
+     "item": "change_order",
+     "ts": "2026-05-28",
+     "loss": 8416.4612
+    },
+    {
+     "id": "E0000111",
+     "counterparty": "PRJ-009",
+     "item": "change_order",
+     "ts": "2026-07-13",
+     "loss": 10099.7535
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0006",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-011",
+   "affected_ids": [
+    "E0000127"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 11506.92,
+   "sample_rows": [
+    {
+     "id": "E0000127",
+     "counterparty": "PRJ-011",
+     "item": "change_order",
+     "ts": "2026-01-25",
+     "loss": 11506.9194
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0007",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-012",
+   "affected_ids": [
+    "E0000158"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 8832.24,
+   "sample_rows": [
+    {
+     "id": "E0000158",
+     "counterparty": "PRJ-012",
+     "item": "change_order",
+     "ts": "2026-06-03",
+     "loss": 8832.2432
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0008",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-013",
+   "affected_ids": [
+    "E0000168"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 22602.27,
+   "sample_rows": [
+    {
+     "id": "E0000168",
+     "counterparty": "PRJ-013",
+     "item": "change_order",
+     "ts": "2026-03-01",
+     "loss": 22602.2715
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0009",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-014",
+   "affected_ids": [
+    "E0000184"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 10282.68,
+   "sample_rows": [
+    {
+     "id": "E0000184",
+     "counterparty": "PRJ-014",
+     "item": "change_order",
+     "ts": "2026-05-12",
+     "loss": 10282.6799
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-01-0010",
+   "pack": "construction",
+   "rule_id": "CON-01",
+   "rule": "Unbilled change orders",
+   "leak_type": "CON-01",
+   "counterparty": "PRJ-015",
+   "affected_ids": [
+    "E0000190"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 5912.18,
+   "sample_rows": [
+    {
+     "id": "E0000190",
+     "counterparty": "PRJ-015",
+     "item": "change_order",
+     "ts": "2026-03-10",
+     "loss": 5912.1834
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0011",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-001",
+   "affected_ids": [
+    "E0000233",
+    "E0000253"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 6940.25,
+   "sample_rows": [
+    {
+     "id": "E0000233",
+     "counterparty": "PRJ-001",
+     "item": "tm_hours",
+     "ts": "2026-04-06",
+     "loss": 3817.1381
+    },
+    {
+     "id": "E0000253",
+     "counterparty": "PRJ-001",
+     "item": "tm_hours",
+     "ts": "2026-06-14",
+     "loss": 3123.113
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0012",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-003",
+   "affected_ids": [
+    "E0000382",
+    "E0000384",
+    "E0000395",
+    "E0000417"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 5871.68,
+   "sample_rows": [
+    {
+     "id": "E0000382",
+     "counterparty": "PRJ-003",
+     "item": "tm_hours",
+     "ts": "2026-04-13",
+     "loss": 228.0263
+    },
+    {
+     "id": "E0000384",
+     "counterparty": "PRJ-003",
+     "item": "tm_hours",
+     "ts": "2026-04-15",
+     "loss": 1311.1514
+    },
+    {
+     "id": "E0000395",
+     "counterparty": "PRJ-003",
+     "item": "tm_hours",
+     "ts": "2026-05-14",
+     "loss": 2166.2502
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0013",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-004",
+   "affected_ids": [
+    "E0000472",
+    "E0000475",
+    "E0000477"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 6305.9,
+   "sample_rows": [
+    {
+     "id": "E0000472",
+     "counterparty": "PRJ-004",
+     "item": "tm_hours",
+     "ts": "2026-05-06",
+     "loss": 1319.8398
+    },
+    {
+     "id": "E0000475",
+     "counterparty": "PRJ-004",
+     "item": "tm_hours",
+     "ts": "2026-05-16",
+     "loss": 2126.4086
+    },
+    {
+     "id": "E0000477",
+     "counterparty": "PRJ-004",
+     "item": "tm_hours",
+     "ts": "2026-05-29",
+     "loss": 2859.653
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0014",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-005",
+   "affected_ids": [
+    "E0000499",
+    "E0000516",
+    "E0000535"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 4436.19,
+   "sample_rows": [
+    {
+     "id": "E0000499",
+     "counterparty": "PRJ-005",
+     "item": "tm_hours",
+     "ts": "2026-01-05",
+     "loss": 1478.7302
+    },
+    {
+     "id": "E0000516",
+     "counterparty": "PRJ-005",
+     "item": "tm_hours",
+     "ts": "2026-02-14",
+     "loss": 1293.8889
+    },
+    {
+     "id": "E0000535",
+     "counterparty": "PRJ-005",
+     "item": "tm_hours",
+     "ts": "2026-03-23",
+     "loss": 1663.5715
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0015",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-006",
+   "affected_ids": [
+    "E0000626"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 529.13,
+   "sample_rows": [
+    {
+     "id": "E0000626",
+     "counterparty": "PRJ-006",
+     "item": "tm_hours",
+     "ts": "2026-05-02",
+     "loss": 529.129
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0016",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-007",
+   "affected_ids": [
+    "E0000701",
+    "E0000712"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 2353.91,
+   "sample_rows": [
+    {
+     "id": "E0000701",
+     "counterparty": "PRJ-007",
+     "item": "tm_hours",
+     "ts": "2026-05-09",
+     "loss": 1497.9423
+    },
+    {
+     "id": "E0000712",
+     "counterparty": "PRJ-007",
+     "item": "tm_hours",
+     "ts": "2026-06-16",
+     "loss": 855.967
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0017",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-008",
+   "affected_ids": [
+    "E0000762",
+    "E0000768",
+    "E0000779",
+    "E0000791",
+    "E0000792"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 11298.09,
+   "sample_rows": [
+    {
+     "id": "E0000762",
+     "counterparty": "PRJ-008",
+     "item": "tm_hours",
+     "ts": "2026-03-31",
+     "loss": 2894.5522
+    },
+    {
+     "id": "E0000768",
+     "counterparty": "PRJ-008",
+     "item": "tm_hours",
+     "ts": "2026-04-14",
+     "loss": 2614.4343
+    },
+    {
+     "id": "E0000779",
+     "counterparty": "PRJ-008",
+     "item": "tm_hours",
+     "ts": "2026-05-28",
+     "loss": 746.9812
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0018",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-009",
+   "affected_ids": [
+    "E0000824",
+    "E0000840",
+    "E0000849",
+    "E0000876"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 6892.99,
+   "sample_rows": [
+    {
+     "id": "E0000824",
+     "counterparty": "PRJ-009",
+     "item": "tm_hours",
+     "ts": "2026-02-19",
+     "loss": 2255.8876
+    },
+    {
+     "id": "E0000840",
+     "counterparty": "PRJ-009",
+     "item": "tm_hours",
+     "ts": "2026-04-21",
+     "loss": 1629.2522
+    },
+    {
+     "id": "E0000849",
+     "counterparty": "PRJ-009",
+     "item": "tm_hours",
+     "ts": "2026-05-13",
+     "loss": 939.9532
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0019",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-010",
+   "affected_ids": [
+    "E0000891",
+    "E0000897",
+    "E0000906",
+    "E0000931",
+    "E0000941"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 6732.07,
+   "sample_rows": [
+    {
+     "id": "E0000891",
+     "counterparty": "PRJ-010",
+     "item": "tm_hours",
+     "ts": "2026-01-21",
+     "loss": 1456.9408
+    },
+    {
+     "id": "E0000897",
+     "counterparty": "PRJ-010",
+     "item": "tm_hours",
+     "ts": "2026-02-11",
+     "loss": 452.1541
+    },
+    {
+     "id": "E0000906",
+     "counterparty": "PRJ-010",
+     "item": "tm_hours",
+     "ts": "2026-03-09",
+     "loss": 1858.8555
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0020",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-011",
+   "affected_ids": [
+    "E0000994"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2917.32,
+   "sample_rows": [
+    {
+     "id": "E0000994",
+     "counterparty": "PRJ-011",
+     "item": "tm_hours",
+     "ts": "2026-05-07",
+     "loss": 2917.3184
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0021",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-012",
+   "affected_ids": [
+    "E0001064"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2290.25,
+   "sample_rows": [
+    {
+     "id": "E0001064",
+     "counterparty": "PRJ-012",
+     "item": "tm_hours",
+     "ts": "2026-05-10",
+     "loss": 2290.2511
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0022",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-013",
+   "affected_ids": [
+    "E0001120",
+    "E0001131"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 3402.93,
+   "sample_rows": [
+    {
+     "id": "E0001120",
+     "counterparty": "PRJ-013",
+     "item": "tm_hours",
+     "ts": "2026-03-30",
+     "loss": 1880.5669
+    },
+    {
+     "id": "E0001131",
+     "counterparty": "PRJ-013",
+     "item": "tm_hours",
+     "ts": "2026-04-28",
+     "loss": 1522.3637
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0023",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-014",
+   "affected_ids": [
+    "E0001153",
+    "E0001157",
+    "E0001191",
+    "E0001200"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 5773.57,
+   "sample_rows": [
+    {
+     "id": "E0001153",
+     "counterparty": "PRJ-014",
+     "item": "tm_hours",
+     "ts": "2026-01-05",
+     "loss": 1737.6752
+    },
+    {
+     "id": "E0001157",
+     "counterparty": "PRJ-014",
+     "item": "tm_hours",
+     "ts": "2026-01-23",
+     "loss": 1569.5131
+    },
+    {
+     "id": "E0001191",
+     "counterparty": "PRJ-014",
+     "item": "tm_hours",
+     "ts": "2026-05-02",
+     "loss": 336.3242
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-02-0024",
+   "pack": "construction",
+   "rule_id": "CON-02",
+   "rule": "Unbilled T&M hours",
+   "leak_type": "CON-02",
+   "counterparty": "PRJ-015",
+   "affected_ids": [
+    "E0001244",
+    "E0001296",
+    "E0001300",
+    "E0001301"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 6229.67,
+   "sample_rows": [
+    {
+     "id": "E0001244",
+     "counterparty": "PRJ-015",
+     "item": "tm_hours",
+     "ts": "2026-01-18",
+     "loss": 862.5691
+    },
+    {
+     "id": "E0001296",
+     "counterparty": "PRJ-015",
+     "item": "tm_hours",
+     "ts": "2026-06-14",
+     "loss": 3066.9124
+    },
+    {
+     "id": "E0001300",
+     "counterparty": "PRJ-015",
+     "item": "tm_hours",
+     "ts": "2026-07-02",
+     "loss": 575.0461
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-03-0025",
+   "pack": "construction",
+   "rule_id": "CON-03",
+   "rule": "Retention not collected",
+   "leak_type": "CON-03",
+   "counterparty": "PRJ-009",
+   "affected_ids": [
+    "C0002072",
+    "C0002073"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 18476.54,
+   "sample_rows": [
+    {
+     "id": "C0002072",
+     "counterparty": "PRJ-009",
+     "item": "retention_release",
+     "ts": "2026-07-23",
+     "amount": 14363.78,
+     "settled": 0.0,
+     "loss": 14363.78
+    },
+    {
+     "id": "C0002073",
+     "counterparty": "PRJ-009",
+     "item": "retention_release",
+     "ts": "2026-07-25",
+     "amount": 12626.91,
+     "settled": 8514.15,
+     "loss": 4112.76
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-03-0026",
+   "pack": "construction",
+   "rule_id": "CON-03",
+   "rule": "Retention not collected",
+   "leak_type": "CON-03",
+   "counterparty": "PRJ-010",
+   "affected_ids": [
+    "C0002074"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 22958.11,
+   "sample_rows": [
+    {
+     "id": "C0002074",
+     "counterparty": "PRJ-010",
+     "item": "retention_release",
+     "ts": "2026-05-26",
+     "amount": 22958.11,
+     "settled": 0.0,
+     "loss": 22958.11
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-03-0027",
+   "pack": "construction",
+   "rule_id": "CON-03",
+   "rule": "Retention not collected",
+   "leak_type": "CON-03",
+   "counterparty": "PRJ-015",
+   "affected_ids": [
+    "C0002087"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 11363.29,
+   "sample_rows": [
+    {
+     "id": "C0002087",
+     "counterparty": "PRJ-015",
+     "item": "retention_release",
+     "ts": "2026-05-07",
+     "amount": 11363.29,
+     "settled": 0.0,
+     "loss": 11363.29
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0028",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-001",
+   "affected_ids": [
+    "C0001229",
+    "C0001230",
+    "C0001285"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 2226.76,
+   "sample_rows": [
+    {
+     "id": "C0001229",
+     "counterparty": "PRJ-001",
+     "item": "materials",
+     "ts": "2026-03-06",
+     "expected": 11964.4132,
+     "charged": 11318.06,
+     "loss": 646.3532
+    },
+    {
+     "id": "C0001230",
+     "counterparty": "PRJ-001",
+     "item": "materials",
+     "ts": "2026-02-18",
+     "expected": 10109.047,
+     "charged": 9981.84,
+     "loss": 127.207
+    },
+    {
+     "id": "C0001285",
+     "counterparty": "PRJ-001",
+     "item": "materials",
+     "ts": "2026-08-13",
+     "expected": 10984.1268,
+     "charged": 9530.93,
+     "loss": 1453.1968
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0029",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-002",
+   "affected_ids": [
+    "C0001330",
+    "C0001346"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 2222.69,
+   "sample_rows": [
+    {
+     "id": "C0001330",
+     "counterparty": "PRJ-002",
+     "item": "materials",
+     "ts": "2026-06-18",
+     "expected": 6719.1739,
+     "charged": 6252.02,
+     "loss": 467.1539
+    },
+    {
+     "id": "C0001346",
+     "counterparty": "PRJ-002",
+     "item": "materials",
+     "ts": "2026-07-25",
+     "expected": 12710.1488,
+     "charged": 10954.61,
+     "loss": 1755.5388
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0030",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-003",
+   "affected_ids": [
+    "C0001353",
+    "C0001368"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 525.6,
+   "sample_rows": [
+    {
+     "id": "C0001353",
+     "counterparty": "PRJ-003",
+     "item": "materials",
+     "ts": "2026-02-04",
+     "expected": 1910.647,
+     "charged": 1675.31,
+     "loss": 235.337
+    },
+    {
+     "id": "C0001368",
+     "counterparty": "PRJ-003",
+     "item": "materials",
+     "ts": "2026-03-24",
+     "expected": 1805.918,
+     "charged": 1515.66,
+     "loss": 290.258
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0031",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-004",
+   "affected_ids": [
+    "C0001431",
+    "C0001460"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 1704.28,
+   "sample_rows": [
+    {
+     "id": "C0001431",
+     "counterparty": "PRJ-004",
+     "item": "materials",
+     "ts": "2026-04-10",
+     "expected": 10515.7049,
+     "charged": 8886.06,
+     "loss": 1629.6449
+    },
+    {
+     "id": "C0001460",
+     "counterparty": "PRJ-004",
+     "item": "materials",
+     "ts": "2026-08-02",
+     "expected": 2058.8511,
+     "charged": 1984.22,
+     "loss": 74.6311
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0032",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-006",
+   "affected_ids": [
+    "C0001535",
+    "C0001563",
+    "C0001564",
+    "C0001571"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 2613.92,
+   "sample_rows": [
+    {
+     "id": "C0001535",
+     "counterparty": "PRJ-006",
+     "item": "materials",
+     "ts": "2026-03-07",
+     "expected": 8454.8295,
+     "charged": 7352.44,
+     "loss": 1102.3895
+    },
+    {
+     "id": "C0001563",
+     "counterparty": "PRJ-006",
+     "item": "materials",
+     "ts": "2026-07-18",
+     "expected": 2062.458,
+     "charged": 1943.46,
+     "loss": 118.998
+    },
+    {
+     "id": "C0001564",
+     "counterparty": "PRJ-006",
+     "item": "materials",
+     "ts": "2026-07-04",
+     "expected": 11541.1548,
+     "charged": 10152.33,
+     "loss": 1388.8248
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0033",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-007",
+   "affected_ids": [
+    "C0001583",
+    "C0001600",
+    "C0001613"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 1155.67,
+   "sample_rows": [
+    {
+     "id": "C0001583",
+     "counterparty": "PRJ-007",
+     "item": "materials",
+     "ts": "2026-02-05",
+     "expected": 223.0392,
+     "charged": 208.45,
+     "loss": 14.5892
+    },
+    {
+     "id": "C0001600",
+     "counterparty": "PRJ-007",
+     "item": "materials",
+     "ts": "2026-04-20",
+     "expected": 3538.8955,
+     "charged": 3338.97,
+     "loss": 199.9255
+    },
+    {
+     "id": "C0001613",
+     "counterparty": "PRJ-007",
+     "item": "materials",
+     "ts": "2026-06-01",
+     "expected": 12798.3249,
+     "charged": 11857.17,
+     "loss": 941.1549
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0034",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-008",
+   "affected_ids": [
+    "C0001657",
+    "C0001667",
+    "C0001679",
+    "C0001682",
+    "C0001687"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 2753.08,
+   "sample_rows": [
+    {
+     "id": "C0001657",
+     "counterparty": "PRJ-008",
+     "item": "materials",
+     "ts": "2026-04-12",
+     "expected": 8407.338,
+     "charged": 7266.14,
+     "loss": 1141.198
+    },
+    {
+     "id": "C0001667",
+     "counterparty": "PRJ-008",
+     "item": "materials",
+     "ts": "2026-05-14",
+     "expected": 816.7629,
+     "charged": 755.62,
+     "loss": 61.1429
+    },
+    {
+     "id": "C0001679",
+     "counterparty": "PRJ-008",
+     "item": "materials",
+     "ts": "2026-06-18",
+     "expected": 2189.1754,
+     "charged": 1850.44,
+     "loss": 338.7354
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0035",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-009",
+   "affected_ids": [
+    "C0001695",
+    "C0001705",
+    "C0001708",
+    "C0001712",
+    "C0001721",
+    "C0001725",
+    "C0001733"
+   ],
+   "n_affected": 7,
+   "estimated_loss_usd": 6674.53,
+   "sample_rows": [
+    {
+     "id": "C0001695",
+     "counterparty": "PRJ-009",
+     "item": "materials",
+     "ts": "2026-01-30",
+     "expected": 8568.6917,
+     "charged": 8361.73,
+     "loss": 206.9617
+    },
+    {
+     "id": "C0001705",
+     "counterparty": "PRJ-009",
+     "item": "materials",
+     "ts": "2026-03-01",
+     "expected": 4294.5605,
+     "charged": 4246.42,
+     "loss": 48.1405
+    },
+    {
+     "id": "C0001708",
+     "counterparty": "PRJ-009",
+     "item": "materials",
+     "ts": "2026-03-29",
+     "expected": 14772.4933,
+     "charged": 12981.77,
+     "loss": 1790.7233
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0036",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-010",
+   "affected_ids": [
+    "C0001763",
+    "C0001786",
+    "C0001793"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 3951.43,
+   "sample_rows": [
+    {
+     "id": "C0001763",
+     "counterparty": "PRJ-010",
+     "item": "materials",
+     "ts": "2026-03-02",
+     "expected": 13417.1873,
+     "charged": 11338.68,
+     "loss": 2078.5073
+    },
+    {
+     "id": "C0001786",
+     "counterparty": "PRJ-010",
+     "item": "materials",
+     "ts": "2026-07-06",
+     "expected": 12934.2845,
+     "charged": 11463.59,
+     "loss": 1470.6945
+    },
+    {
+     "id": "C0001793",
+     "counterparty": "PRJ-010",
+     "item": "materials",
+     "ts": "2026-08-26",
+     "expected": 6191.1739,
+     "charged": 5788.95,
+     "loss": 402.2239
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0037",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-011",
+   "affected_ids": [
+    "C0001798",
+    "C0001799",
+    "C0001809",
+    "C0001820",
+    "C0001831"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 5645.24,
+   "sample_rows": [
+    {
+     "id": "C0001798",
+     "counterparty": "PRJ-011",
+     "item": "materials",
+     "ts": "2026-01-31",
+     "expected": 15285.2549,
+     "charged": 12944.84,
+     "loss": 2340.4149
+    },
+    {
+     "id": "C0001799",
+     "counterparty": "PRJ-011",
+     "item": "materials",
+     "ts": "2026-02-12",
+     "expected": 3275.0097,
+     "charged": 2746.6,
+     "loss": 528.4097
+    },
+    {
+     "id": "C0001809",
+     "counterparty": "PRJ-011",
+     "item": "materials",
+     "ts": "2026-03-22",
+     "expected": 12901.7236,
+     "charged": 10849.15,
+     "loss": 2052.5736
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0038",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-012",
+   "affected_ids": [
+    "C0001846",
+    "C0001870",
+    "C0001881"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 851.24,
+   "sample_rows": [
+    {
+     "id": "C0001846",
+     "counterparty": "PRJ-012",
+     "item": "materials",
+     "ts": "2026-01-25",
+     "expected": 1745.3917,
+     "charged": 1701.13,
+     "loss": 44.2617
+    },
+    {
+     "id": "C0001870",
+     "counterparty": "PRJ-012",
+     "item": "materials",
+     "ts": "2026-05-28",
+     "expected": 4633.8505,
+     "charged": 4065.08,
+     "loss": 568.7705
+    },
+    {
+     "id": "C0001881",
+     "counterparty": "PRJ-012",
+     "item": "materials",
+     "ts": "2026-07-06",
+     "expected": 12010.0376,
+     "charged": 11771.83,
+     "loss": 238.2076
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0039",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-013",
+   "affected_ids": [
+    "C0001913"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 257.63,
+   "sample_rows": [
+    {
+     "id": "C0001913",
+     "counterparty": "PRJ-013",
+     "item": "materials",
+     "ts": "2026-04-06",
+     "expected": 1683.0483,
+     "charged": 1425.42,
+     "loss": 257.6283
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0040",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-014",
+   "affected_ids": [
+    "C0001981"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 1353.01,
+   "sample_rows": [
+    {
+     "id": "C0001981",
+     "counterparty": "PRJ-014",
+     "item": "materials",
+     "ts": "2026-06-28",
+     "expected": 12824.3017,
+     "charged": 11471.29,
+     "loss": 1353.0117
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-04-0041",
+   "pack": "construction",
+   "rule_id": "CON-04",
+   "rule": "Materials markup missed",
+   "leak_type": "CON-04",
+   "counterparty": "PRJ-015",
+   "affected_ids": [
+    "C0001999",
+    "C0002039"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 2313.19,
+   "sample_rows": [
+    {
+     "id": "C0001999",
+     "counterparty": "PRJ-015",
+     "item": "materials",
+     "ts": "2026-02-08",
+     "expected": 6605.0049,
+     "charged": 5730.21,
+     "loss": 874.7949
+    },
+    {
+     "id": "C0002039",
+     "counterparty": "PRJ-015",
+     "item": "materials",
+     "ts": "2026-06-14",
+     "expected": 15490.4864,
+     "charged": 14052.09,
+     "loss": 1438.3964
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-05-0042",
+   "pack": "construction",
+   "rule_id": "CON-05",
+   "rule": "Progress billing lag",
+   "leak_type": "CON-05",
+   "counterparty": "PRJ-003",
+   "affected_ids": [
+    "C0002111",
+    "C0002115"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 858.8,
+   "sample_rows": [
+    {
+     "id": "C0002111",
+     "counterparty": "PRJ-003",
+     "item": "progress_milestone",
+     "ts": "2026-04-07",
+     "days_to_bill": 62,
+     "amount": 32878.9,
+     "loss": 345.904
+    },
+    {
+     "id": "C0002115",
+     "counterparty": "PRJ-003",
+     "item": "progress_milestone",
+     "ts": "2026-08-02",
+     "days_to_bill": 95,
+     "amount": 24000.81,
+     "loss": 512.894
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-05-0043",
+   "pack": "construction",
+   "rule_id": "CON-05",
+   "rule": "Progress billing lag",
+   "leak_type": "CON-05",
+   "counterparty": "PRJ-004",
+   "affected_ids": [
+    "C0002127"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2755.24,
+   "sample_rows": [
+    {
+     "id": "C0002127",
+     "counterparty": "PRJ-004",
+     "item": "progress_milestone",
+     "ts": "2026-08-12",
+     "days_to_bill": 101,
+     "amount": 118035.73,
+     "loss": 2755.245
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-05-0044",
+   "pack": "construction",
+   "rule_id": "CON-05",
+   "rule": "Progress billing lag",
+   "leak_type": "CON-05",
+   "counterparty": "PRJ-005",
+   "affected_ids": [
+    "C0002138",
+    "C0002142",
+    "C0002145",
+    "C0002146"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 2563.44,
+   "sample_rows": [
+    {
+     "id": "C0002138",
+     "counterparty": "PRJ-005",
+     "item": "progress_milestone",
+     "ts": "2026-02-25",
+     "days_to_bill": 55,
+     "amount": 77864.55,
+     "loss": 639.9826
+    },
+    {
+     "id": "C0002142",
+     "counterparty": "PRJ-005",
+     "item": "progress_milestone",
+     "ts": "2026-05-13",
+     "days_to_bill": 73,
+     "amount": 82688.14,
+     "loss": 1168.9611
+    },
+    {
+     "id": "C0002145",
+     "counterparty": "PRJ-005",
+     "item": "progress_milestone",
+     "ts": "2026-08-06",
+     "days_to_bill": 115,
+     "amount": 23828.25,
+     "loss": 665.8853
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-05-0045",
+   "pack": "construction",
+   "rule_id": "CON-05",
+   "rule": "Progress billing lag",
+   "leak_type": "CON-05",
+   "counterparty": "PRJ-006",
+   "affected_ids": [
+    "C0002157"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 165.06,
+   "sample_rows": [
+    {
+     "id": "C0002157",
+     "counterparty": "PRJ-006",
+     "item": "progress_milestone",
+     "ts": "2026-04-21",
+     "days_to_bill": 70,
+     "amount": 12551.7,
+     "loss": 165.0635
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-05-0046",
+   "pack": "construction",
+   "rule_id": "CON-05",
+   "rule": "Progress billing lag",
+   "leak_type": "CON-05",
+   "counterparty": "PRJ-007",
+   "affected_ids": [
+    "C0002168",
+    "C0002169"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 472.93,
+   "sample_rows": [
+    {
+     "id": "C0002168",
+     "counterparty": "PRJ-007",
+     "item": "progress_milestone",
+     "ts": "2026-07-07",
+     "days_to_bill": 119,
+     "amount": 10341.31,
+     "loss": 302.5896
+    },
+    {
+     "id": "C0002169",
+     "counterparty": "PRJ-007",
+     "item": "progress_milestone",
+     "ts": "2026-05-24",
+     "days_to_bill": 68,
+     "amount": 13635.02,
+     "loss": 170.3444
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-05-0047",
+   "pack": "construction",
+   "rule_id": "CON-05",
+   "rule": "Progress billing lag",
+   "leak_type": "CON-05",
+   "counterparty": "PRJ-010",
+   "affected_ids": [
+    "C0002205"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 200.26,
+   "sample_rows": [
+    {
+     "id": "C0002205",
+     "counterparty": "PRJ-010",
+     "item": "progress_milestone",
+     "ts": "2026-04-01",
+     "days_to_bill": 45,
+     "amount": 40609.17,
+     "loss": 200.2644
+    }
+   ]
+  },
+  {
+   "id": "CON-CON-05-0048",
+   "pack": "construction",
+   "rule_id": "CON-05",
+   "rule": "Progress billing lag",
+   "leak_type": "CON-05",
+   "counterparty": "PRJ-012",
+   "affected_ids": [
+    "C0002239"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 1926.86,
+   "sample_rows": [
+    {
+     "id": "C0002239",
+     "counterparty": "PRJ-012",
+     "item": "progress_milestone",
+     "ts": "2026-07-24",
+     "days_to_bill": 90,
+     "amount": 97681.31,
+     "loss": 1926.8642
+    }
+   ]
+  }
+ ],
+ "estimated_loss_usd": 264786.95,
+ "rules": [
+  {
+   "id": "CON-01",
+   "name": "Unbilled change orders",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "change_order"
+   ],
+   "params": {
+    "grace_days": 30
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Signed change order never added to a progress claim.",
+   "metrics": {
+    "findings": 10,
+    "tp_findings": 10,
+    "incidents": 11,
+    "flagged_records": 11,
+    "true_records": 11,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 96824.2018,
+    "est_loss_all_usd": 96824.2,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   }
+  },
+  {
+   "id": "CON-02",
+   "name": "Unbilled T&M hours",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "tm_hours"
+   ],
+   "params": {
+    "grace_days": 30
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Approved timesheet hours never invoiced.",
+   "metrics": {
+    "findings": 14,
+    "tp_findings": 14,
+    "incidents": 41,
+    "flagged_records": 41,
+    "true_records": 41,
+    "precision": 0.9268,
+    "recall": 0.9268,
+    "fpr": 0.0028,
+    "true_loss_usd": 73766.9379,
+    "est_loss_all_usd": 71973.95,
+    "est_loss_tp_pct": 0.9757,
+    "caught_loss_pct": 0.9183
+   }
+  },
+  {
+   "id": "CON-03",
+   "name": "Retention not collected",
+   "kind": "uncollected",
+   "entity": "charge",
+   "items": [
+    "retention_release"
+   ],
+   "params": {
+    "grace_days": 30,
+    "tolerance_pct": 0.01
+   },
+   "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+   "why_it_leaks": "Retention became due at practical completion but was never (fully) paid.",
+   "metrics": {
+    "findings": 3,
+    "tp_findings": 3,
+    "incidents": 4,
+    "flagged_records": 4,
+    "true_records": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 52797.94,
+    "est_loss_all_usd": 52797.94,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   }
+  },
+  {
+   "id": "CON-04",
+   "name": "Materials markup missed",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "materials"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "Materials passed through at cost or with less than the contract markup.",
+   "metrics": {
+    "findings": 14,
+    "tp_findings": 14,
+    "incidents": 42,
+    "flagged_records": 43,
+    "true_records": 42,
+    "precision": 0.9535,
+    "recall": 0.9762,
+    "fpr": 0.0025,
+    "true_loss_usd": 32835.5471,
+    "est_loss_all_usd": 34248.27,
+    "est_loss_tp_pct": 1.043,
+    "caught_loss_pct": 0.996
+   }
+  },
+  {
+   "id": "CON-05",
+   "name": "Progress billing lag",
+   "kind": "billing_lag",
+   "entity": "charge",
+   "items": [
+    "progress_milestone"
+   ],
+   "params": {
+    "max_days": 30,
+    "annual_cost_of_capital": 0.12
+   },
+   "logic": "Charge raised more than max_days after the event. Loss = amount x cost of capital x extra days / 365 (an assumption, stated in the rule).",
+   "why_it_leaks": "Milestone completed but claimed more than 30 days later: cash tied up; loss = financing cost at an ASSUMED 12%/yr.",
+   "metrics": {
+    "findings": 7,
+    "tp_findings": 7,
+    "incidents": 12,
+    "flagged_records": 12,
+    "true_records": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 8942.6052,
+    "est_loss_all_usd": 8942.59,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   }
+  }
+ ]
+}

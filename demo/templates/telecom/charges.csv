@@ -1,0 +1,4 @@
+charge_id,event_id,counterparty,item,ts,due_ts,amount,status,approved_by
+C0000001,E0000001,SUB-001,voice_min,2026-01-04,2026-02-03,2.45,billed,
+C0000002,E0000002,SUB-001,voice_min,2026-01-07,2026-02-06,0.14,billed,
+C0000003,E0000003,SUB-001,voice_min,2026-01-05,2026-02-04,2.4,billed,

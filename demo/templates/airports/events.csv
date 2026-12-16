@@ -1,0 +1,4 @@
+event_id,ts,counterparty,item,qty,value,source
+E0000001,2026-01-01,AL-001,landing,194,0.0,system
+E0000002,2026-01-01,AL-001,landing,89,0.0,system
+E0000003,2026-01-03,AL-001,landing,78,0.0,system

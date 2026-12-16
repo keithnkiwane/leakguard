@@ -1,0 +1,2624 @@
+{
+ "pack": "telecom",
+ "title": "Telecom & mobile money",
+ "summary": "Unbilled usage, mis-rated usage, credits without approval and unpaid interconnect invoices (live engine). SIM-box, prepaid, agent float and commission detectors run in the offline full pipeline.",
+ "mapping": {
+  "agreements": "Tariff plans, interconnect rates, agent commission schedule",
+  "events": "CDRs from the switch, mobile-money transactions",
+  "charges": "Billing records, prepaid deductions, commission payouts",
+  "settlements": "Agent float top-ups / reconciliation ledger"
+ },
+ "synthetic": true,
+ "rows": {
+  "agreements": 100,
+  "events": 4268,
+  "charges": 4117,
+  "settlements": 2984
+ },
+ "ground_truth_records": 199,
+ "true_loss_usd": 10582.18,
+ "findings": [
+  {
+   "id": "TEL-TEL-01-0001",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-001",
+   "affected_ids": [
+    "E0000013",
+    "E0000037",
+    "E0003044"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 2.8,
+   "sample_rows": [
+    {
+     "id": "E0000013",
+     "counterparty": "SUB-001",
+     "item": "voice_min",
+     "ts": "2026-01-20",
+     "loss": 1.5231
+    },
+    {
+     "id": "E0000037",
+     "counterparty": "SUB-001",
+     "item": "voice_min",
+     "ts": "2026-03-02",
+     "loss": 1.2462
+    },
+    {
+     "id": "E0003044",
+     "counterparty": "SUB-001",
+     "item": "sms",
+     "ts": "2026-01-29",
+     "loss": 0.0305
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0002",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-002",
+   "affected_ids": [
+    "E0000122",
+    "E0000133"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 2.32,
+   "sample_rows": [
+    {
+     "id": "E0000122",
+     "counterparty": "SUB-002",
+     "item": "voice_min",
+     "ts": "2026-04-06",
+     "loss": 1.967
+    },
+    {
+     "id": "E0000133",
+     "counterparty": "SUB-002",
+     "item": "voice_min",
+     "ts": "2026-04-20",
+     "loss": 0.353
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0003",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-003",
+   "affected_ids": [
+    "E0000195",
+    "E0000200",
+    "E0001943",
+    "E0003122"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 40.94,
+   "sample_rows": [
+    {
+     "id": "E0000195",
+     "counterparty": "SUB-003",
+     "item": "voice_min",
+     "ts": "2026-03-20",
+     "loss": 1.3133
+    },
+    {
+     "id": "E0000200",
+     "counterparty": "SUB-003",
+     "item": "voice_min",
+     "ts": "2026-03-25",
+     "loss": 1.5869
+    },
+    {
+     "id": "E0001943",
+     "counterparty": "SUB-003",
+     "item": "data_mb",
+     "ts": "2026-01-31",
+     "loss": 37.7511
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0004",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-004",
+   "affected_ids": [
+    "E0002001",
+    "E0002024",
+    "E0003156",
+    "E0003189",
+    "E0003190"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 39.76,
+   "sample_rows": [
+    {
+     "id": "E0002001",
+     "counterparty": "SUB-004",
+     "item": "data_mb",
+     "ts": "2026-03-05",
+     "loss": 6.6436
+    },
+    {
+     "id": "E0002024",
+     "counterparty": "SUB-004",
+     "item": "data_mb",
+     "ts": "2026-04-24",
+     "loss": 32.4188
+    },
+    {
+     "id": "E0003156",
+     "counterparty": "SUB-004",
+     "item": "sms",
+     "ts": "2026-01-07",
+     "loss": 0.2178
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0005",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-005",
+   "affected_ids": [
+    "E0000310",
+    "E0000339",
+    "E0002044",
+    "E0003216",
+    "E0003238",
+    "E0003239"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 14.01,
+   "sample_rows": [
+    {
+     "id": "E0000310",
+     "counterparty": "SUB-005",
+     "item": "voice_min",
+     "ts": "2026-01-23",
+     "loss": 0.9158
+    },
+    {
+     "id": "E0000339",
+     "counterparty": "SUB-005",
+     "item": "voice_min",
+     "ts": "2026-03-11",
+     "loss": 1.5818
+    },
+    {
+     "id": "E0002044",
+     "counterparty": "SUB-005",
+     "item": "data_mb",
+     "ts": "2026-02-09",
+     "loss": 10.878
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0006",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-006",
+   "affected_ids": [
+    "E0000372",
+    "E0003270"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 0.88,
+   "sample_rows": [
+    {
+     "id": "E0000372",
+     "counterparty": "SUB-006",
+     "item": "voice_min",
+     "ts": "2026-01-05",
+     "loss": 0.7555
+    },
+    {
+     "id": "E0003270",
+     "counterparty": "SUB-006",
+     "item": "sms",
+     "ts": "2026-04-16",
+     "loss": 0.1228
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0007",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-007",
+   "affected_ids": [
+    "E0000475",
+    "E0002128",
+    "E0002165",
+    "E0003286"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 41.89,
+   "sample_rows": [
+    {
+     "id": "E0000475",
+     "counterparty": "SUB-007",
+     "item": "voice_min",
+     "ts": "2026-03-12",
+     "loss": 0.1368
+    },
+    {
+     "id": "E0002128",
+     "counterparty": "SUB-007",
+     "item": "data_mb",
+     "ts": "2026-01-13",
+     "loss": 13.1945
+    },
+    {
+     "id": "E0002165",
+     "counterparty": "SUB-007",
+     "item": "data_mb",
+     "ts": "2026-03-31",
+     "loss": 27.938
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0008",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-008",
+   "affected_ids": [
+    "E0000532",
+    "E0002216",
+    "E0002222",
+    "E0002223",
+    "E0003326",
+    "E0003327"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 53.64,
+   "sample_rows": [
+    {
+     "id": "E0000532",
+     "counterparty": "SUB-008",
+     "item": "voice_min",
+     "ts": "2026-01-25",
+     "loss": 3.399
+    },
+    {
+     "id": "E0002216",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-03-25",
+     "loss": 31.6489
+    },
+    {
+     "id": "E0002222",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-04-12",
+     "loss": 13.7758
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0009",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-009",
+   "affected_ids": [
+    "E0000626",
+    "E0000632",
+    "E0002256",
+    "E0003378"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 36.72,
+   "sample_rows": [
+    {
+     "id": "E0000626",
+     "counterparty": "SUB-009",
+     "item": "voice_min",
+     "ts": "2026-03-21",
+     "loss": 1.338
+    },
+    {
+     "id": "E0000632",
+     "counterparty": "SUB-009",
+     "item": "voice_min",
+     "ts": "2026-03-27",
+     "loss": 1.687
+    },
+    {
+     "id": "E0002256",
+     "counterparty": "SUB-009",
+     "item": "data_mb",
+     "ts": "2026-03-18",
+     "loss": 33.6547
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0010",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-010",
+   "affected_ids": [
+    "E0000692",
+    "E0000726",
+    "E0003409"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 1.21,
+   "sample_rows": [
+    {
+     "id": "E0000692",
+     "counterparty": "SUB-010",
+     "item": "voice_min",
+     "ts": "2026-03-02",
+     "loss": 0.4589
+    },
+    {
+     "id": "E0000726",
+     "counterparty": "SUB-010",
+     "item": "voice_min",
+     "ts": "2026-04-21",
+     "loss": 0.4262
+    },
+    {
+     "id": "E0003409",
+     "counterparty": "SUB-010",
+     "item": "sms",
+     "ts": "2026-03-18",
+     "loss": 0.3269
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0011",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-011",
+   "affected_ids": [
+    "E0000741",
+    "E0002331",
+    "E0002334"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 31.75,
+   "sample_rows": [
+    {
+     "id": "E0000741",
+     "counterparty": "SUB-011",
+     "item": "voice_min",
+     "ts": "2026-01-18",
+     "loss": 1.9234
+    },
+    {
+     "id": "E0002331",
+     "counterparty": "SUB-011",
+     "item": "data_mb",
+     "ts": "2026-01-20",
+     "loss": 16.4833
+    },
+    {
+     "id": "E0002334",
+     "counterparty": "SUB-011",
+     "item": "data_mb",
+     "ts": "2026-01-27",
+     "loss": 13.3419
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0012",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-012",
+   "affected_ids": [
+    "E0000838",
+    "E0002398",
+    "E0003497"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 10.02,
+   "sample_rows": [
+    {
+     "id": "E0000838",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-03-05",
+     "loss": 0.9774
+    },
+    {
+     "id": "E0002398",
+     "counterparty": "SUB-012",
+     "item": "data_mb",
+     "ts": "2026-02-28",
+     "loss": 8.9207
+    },
+    {
+     "id": "E0003497",
+     "counterparty": "SUB-012",
+     "item": "sms",
+     "ts": "2026-04-07",
+     "loss": 0.1219
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0013",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-013",
+   "affected_ids": [
+    "E0000885",
+    "E0000928",
+    "E0002427",
+    "E0002439",
+    "E0003505",
+    "E0003523"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 47.31,
+   "sample_rows": [
+    {
+     "id": "E0000885",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-01-16",
+     "loss": 1.5001
+    },
+    {
+     "id": "E0000928",
+     "counterparty": "SUB-013",
+     "item": "voice_min",
+     "ts": "2026-03-10",
+     "loss": 1.7928
+    },
+    {
+     "id": "E0002427",
+     "counterparty": "SUB-013",
+     "item": "data_mb",
+     "ts": "2026-01-12",
+     "loss": 30.8015
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0014",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-014",
+   "affected_ids": [
+    "E0000965",
+    "E0000977",
+    "E0001031",
+    "E0002491",
+    "E0002509",
+    "E0002516",
+    "E0002517",
+    "E0002521",
+    "E0002523"
+   ],
+   "n_affected": 9,
+   "estimated_loss_usd": 151.23,
+   "sample_rows": [
+    {
+     "id": "E0000965",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-01-01",
+     "loss": 0.6814
+    },
+    {
+     "id": "E0000977",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-01-18",
+     "loss": 0.5333
+    },
+    {
+     "id": "E0001031",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-04-09",
+     "loss": 0.5629
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0015",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-015",
+   "affected_ids": [
+    "E0001050",
+    "E0001064"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 4.52,
+   "sample_rows": [
+    {
+     "id": "E0001050",
+     "counterparty": "SUB-015",
+     "item": "voice_min",
+     "ts": "2026-01-03",
+     "loss": 1.6291
+    },
+    {
+     "id": "E0001064",
+     "counterparty": "SUB-015",
+     "item": "voice_min",
+     "ts": "2026-02-04",
+     "loss": 2.888
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0016",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-016",
+   "affected_ids": [
+    "E0001146",
+    "E0003616",
+    "E0003618"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 0.33,
+   "sample_rows": [
+    {
+     "id": "E0001146",
+     "counterparty": "SUB-016",
+     "item": "voice_min",
+     "ts": "2026-03-08",
+     "loss": 0.227
+    },
+    {
+     "id": "E0003616",
+     "counterparty": "SUB-016",
+     "item": "sms",
+     "ts": "2026-01-09",
+     "loss": 0.0773
+    },
+    {
+     "id": "E0003618",
+     "counterparty": "SUB-016",
+     "item": "sms",
+     "ts": "2026-01-22",
+     "loss": 0.0258
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0017",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-017",
+   "affected_ids": [
+    "E0001206",
+    "E0001212",
+    "E0003670"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 1.27,
+   "sample_rows": [
+    {
+     "id": "E0001206",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-02-02",
+     "loss": 0.4592
+    },
+    {
+     "id": "E0001212",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-02-12",
+     "loss": 0.6123
+    },
+    {
+     "id": "E0003670",
+     "counterparty": "SUB-017",
+     "item": "sms",
+     "ts": "2026-03-18",
+     "loss": 0.2011
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0018",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-018",
+   "affected_ids": [
+    "E0001276",
+    "E0001288",
+    "E0001331",
+    "E0003692",
+    "E0003698"
+   ],
+   "n_affected": 5,
+   "estimated_loss_usd": 2.82,
+   "sample_rows": [
+    {
+     "id": "E0001276",
+     "counterparty": "SUB-018",
+     "item": "voice_min",
+     "ts": "2026-01-21",
+     "loss": 0.1078
+    },
+    {
+     "id": "E0001288",
+     "counterparty": "SUB-018",
+     "item": "voice_min",
+     "ts": "2026-02-10",
+     "loss": 1.0785
+    },
+    {
+     "id": "E0001331",
+     "counterparty": "SUB-018",
+     "item": "voice_min",
+     "ts": "2026-04-17",
+     "loss": 1.2726
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0019",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-019",
+   "affected_ids": [
+    "E0001395",
+    "E0003757"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 1.83,
+   "sample_rows": [
+    {
+     "id": "E0001395",
+     "counterparty": "SUB-019",
+     "item": "voice_min",
+     "ts": "2026-04-15",
+     "loss": 1.6964
+    },
+    {
+     "id": "E0003757",
+     "counterparty": "SUB-019",
+     "item": "sms",
+     "ts": "2026-04-10",
+     "loss": 0.129
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0020",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-020",
+   "affected_ids": [
+    "E0001453",
+    "E0001454",
+    "E0001469",
+    "E0002773"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 23.71,
+   "sample_rows": [
+    {
+     "id": "E0001453",
+     "counterparty": "SUB-020",
+     "item": "voice_min",
+     "ts": "2026-03-23",
+     "loss": 0.3224
+    },
+    {
+     "id": "E0001454",
+     "counterparty": "SUB-020",
+     "item": "voice_min",
+     "ts": "2026-03-23",
+     "loss": 2.9015
+    },
+    {
+     "id": "E0001469",
+     "counterparty": "SUB-020",
+     "item": "voice_min",
+     "ts": "2026-04-23",
+     "loss": 1.0961
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0021",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-021",
+   "affected_ids": [
+    "E0002824"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 3.79,
+   "sample_rows": [
+    {
+     "id": "E0002824",
+     "counterparty": "SUB-021",
+     "item": "data_mb",
+     "ts": "2026-01-23",
+     "loss": 3.7917
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0022",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-022",
+   "affected_ids": [
+    "E0002854",
+    "E0003855",
+    "E0003883"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 46.39,
+   "sample_rows": [
+    {
+     "id": "E0002854",
+     "counterparty": "SUB-022",
+     "item": "data_mb",
+     "ts": "2026-01-20",
+     "loss": 45.43
+    },
+    {
+     "id": "E0003855",
+     "counterparty": "SUB-022",
+     "item": "sms",
+     "ts": "2026-02-10",
+     "loss": 0.3083
+    },
+    {
+     "id": "E0003883",
+     "counterparty": "SUB-022",
+     "item": "sms",
+     "ts": "2026-04-09",
+     "loss": 0.6509
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0023",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-023",
+   "affected_ids": [
+    "E0002936",
+    "E0003907"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 14.38,
+   "sample_rows": [
+    {
+     "id": "E0002936",
+     "counterparty": "SUB-023",
+     "item": "data_mb",
+     "ts": "2026-04-11",
+     "loss": 14.207
+    },
+    {
+     "id": "E0003907",
+     "counterparty": "SUB-023",
+     "item": "sms",
+     "ts": "2026-03-13",
+     "loss": 0.1724
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0024",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-024",
+   "affected_ids": [
+    "E0001718",
+    "E0001736",
+    "E0001761",
+    "E0001770",
+    "E0001775",
+    "E0002945",
+    "E0002965",
+    "E0003921",
+    "E0003954"
+   ],
+   "n_affected": 9,
+   "estimated_loss_usd": 36.34,
+   "sample_rows": [
+    {
+     "id": "E0001718",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-01-28",
+     "loss": 1.7926
+    },
+    {
+     "id": "E0001736",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-02-24",
+     "loss": 0.1559
+    },
+    {
+     "id": "E0001761",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-04-07",
+     "loss": 0.7794
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-01-0025",
+   "pack": "telecom",
+   "rule_id": "TEL-01",
+   "rule": "Unbilled usage",
+   "leak_type": "TEL-01",
+   "counterparty": "SUB-025",
+   "affected_ids": [
+    "E0001824",
+    "E0001840"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 7.69,
+   "sample_rows": [
+    {
+     "id": "E0001824",
+     "counterparty": "SUB-025",
+     "item": "voice_min",
+     "ts": "2026-03-02",
+     "loss": 3.4345
+    },
+    {
+     "id": "E0001840",
+     "counterparty": "SUB-025",
+     "item": "voice_min",
+     "ts": "2026-04-01",
+     "loss": 4.2558
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0026",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-001",
+   "affected_ids": [
+    "C0000014",
+    "C0000019",
+    "C0000046",
+    "C0001846"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 9.01,
+   "sample_rows": [
+    {
+     "id": "C0000014",
+     "counterparty": "SUB-001",
+     "item": "voice_min",
+     "ts": "2026-01-23",
+     "expected": 1.8462,
+     "charged": 1.67,
+     "loss": 0.1762
+    },
+    {
+     "id": "C0000019",
+     "counterparty": "SUB-001",
+     "item": "voice_min",
+     "ts": "2026-02-07",
+     "expected": 2.7692,
+     "charged": 2.37,
+     "loss": 0.3992
+    },
+    {
+     "id": "C0000046",
+     "counterparty": "SUB-001",
+     "item": "voice_min",
+     "ts": "2026-03-18",
+     "expected": 0.5077,
+     "charged": 0.44,
+     "loss": 0.0677
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0027",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-002",
+   "affected_ids": [
+    "C0001889",
+    "C0003024"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 11.94,
+   "sample_rows": [
+    {
+     "id": "C0001889",
+     "counterparty": "SUB-002",
+     "item": "data_mb",
+     "ts": "2026-04-01",
+     "expected": 34.6372,
+     "charged": 22.8,
+     "loss": 11.8372
+    },
+    {
+     "id": "C0003024",
+     "counterparty": "SUB-002",
+     "item": "sms",
+     "ts": "2026-01-02",
+     "expected": 0.2506,
+     "charged": 0.15,
+     "loss": 0.1006
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0028",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-004",
+   "affected_ids": [
+    "C0000244"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.14,
+   "sample_rows": [
+    {
+     "id": "C0000244",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-02-07",
+     "expected": 0.4872,
+     "charged": 0.35,
+     "loss": 0.1372
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0029",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-005",
+   "affected_ids": [
+    "C0002003",
+    "C0002013",
+    "C0003171"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 4.45,
+   "sample_rows": [
+    {
+     "id": "C0002003",
+     "counterparty": "SUB-005",
+     "item": "data_mb",
+     "ts": "2026-01-20",
+     "expected": 4.7449,
+     "charged": 3.3,
+     "loss": 1.4449
+    },
+    {
+     "id": "C0002013",
+     "counterparty": "SUB-005",
+     "item": "data_mb",
+     "ts": "2026-02-28",
+     "expected": 11.1629,
+     "charged": 8.31,
+     "loss": 2.8529
+    },
+    {
+     "id": "C0003171",
+     "counterparty": "SUB-005",
+     "item": "sms",
+     "ts": "2026-03-18",
+     "expected": 0.5637,
+     "charged": 0.41,
+     "loss": 0.1537
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0030",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-007",
+   "affected_ids": [
+    "C0000485",
+    "C0002104",
+    "C0003246"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 12.28,
+   "sample_rows": [
+    {
+     "id": "C0000485",
+     "counterparty": "SUB-007",
+     "item": "voice_min",
+     "ts": "2026-03-24",
+     "expected": 0.9118,
+     "charged": 0.48,
+     "loss": 0.4318
+    },
+    {
+     "id": "C0002104",
+     "counterparty": "SUB-007",
+     "item": "data_mb",
+     "ts": "2026-02-14",
+     "expected": 27.0688,
+     "charged": 15.33,
+     "loss": 11.7388
+    },
+    {
+     "id": "C0003246",
+     "counterparty": "SUB-007",
+     "item": "sms",
+     "ts": "2026-03-27",
+     "expected": 0.2932,
+     "charged": 0.18,
+     "loss": 0.1132
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0031",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-008",
+   "affected_ids": [
+    "C0002140",
+    "C0002148",
+    "C0002162",
+    "C0002166"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 19.37,
+   "sample_rows": [
+    {
+     "id": "C0002140",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-01-19",
+     "expected": 12.9908,
+     "charged": 11.54,
+     "loss": 1.4508
+    },
+    {
+     "id": "C0002148",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-01-28",
+     "expected": 10.5128,
+     "charged": 6.92,
+     "loss": 3.5928
+    },
+    {
+     "id": "C0002162",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-02-22",
+     "expected": 31.0232,
+     "charged": 17.71,
+     "loss": 13.3132
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0032",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-009",
+   "affected_ids": [
+    "C0002196"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 1.51,
+   "sample_rows": [
+    {
+     "id": "C0002196",
+     "counterparty": "SUB-009",
+     "item": "data_mb",
+     "ts": "2026-01-18",
+     "expected": 26.701,
+     "charged": 25.19,
+     "loss": 1.511
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0033",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-010",
+   "affected_ids": [
+    "C0000675",
+    "C0000692",
+    "C0000717",
+    "C0002242"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 3.08,
+   "sample_rows": [
+    {
+     "id": "C0000675",
+     "counterparty": "SUB-010",
+     "item": "voice_min",
+     "ts": "2026-02-20",
+     "expected": 0.6228,
+     "charged": 0.34,
+     "loss": 0.2828
+    },
+    {
+     "id": "C0000692",
+     "counterparty": "SUB-010",
+     "item": "voice_min",
+     "ts": "2026-03-10",
+     "expected": 0.3934,
+     "charged": 0.26,
+     "loss": 0.1334
+    },
+    {
+     "id": "C0000717",
+     "counterparty": "SUB-010",
+     "item": "voice_min",
+     "ts": "2026-04-19",
+     "expected": 1.5735,
+     "charged": 1.43,
+     "loss": 0.1435
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0034",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-011",
+   "affected_ids": [
+    "C0000728",
+    "C0000778",
+    "C0002294",
+    "C0002296",
+    "C0002302",
+    "C0002309"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 17.39,
+   "sample_rows": [
+    {
+     "id": "C0000728",
+     "counterparty": "SUB-011",
+     "item": "voice_min",
+     "ts": "2026-01-11",
+     "expected": 2.0871,
+     "charged": 1.17,
+     "loss": 0.9171
+    },
+    {
+     "id": "C0000778",
+     "counterparty": "SUB-011",
+     "item": "voice_min",
+     "ts": "2026-04-23",
+     "expected": 0.6139,
+     "charged": 0.36,
+     "loss": 0.2539
+    },
+    {
+     "id": "C0002294",
+     "counterparty": "SUB-011",
+     "item": "data_mb",
+     "ts": "2026-01-31",
+     "expected": 14.2927,
+     "charged": 10.67,
+     "loss": 3.6227
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0035",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-012",
+   "affected_ids": [
+    "C0000808",
+    "C0000848"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 0.55,
+   "sample_rows": [
+    {
+     "id": "C0000808",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-02-07",
+     "expected": 0.9448,
+     "charged": 0.49,
+     "loss": 0.4548
+    },
+    {
+     "id": "C0000848",
+     "counterparty": "SUB-012",
+     "item": "voice_min",
+     "ts": "2026-04-12",
+     "expected": 1.3358,
+     "charged": 1.24,
+     "loss": 0.0958
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0036",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-013",
+   "affected_ids": [
+    "C0002403"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 8.72,
+   "sample_rows": [
+    {
+     "id": "C0002403",
+     "counterparty": "SUB-013",
+     "item": "data_mb",
+     "ts": "2026-02-23",
+     "expected": 20.1349,
+     "charged": 11.41,
+     "loss": 8.7249
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0037",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-014",
+   "affected_ids": [
+    "C0001019",
+    "C0002444"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 0.59,
+   "sample_rows": [
+    {
+     "id": "C0001019",
+     "counterparty": "SUB-014",
+     "item": "voice_min",
+     "ts": "2026-04-16",
+     "expected": 1.4221,
+     "charged": 0.89,
+     "loss": 0.5321
+    },
+    {
+     "id": "C0002444",
+     "counterparty": "SUB-014",
+     "item": "data_mb",
+     "ts": "2026-01-27",
+     "expected": 1.5977,
+     "charged": 1.54,
+     "loss": 0.0577
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0038",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-016",
+   "affected_ids": [
+    "C0001109",
+    "C0001144",
+    "C0002533",
+    "C0002554"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 9.9,
+   "sample_rows": [
+    {
+     "id": "C0001109",
+     "counterparty": "SUB-016",
+     "item": "voice_min",
+     "ts": "2026-01-23",
+     "expected": 1.3116,
+     "charged": 1.0,
+     "loss": 0.3116
+    },
+    {
+     "id": "C0001144",
+     "counterparty": "SUB-016",
+     "item": "voice_min",
+     "ts": "2026-04-09",
+     "expected": 1.0089,
+     "charged": 0.67,
+     "loss": 0.3389
+    },
+    {
+     "id": "C0002533",
+     "counterparty": "SUB-016",
+     "item": "data_mb",
+     "ts": "2026-01-13",
+     "expected": 22.8858,
+     "charged": 20.9,
+     "loss": 1.9858
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0039",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-017",
+   "affected_ids": [
+    "C0001199",
+    "C0001200",
+    "C0001202",
+    "C0002582",
+    "C0002620",
+    "C0003593"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 17.45,
+   "sample_rows": [
+    {
+     "id": "C0001199",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-02-27",
+     "expected": 1.3011,
+     "charged": 0.92,
+     "loss": 0.3811
+    },
+    {
+     "id": "C0001200",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-02-28",
+     "expected": 2.3727,
+     "charged": 1.46,
+     "loss": 0.9127
+    },
+    {
+     "id": "C0001202",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-02-27",
+     "expected": 3.2911,
+     "charged": 2.53,
+     "loss": 0.7611
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0040",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-018",
+   "affected_ids": [
+    "C0002630"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.53,
+   "sample_rows": [
+    {
+     "id": "C0002630",
+     "counterparty": "SUB-018",
+     "item": "data_mb",
+     "ts": "2026-01-19",
+     "expected": 1.5426,
+     "charged": 1.01,
+     "loss": 0.5326
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0041",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-019",
+   "affected_ids": [
+    "C0001360",
+    "C0002704"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 1.07,
+   "sample_rows": [
+    {
+     "id": "C0001360",
+     "counterparty": "SUB-019",
+     "item": "voice_min",
+     "ts": "2026-03-27",
+     "expected": 1.3108,
+     "charged": 1.21,
+     "loss": 0.1008
+    },
+    {
+     "id": "C0002704",
+     "counterparty": "SUB-019",
+     "item": "data_mb",
+     "ts": "2026-03-13",
+     "expected": 2.4432,
+     "charged": 1.47,
+     "loss": 0.9732
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0042",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-020",
+   "affected_ids": [
+    "C0001402",
+    "C0001404",
+    "C0002730",
+    "C0002732",
+    "C0002748",
+    "C0002765"
+   ],
+   "n_affected": 6,
+   "estimated_loss_usd": 15.4,
+   "sample_rows": [
+    {
+     "id": "C0001402",
+     "counterparty": "SUB-020",
+     "item": "voice_min",
+     "ts": "2026-02-06",
+     "expected": 2.4501,
+     "charged": 2.11,
+     "loss": 0.3401
+    },
+    {
+     "id": "C0001404",
+     "counterparty": "SUB-020",
+     "item": "voice_min",
+     "ts": "2026-02-10",
+     "expected": 0.3224,
+     "charged": 0.2,
+     "loss": 0.1224
+    },
+    {
+     "id": "C0002730",
+     "counterparty": "SUB-020",
+     "item": "data_mb",
+     "ts": "2026-02-01",
+     "expected": 1.6146,
+     "charged": 0.98,
+     "loss": 0.6346
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0043",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-021",
+   "affected_ids": [
+    "C0001455"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.05,
+   "sample_rows": [
+    {
+     "id": "C0001455",
+     "counterparty": "SUB-021",
+     "item": "voice_min",
+     "ts": "2026-01-16",
+     "expected": 0.712,
+     "charged": 0.66,
+     "loss": 0.052
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0044",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-022",
+   "affected_ids": [
+    "C0001555",
+    "C0002821"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 1.78,
+   "sample_rows": [
+    {
+     "id": "C0001555",
+     "counterparty": "SUB-022",
+     "item": "voice_min",
+     "ts": "2026-03-14",
+     "expected": 1.0948,
+     "charged": 0.8,
+     "loss": 0.2948
+    },
+    {
+     "id": "C0002821",
+     "counterparty": "SUB-022",
+     "item": "data_mb",
+     "ts": "2026-03-17",
+     "expected": 23.7171,
+     "charged": 22.23,
+     "loss": 1.4871
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0045",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-023",
+   "affected_ids": [
+    "C0002865",
+    "C0002881",
+    "C0002886"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 21.06,
+   "sample_rows": [
+    {
+     "id": "C0002865",
+     "counterparty": "SUB-023",
+     "item": "data_mb",
+     "ts": "2026-02-18",
+     "expected": 22.1609,
+     "charged": 19.42,
+     "loss": 2.7409
+    },
+    {
+     "id": "C0002881",
+     "counterparty": "SUB-023",
+     "item": "data_mb",
+     "ts": "2026-04-02",
+     "expected": 34.5813,
+     "charged": 26.8,
+     "loss": 7.7813
+    },
+    {
+     "id": "C0002886",
+     "counterparty": "SUB-023",
+     "item": "data_mb",
+     "ts": "2026-04-07",
+     "expected": 35.6464,
+     "charged": 25.11,
+     "loss": 10.5364
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0046",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-024",
+   "affected_ids": [
+    "C0001686",
+    "C0001698",
+    "C0001727",
+    "C0002924"
+   ],
+   "n_affected": 4,
+   "estimated_loss_usd": 9.84,
+   "sample_rows": [
+    {
+     "id": "C0001686",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-01-24",
+     "expected": 1.0912,
+     "charged": 1.03,
+     "loss": 0.0612
+    },
+    {
+     "id": "C0001698",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-02-09",
+     "expected": 2.0264,
+     "charged": 1.46,
+     "loss": 0.5664
+    },
+    {
+     "id": "C0001727",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-03-30",
+     "expected": 2.7279,
+     "charged": 2.43,
+     "loss": 0.2979
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-02-0047",
+   "pack": "telecom",
+   "rule_id": "TEL-02",
+   "rule": "Mis-rated usage",
+   "leak_type": "TEL-02",
+   "counterparty": "SUB-025",
+   "affected_ids": [
+    "C0003892"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.07,
+   "sample_rows": [
+    {
+     "id": "C0003892",
+     "counterparty": "SUB-025",
+     "item": "sms",
+     "ts": "2026-01-12",
+     "expected": 0.3817,
+     "charged": 0.31,
+     "loss": 0.0717
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0048",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-001",
+   "affected_ids": [
+    "C0000024"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.88,
+   "sample_rows": [
+    {
+     "id": "C0000024",
+     "counterparty": "SUB-001",
+     "item": "voice_min",
+     "ts": "2026-02-08",
+     "loss": 0.8769
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0049",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-002",
+   "affected_ids": [
+    "C0000095",
+    "C0003052",
+    "C0003054"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 1.5,
+   "sample_rows": [
+    {
+     "id": "C0000095",
+     "counterparty": "SUB-002",
+     "item": "voice_min",
+     "ts": "2026-02-09",
+     "loss": 1.0591
+    },
+    {
+     "id": "C0003052",
+     "counterparty": "SUB-002",
+     "item": "sms",
+     "ts": "2026-03-04",
+     "loss": 0.4177
+    },
+    {
+     "id": "C0003054",
+     "counterparty": "SUB-002",
+     "item": "sms",
+     "ts": "2026-03-08",
+     "loss": 0.0278
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0050",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-004",
+   "affected_ids": [
+    "C0000233",
+    "C0000295",
+    "C0001976"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 39.84,
+   "sample_rows": [
+    {
+     "id": "C0000233",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-01-25",
+     "loss": 2.2587
+    },
+    {
+     "id": "C0000295",
+     "counterparty": "SUB-004",
+     "item": "voice_min",
+     "ts": "2026-04-21",
+     "loss": 1.1515
+    },
+    {
+     "id": "C0001976",
+     "counterparty": "SUB-004",
+     "item": "data_mb",
+     "ts": "2026-03-14",
+     "loss": 36.4275
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0051",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-005",
+   "affected_ids": [
+    "C0000345",
+    "C0003168"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 2.01,
+   "sample_rows": [
+    {
+     "id": "C0000345",
+     "counterparty": "SUB-005",
+     "item": "voice_min",
+     "ts": "2026-03-24",
+     "loss": 1.8315
+    },
+    {
+     "id": "C0003168",
+     "counterparty": "SUB-005",
+     "item": "sms",
+     "ts": "2026-03-06",
+     "loss": 0.1761
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0052",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-006",
+   "affected_ids": [
+    "C0000388",
+    "C0000424"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 4.63,
+   "sample_rows": [
+    {
+     "id": "C0000388",
+     "counterparty": "SUB-006",
+     "item": "voice_min",
+     "ts": "2026-02-17",
+     "loss": 2.5183
+    },
+    {
+     "id": "C0000424",
+     "counterparty": "SUB-006",
+     "item": "voice_min",
+     "ts": "2026-04-16",
+     "loss": 2.1154
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0053",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-007",
+   "affected_ids": [
+    "C0000455"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2.46,
+   "sample_rows": [
+    {
+     "id": "C0000455",
+     "counterparty": "SUB-007",
+     "item": "voice_min",
+     "ts": "2026-02-14",
+     "loss": 2.4618
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0054",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-008",
+   "affected_ids": [
+    "C0000526",
+    "C0002149",
+    "C0002172"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 29.91,
+   "sample_rows": [
+    {
+     "id": "C0000526",
+     "counterparty": "SUB-008",
+     "item": "voice_min",
+     "ts": "2026-01-25",
+     "loss": 1.2085
+    },
+    {
+     "id": "C0002149",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-02-02",
+     "loss": 18.0448
+    },
+    {
+     "id": "C0002172",
+     "counterparty": "SUB-008",
+     "item": "data_mb",
+     "ts": "2026-03-10",
+     "loss": 10.66
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0055",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-009",
+   "affected_ids": [
+    "C0000594",
+    "C0002205"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 30.75,
+   "sample_rows": [
+    {
+     "id": "C0000594",
+     "counterparty": "SUB-009",
+     "item": "voice_min",
+     "ts": "2026-01-28",
+     "loss": 2.327
+    },
+    {
+     "id": "C0002205",
+     "counterparty": "SUB-009",
+     "item": "data_mb",
+     "ts": "2026-02-02",
+     "loss": 28.4226
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0056",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-011",
+   "affected_ids": [
+    "C0000747",
+    "C0002315",
+    "C0002316"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 20.57,
+   "sample_rows": [
+    {
+     "id": "C0000747",
+     "counterparty": "SUB-011",
+     "item": "voice_min",
+     "ts": "2026-02-17",
+     "loss": 2.3327
+    },
+    {
+     "id": "C0002315",
+     "counterparty": "SUB-011",
+     "item": "data_mb",
+     "ts": "2026-03-16",
+     "loss": 9.8575
+    },
+    {
+     "id": "C0002316",
+     "counterparty": "SUB-011",
+     "item": "data_mb",
+     "ts": "2026-03-20",
+     "loss": 8.3831
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0057",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-013",
+   "affected_ids": [
+    "C0003477"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.05,
+   "sample_rows": [
+    {
+     "id": "C0003477",
+     "counterparty": "SUB-013",
+     "item": "sms",
+     "ts": "2026-04-17",
+     "loss": 0.0474
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0058",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-015",
+   "affected_ids": [
+    "C0002517",
+    "C0003532"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 43.25,
+   "sample_rows": [
+    {
+     "id": "C0002517",
+     "counterparty": "SUB-015",
+     "item": "data_mb",
+     "ts": "2026-04-15",
+     "loss": 43.0478
+    },
+    {
+     "id": "C0003532",
+     "counterparty": "SUB-015",
+     "item": "sms",
+     "ts": "2026-03-06",
+     "loss": 0.1975
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0059",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-016",
+   "affected_ids": [
+    "C0001131"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 1.41,
+   "sample_rows": [
+    {
+     "id": "C0001131",
+     "counterparty": "SUB-016",
+     "item": "voice_min",
+     "ts": "2026-03-12",
+     "loss": 1.4125
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0060",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-017",
+   "affected_ids": [
+    "C0001188",
+    "C0001236",
+    "C0003617"
+   ],
+   "n_affected": 3,
+   "estimated_loss_usd": 1.87,
+   "sample_rows": [
+    {
+     "id": "C0001188",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-02-05",
+     "loss": 0.3062
+    },
+    {
+     "id": "C0001236",
+     "counterparty": "SUB-017",
+     "item": "voice_min",
+     "ts": "2026-04-24",
+     "loss": 1.0715
+    },
+    {
+     "id": "C0003617",
+     "counterparty": "SUB-017",
+     "item": "sms",
+     "ts": "2026-04-29",
+     "loss": 0.4885
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0061",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-018",
+   "affected_ids": [
+    "C0001259",
+    "C0002658"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 3.84,
+   "sample_rows": [
+    {
+     "id": "C0001259",
+     "counterparty": "SUB-018",
+     "item": "voice_min",
+     "ts": "2026-02-03",
+     "loss": 1.2294
+    },
+    {
+     "id": "C0002658",
+     "counterparty": "SUB-018",
+     "item": "data_mb",
+     "ts": "2026-03-26",
+     "loss": 2.6124
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0062",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-019",
+   "affected_ids": [
+    "C0001322"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.35,
+   "sample_rows": [
+    {
+     "id": "C0001322",
+     "counterparty": "SUB-019",
+     "item": "voice_min",
+     "ts": "2026-01-12",
+     "loss": 0.347
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0063",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-020",
+   "affected_ids": [
+    "C0003708"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 0.03,
+   "sample_rows": [
+    {
+     "id": "C0003708",
+     "counterparty": "SUB-020",
+     "item": "sms",
+     "ts": "2026-02-03",
+     "loss": 0.031
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0064",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-021",
+   "affected_ids": [
+    "C0001459",
+    "C0003774"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 0.7,
+   "sample_rows": [
+    {
+     "id": "C0001459",
+     "counterparty": "SUB-021",
+     "item": "voice_min",
+     "ts": "2026-01-25",
+     "loss": 0.534
+    },
+    {
+     "id": "C0003774",
+     "counterparty": "SUB-021",
+     "item": "sms",
+     "ts": "2026-04-25",
+     "loss": 0.1632
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0065",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-022",
+   "affected_ids": [
+    "C0003777",
+    "C0003811"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 0.92,
+   "sample_rows": [
+    {
+     "id": "C0003777",
+     "counterparty": "SUB-022",
+     "item": "sms",
+     "ts": "2026-01-10",
+     "loss": 0.4453
+    },
+    {
+     "id": "C0003811",
+     "counterparty": "SUB-022",
+     "item": "sms",
+     "ts": "2026-03-23",
+     "loss": 0.4796
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-03-0066",
+   "pack": "telecom",
+   "rule_id": "TEL-03",
+   "rule": "Credits / waivers without approval",
+   "leak_type": "TEL-03",
+   "counterparty": "SUB-024",
+   "affected_ids": [
+    "C0001675",
+    "C0001746"
+   ],
+   "n_affected": 2,
+   "estimated_loss_usd": 4.36,
+   "sample_rows": [
+    {
+     "id": "C0001675",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-01-10",
+     "loss": 3.5852
+    },
+    {
+     "id": "C0001746",
+     "counterparty": "SUB-024",
+     "item": "voice_min",
+     "ts": "2026-04-24",
+     "loss": 0.7794
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0067",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-001",
+   "affected_ids": [
+    "C0003927"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 1343.26,
+   "sample_rows": [
+    {
+     "id": "C0003927",
+     "counterparty": "SUB-001",
+     "item": "interconnect_termination",
+     "ts": "2026-02-10",
+     "amount": 1343.26,
+     "settled": 0.0,
+     "loss": 1343.26
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0068",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-004",
+   "affected_ids": [
+    "C0003964"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 1599.58,
+   "sample_rows": [
+    {
+     "id": "C0003964",
+     "counterparty": "SUB-004",
+     "item": "interconnect_termination",
+     "ts": "2026-02-27",
+     "amount": 1599.58,
+     "settled": 0.0,
+     "loss": 1599.58
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0069",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-005",
+   "affected_ids": [
+    "C0003974"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 382.56,
+   "sample_rows": [
+    {
+     "id": "C0003974",
+     "counterparty": "SUB-005",
+     "item": "interconnect_termination",
+     "ts": "2026-03-16",
+     "amount": 1687.82,
+     "settled": 1305.26,
+     "loss": 382.56
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0070",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-007",
+   "affected_ids": [
+    "C0003997"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 286.89,
+   "sample_rows": [
+    {
+     "id": "C0003997",
+     "counterparty": "SUB-007",
+     "item": "interconnect_termination",
+     "ts": "2026-02-25",
+     "amount": 286.89,
+     "settled": 0.0,
+     "loss": 286.89
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0071",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-010",
+   "affected_ids": [
+    "C0004024"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 255.45,
+   "sample_rows": [
+    {
+     "id": "C0004024",
+     "counterparty": "SUB-010",
+     "item": "interconnect_termination",
+     "ts": "2026-03-23",
+     "amount": 343.99,
+     "settled": 88.54,
+     "loss": 255.45
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0072",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-015",
+   "affected_ids": [
+    "C0004074"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 482.9,
+   "sample_rows": [
+    {
+     "id": "C0004074",
+     "counterparty": "SUB-015",
+     "item": "interconnect_termination",
+     "ts": "2026-02-09",
+     "amount": 1241.5,
+     "settled": 758.6,
+     "loss": 482.9
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0073",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-017",
+   "affected_ids": [
+    "C0004103"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 765.39,
+   "sample_rows": [
+    {
+     "id": "C0004103",
+     "counterparty": "SUB-017",
+     "item": "interconnect_termination",
+     "ts": "2026-04-11",
+     "amount": 765.39,
+     "settled": 0.0,
+     "loss": 765.39
+    }
+   ]
+  },
+  {
+   "id": "TEL-TEL-04-0074",
+   "pack": "telecom",
+   "rule_id": "TEL-04",
+   "rule": "Interconnect / wholesale not collected",
+   "leak_type": "TEL-04",
+   "counterparty": "SUB-018",
+   "affected_ids": [
+    "C0004114"
+   ],
+   "n_affected": 1,
+   "estimated_loss_usd": 2910.99,
+   "sample_rows": [
+    {
+     "id": "C0004114",
+     "counterparty": "SUB-018",
+     "item": "interconnect_termination",
+     "ts": "2026-03-14",
+     "amount": 2910.99,
+     "settled": 0.0,
+     "loss": 2910.99
+    }
+   ]
+  }
+ ],
+ "estimated_loss_usd": 9000.08,
+ "rules": [
+  {
+   "id": "TEL-01",
+   "name": "Unbilled usage",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "voice_min",
+    "data_mb",
+    "sms"
+   ],
+   "params": {
+    "grace_days": 4
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Usage record (CDR) from the switch never reached billing (lost mediation file, failed rating).",
+   "metrics": {
+    "findings": 25,
+    "tp_findings": 23,
+    "incidents": 77,
+    "flagged_records": 96,
+    "true_records": 77,
+    "precision": 0.7812,
+    "recall": 0.974,
+    "fpr": 0.0054,
+    "true_loss_usd": 532.3555,
+    "est_loss_all_usd": 617.55,
+    "est_loss_tp_pct": 1.1506,
+    "caught_loss_pct": 0.987
+   }
+  },
+  {
+   "id": "TEL-02",
+   "name": "Mis-rated usage",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "voice_min",
+    "data_mb",
+    "sms"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "Usage billed below the subscriber's tariff (wrong plan, expired promo still applied).",
+   "metrics": {
+    "findings": 22,
+    "tp_findings": 20,
+    "incidents": 76,
+    "flagged_records": 63,
+    "true_records": 76,
+    "precision": 0.8571,
+    "recall": 0.7105,
+    "fpr": 0.0024,
+    "true_loss_usd": 161.4387,
+    "est_loss_all_usd": 166.18,
+    "est_loss_tp_pct": 1.0197,
+    "caught_loss_pct": 0.9973
+   }
+  },
+  {
+   "id": "TEL-03",
+   "name": "Credits / waivers without approval",
+   "kind": "unapproved_waiver",
+   "entity": "charge",
+   "items": [
+    "voice_min",
+    "data_mb",
+    "sms"
+   ],
+   "params": {},
+   "logic": "Charge was waived or written off with no named approver. Loss = expected value.",
+   "why_it_leaks": "Charge credited back by care or billing staff with no named approver.",
+   "metrics": {
+    "findings": 19,
+    "tp_findings": 19,
+    "incidents": 37,
+    "flagged_records": 37,
+    "true_records": 37,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 189.3364,
+    "est_loss_all_usd": 189.33,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   }
+  },
+  {
+   "id": "TEL-04",
+   "name": "Interconnect / wholesale not collected",
+   "kind": "uncollected",
+   "entity": "charge",
+   "items": [
+    "interconnect_termination"
+   ],
+   "params": {
+    "grace_days": 15,
+    "tolerance_pct": 0.01
+   },
+   "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+   "why_it_leaks": "Termination invoices to other carriers past due and unpaid or short-paid.",
+   "metrics": {
+    "findings": 8,
+    "tp_findings": 8,
+    "incidents": 9,
+    "flagged_records": 8,
+    "true_records": 9,
+    "precision": 1.0,
+    "recall": 0.8889,
+    "fpr": 0.0,
+    "true_loss_usd": 9699.05,
+    "est_loss_all_usd": 8027.02,
+    "est_loss_tp_pct": 0.8276,
+    "caught_loss_pct": 0.8276
+   }
+  }
+ ]
+}

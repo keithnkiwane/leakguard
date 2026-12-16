@@ -1,7 +1,7 @@
 [project]
 name = "leakguard"
 version = "0.1.0"
-description = "Revenue-leakage detection for a FICTIONAL African mobile operator (synthetic data only)."
+description = "Universal revenue-leakage engine (telecom, banking, airports, construction) with a live API; synthetic sample data only."
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]

@@ -1,0 +1,664 @@
+{
+ "synthetic": true,
+ "rule_kinds": {
+  "unbilled": {
+   "entity": "event",
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value."
+  },
+  "rate_mismatch": {
+   "entity": "charge",
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged."
+  },
+  "unapproved_waiver": {
+   "entity": "charge",
+   "logic": "Charge was waived or written off with no named approver. Loss = expected value."
+  },
+  "uncollected": {
+   "entity": "charge",
+   "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled."
+  },
+  "share_underreport": {
+   "entity": "event",
+   "logic": "Self-reported revenue is below an independent measurement beyond tolerance. Loss = (measured - reported) x revenue-share rate."
+  },
+  "billing_lag": {
+   "entity": "charge",
+   "logic": "Charge raised more than max_days after the event. Loss = amount x cost of capital x extra days / 365 (an assumption, stated in the rule)."
+  }
+ },
+ "counts": {
+  "telecom": 4,
+  "banking": 5,
+  "airports": 4,
+  "construction": 5
+ },
+ "rules": [
+  {
+   "id": "TEL-01",
+   "name": "Unbilled usage",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "voice_min",
+    "data_mb",
+    "sms"
+   ],
+   "params": {
+    "grace_days": 4
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Usage record (CDR) from the switch never reached billing (lost mediation file, failed rating).",
+   "metrics": {
+    "findings": 25,
+    "tp_findings": 23,
+    "incidents": 77,
+    "flagged_records": 96,
+    "true_records": 77,
+    "precision": 0.7812,
+    "recall": 0.974,
+    "fpr": 0.0054,
+    "true_loss_usd": 532.3555,
+    "est_loss_all_usd": 617.55,
+    "est_loss_tp_pct": 1.1506,
+    "caught_loss_pct": 0.987
+   },
+   "pack": "telecom"
+  },
+  {
+   "id": "TEL-02",
+   "name": "Mis-rated usage",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "voice_min",
+    "data_mb",
+    "sms"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "Usage billed below the subscriber's tariff (wrong plan, expired promo still applied).",
+   "metrics": {
+    "findings": 22,
+    "tp_findings": 20,
+    "incidents": 76,
+    "flagged_records": 63,
+    "true_records": 76,
+    "precision": 0.8571,
+    "recall": 0.7105,
+    "fpr": 0.0024,
+    "true_loss_usd": 161.4387,
+    "est_loss_all_usd": 166.18,
+    "est_loss_tp_pct": 1.0197,
+    "caught_loss_pct": 0.9973
+   },
+   "pack": "telecom"
+  },
+  {
+   "id": "TEL-03",
+   "name": "Credits / waivers without approval",
+   "kind": "unapproved_waiver",
+   "entity": "charge",
+   "items": [
+    "voice_min",
+    "data_mb",
+    "sms"
+   ],
+   "params": {},
+   "logic": "Charge was waived or written off with no named approver. Loss = expected value.",
+   "why_it_leaks": "Charge credited back by care or billing staff with no named approver.",
+   "metrics": {
+    "findings": 19,
+    "tp_findings": 19,
+    "incidents": 37,
+    "flagged_records": 37,
+    "true_records": 37,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 189.3364,
+    "est_loss_all_usd": 189.33,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "telecom"
+  },
+  {
+   "id": "TEL-04",
+   "name": "Interconnect / wholesale not collected",
+   "kind": "uncollected",
+   "entity": "charge",
+   "items": [
+    "interconnect_termination"
+   ],
+   "params": {
+    "grace_days": 15,
+    "tolerance_pct": 0.01
+   },
+   "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+   "why_it_leaks": "Termination invoices to other carriers past due and unpaid or short-paid.",
+   "metrics": {
+    "findings": 8,
+    "tp_findings": 8,
+    "incidents": 9,
+    "flagged_records": 8,
+    "true_records": 9,
+    "precision": 1.0,
+    "recall": 0.8889,
+    "fpr": 0.0,
+    "true_loss_usd": 9699.05,
+    "est_loss_all_usd": 8027.02,
+    "est_loss_tp_pct": 0.8276,
+    "caught_loss_pct": 0.8276
+   },
+   "pack": "telecom"
+  },
+  {
+   "id": "BNK-01",
+   "name": "Unapplied fees",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "overdraft_fee",
+    "wire_fee"
+   ],
+   "params": {
+    "grace_days": 5
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Fee trigger fired (overdraft, outgoing wire) but no fee was posted.",
+   "metrics": {
+    "findings": 21,
+    "tp_findings": 18,
+    "incidents": 27,
+    "flagged_records": 34,
+    "true_records": 27,
+    "precision": 0.7941,
+    "recall": 1.0,
+    "fpr": 0.0075,
+    "true_loss_usd": 603.277,
+    "est_loss_all_usd": 738.2,
+    "est_loss_tp_pct": 1.13,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "banking"
+  },
+  {
+   "id": "BNK-02",
+   "name": "Waived fees without approval",
+   "kind": "unapproved_waiver",
+   "entity": "charge",
+   "items": [
+    "overdraft_fee",
+    "wire_fee",
+    "dormancy_fee"
+   ],
+   "params": {},
+   "logic": "Charge was waived or written off with no named approver. Loss = expected value.",
+   "why_it_leaks": "Fee reversed by staff with no named approver.",
+   "metrics": {
+    "findings": 16,
+    "tp_findings": 16,
+    "incidents": 20,
+    "flagged_records": 20,
+    "true_records": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 342.4046,
+    "est_loss_all_usd": 342.41,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "banking"
+  },
+  {
+   "id": "BNK-03",
+   "name": "Interest / rate mismatch",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "loan_interest"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "Interest posted below balance x contracted monthly rate (stale rate table, wrong product code).",
+   "metrics": {
+    "findings": 9,
+    "tp_findings": 8,
+    "incidents": 10,
+    "flagged_records": 11,
+    "true_records": 10,
+    "precision": 0.9091,
+    "recall": 1.0,
+    "fpr": 0.0043,
+    "true_loss_usd": 351.7574,
+    "est_loss_all_usd": 406.65,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "banking"
+  },
+  {
+   "id": "BNK-04",
+   "name": "FX spread leak",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "fx_conversion"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "FX conversion booked with a spread below the agreed spread (manual override, stale rate).",
+   "metrics": {
+    "findings": 17,
+    "tp_findings": 15,
+    "incidents": 20,
+    "flagged_records": 25,
+    "true_records": 20,
+    "precision": 0.8,
+    "recall": 1.0,
+    "fpr": 0.0075,
+    "true_loss_usd": 785.9925,
+    "est_loss_all_usd": 861.27,
+    "est_loss_tp_pct": 0.9093,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "banking"
+  },
+  {
+   "id": "BNK-05",
+   "name": "Dormant-account fees not charged",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "dormancy_fee"
+   ],
+   "params": {
+    "grace_days": 5
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Account was dormant for the month but the dormancy fee was never posted.",
+   "metrics": {
+    "findings": 5,
+    "tp_findings": 5,
+    "incidents": 7,
+    "flagged_records": 7,
+    "true_records": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 23.4739,
+    "est_loss_all_usd": 23.47,
+    "est_loss_tp_pct": 0.9998,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "banking"
+  },
+  {
+   "id": "AIR-01",
+   "name": "Unbilled landing, parking and passenger fees",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "landing",
+    "parking",
+    "passenger_fee"
+   ],
+   "params": {
+    "grace_days": 15
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Movement recorded by ops but never invoiced (missing flight link, ad-hoc / diverted flights).",
+   "metrics": {
+    "findings": 12,
+    "tp_findings": 10,
+    "incidents": 62,
+    "flagged_records": 75,
+    "true_records": 62,
+    "precision": 0.76,
+    "recall": 0.9194,
+    "fpr": 0.0057,
+    "true_loss_usd": 97712.7815,
+    "est_loss_all_usd": 113512.27,
+    "est_loss_tp_pct": 0.9537,
+    "caught_loss_pct": 0.9158
+   },
+   "pack": "airports"
+  },
+  {
+   "id": "AIR-02",
+   "name": "Concession revenue-share under-reported",
+   "kind": "share_underreport",
+   "entity": "event",
+   "items": [
+    "concession_sales"
+   ],
+   "params": {
+    "tolerance_pct": 0.02
+   },
+   "logic": "Self-reported revenue is below an independent measurement beyond tolerance. Loss = (measured - reported) x revenue-share rate.",
+   "why_it_leaks": "Tenant-reported monthly sales below the airport's own POS / footfall measurement.",
+   "metrics": {
+    "findings": 6,
+    "tp_findings": 6,
+    "incidents": 9,
+    "flagged_records": 7,
+    "true_records": 9,
+    "precision": 1.0,
+    "recall": 0.7778,
+    "fpr": 0.0,
+    "true_loss_usd": 15568.0197,
+    "est_loss_all_usd": 15251.88,
+    "est_loss_tp_pct": 0.9797,
+    "caught_loss_pct": 0.9797
+   },
+   "pack": "airports"
+  },
+  {
+   "id": "AIR-03",
+   "name": "Ground handling under-billed",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "ground_handling"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "Turnarounds billed below the rate card (old rate card, wrong aircraft class).",
+   "metrics": {
+    "findings": 12,
+    "tp_findings": 11,
+    "incidents": 32,
+    "flagged_records": 34,
+    "true_records": 32,
+    "precision": 0.9118,
+    "recall": 0.9688,
+    "fpr": 0.0039,
+    "true_loss_usd": 4748.0517,
+    "est_loss_all_usd": 4899.97,
+    "est_loss_tp_pct": 1.0151,
+    "caught_loss_pct": 0.9989
+   },
+   "pack": "airports"
+  },
+  {
+   "id": "AIR-04",
+   "name": "Airline charges not collected",
+   "kind": "uncollected",
+   "entity": "charge",
+   "items": [
+    "landing",
+    "parking",
+    "passenger_fee",
+    "ground_handling"
+   ],
+   "params": {
+    "grace_days": 15,
+    "tolerance_pct": 0.01
+   },
+   "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+   "why_it_leaks": "Invoices past due plus grace with no or partial payment.",
+   "metrics": {
+    "findings": 12,
+    "tp_findings": 12,
+    "incidents": 92,
+    "flagged_records": 87,
+    "true_records": 92,
+    "precision": 1.0,
+    "recall": 0.9457,
+    "fpr": 0.0,
+    "true_loss_usd": 83702.45,
+    "est_loss_all_usd": 81313.22,
+    "est_loss_tp_pct": 0.9715,
+    "caught_loss_pct": 0.9715
+   },
+   "pack": "airports"
+  },
+  {
+   "id": "CON-01",
+   "name": "Unbilled change orders",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "change_order"
+   ],
+   "params": {
+    "grace_days": 30
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Signed change order never added to a progress claim.",
+   "metrics": {
+    "findings": 10,
+    "tp_findings": 10,
+    "incidents": 11,
+    "flagged_records": 11,
+    "true_records": 11,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 96824.2018,
+    "est_loss_all_usd": 96824.2,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "construction"
+  },
+  {
+   "id": "CON-02",
+   "name": "Unbilled T&M hours",
+   "kind": "unbilled",
+   "entity": "event",
+   "items": [
+    "tm_hours"
+   ],
+   "params": {
+    "grace_days": 30
+   },
+   "logic": "An event happened but no charge exists after the grace period. Loss = expected value.",
+   "why_it_leaks": "Approved timesheet hours never invoiced.",
+   "metrics": {
+    "findings": 14,
+    "tp_findings": 14,
+    "incidents": 41,
+    "flagged_records": 41,
+    "true_records": 41,
+    "precision": 0.9268,
+    "recall": 0.9268,
+    "fpr": 0.0028,
+    "true_loss_usd": 73766.9379,
+    "est_loss_all_usd": 71973.95,
+    "est_loss_tp_pct": 0.9757,
+    "caught_loss_pct": 0.9183
+   },
+   "pack": "construction"
+  },
+  {
+   "id": "CON-03",
+   "name": "Retention not collected",
+   "kind": "uncollected",
+   "entity": "charge",
+   "items": [
+    "retention_release"
+   ],
+   "params": {
+    "grace_days": 30,
+    "tolerance_pct": 0.01
+   },
+   "logic": "Billed charge past due plus grace is not (fully) settled. Loss = amount - settled.",
+   "why_it_leaks": "Retention became due at practical completion but was never (fully) paid.",
+   "metrics": {
+    "findings": 3,
+    "tp_findings": 3,
+    "incidents": 4,
+    "flagged_records": 4,
+    "true_records": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 52797.94,
+    "est_loss_all_usd": 52797.94,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "construction"
+  },
+  {
+   "id": "CON-04",
+   "name": "Materials markup missed",
+   "kind": "rate_mismatch",
+   "entity": "charge",
+   "items": [
+    "materials"
+   ],
+   "params": {
+    "tolerance_pct": 0.01,
+    "tolerance_abs": 0.05
+   },
+   "logic": "Charge is lower than qty/value x agreed rate beyond tolerance. Loss = expected - charged.",
+   "why_it_leaks": "Materials passed through at cost or with less than the contract markup.",
+   "metrics": {
+    "findings": 14,
+    "tp_findings": 14,
+    "incidents": 42,
+    "flagged_records": 43,
+    "true_records": 42,
+    "precision": 0.9535,
+    "recall": 0.9762,
+    "fpr": 0.0025,
+    "true_loss_usd": 32835.5471,
+    "est_loss_all_usd": 34248.27,
+    "est_loss_tp_pct": 1.043,
+    "caught_loss_pct": 0.996
+   },
+   "pack": "construction"
+  },
+  {
+   "id": "CON-05",
+   "name": "Progress billing lag",
+   "kind": "billing_lag",
+   "entity": "charge",
+   "items": [
+    "progress_milestone"
+   ],
+   "params": {
+    "max_days": 30,
+    "annual_cost_of_capital": 0.12
+   },
+   "logic": "Charge raised more than max_days after the event. Loss = amount x cost of capital x extra days / 365 (an assumption, stated in the rule).",
+   "why_it_leaks": "Milestone completed but claimed more than 30 days later: cash tied up; loss = financing cost at an ASSUMED 12%/yr.",
+   "metrics": {
+    "findings": 7,
+    "tp_findings": 7,
+    "incidents": 12,
+    "flagged_records": 12,
+    "true_records": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "true_loss_usd": 8942.6052,
+    "est_loss_all_usd": 8942.59,
+    "est_loss_tp_pct": 1.0,
+    "caught_loss_pct": 1.0
+   },
+   "pack": "construction"
+  }
+ ],
+ "telecom_full_pipeline_rules": [
+  {
+   "id": "unbilled_usage",
+   "name": "Unbilled usage",
+   "kind": "unbilled",
+   "logic": "Switch CDR with no billing record after grace (incl. duplicates/partials).",
+   "pack": "telecom-full",
+   "holdout_metrics": {
+    "precision": 1.0,
+    "recall": 0.8838,
+    "fpr": 0.0,
+    "caught_loss_pct": 0.8858,
+    "true_loss_usd": 1444.5936
+   }
+  },
+  {
+   "id": "interconnect_bypass",
+   "name": "Interconnect bypass (SIM box)",
+   "kind": "pattern score",
+   "logic": "Score on high outbound/low inbound, many distinct callees, fixed cell, short calls.",
+   "pack": "telecom-full",
+   "holdout_metrics": {
+    "precision": 0.997,
+    "recall": 1.0,
+    "fpr": 0.0,
+    "caught_loss_pct": 1.0,
+    "true_loss_usd": 3332.2571
+   }
+  },
+  {
+   "id": "misrating",
+   "name": "Mis-rating",
+   "kind": "rate_mismatch",
+   "logic": "Billed amount below re-rated amount from the tariff plan.",
+   "pack": "telecom-full",
+   "holdout_metrics": {
+    "precision": 1.0,
+    "recall": 0.9969,
+    "fpr": 0.0,
+    "caught_loss_pct": 0.9992,
+    "true_loss_usd": 52.9401
+   }
+  },
+  {
+   "id": "prepaid_mismatch",
+   "name": "Prepaid mismatch",
+   "kind": "rate_mismatch",
+   "logic": "Prepaid balance deduction below rated usage.",
+   "pack": "telecom-full",
+   "holdout_metrics": {
+    "precision": 1.0,
+    "recall": 0.7074,
+    "fpr": 0.0,
+    "caught_loss_pct": 0.8535,
+    "true_loss_usd": 29.9779
+   }
+  },
+  {
+   "id": "float_mismatch",
+   "name": "Agent float mismatch",
+   "kind": "uncollected",
+   "logic": "Agent float top-up not matched by cash received.",
+   "pack": "telecom-full",
+   "holdout_metrics": {
+    "precision": 0.9722,
+    "recall": 1.0,
+    "fpr": 0.0006,
+    "caught_loss_pct": 1.0,
+    "true_loss_usd": 2218.1404
+   }
+  },
+  {
+   "id": "commission_abuse",
+   "name": "Commission abuse",
+   "kind": "pattern",
+   "logic": "Structuring (split deposits) and 12h circular transfers generating excess commission.",
+   "pack": "telecom-full",
+   "holdout_metrics": {
+    "precision": 1.0,
+    "recall": 0.5477,
+    "fpr": 0.0,
+    "caught_loss_pct": 0.9502,
+    "true_loss_usd": 217.5622
+   }
+  }
+ ]
+}
