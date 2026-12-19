@@ -177,3 +177,15 @@ PYTHONPATH=src:. .venv/bin/python scripts/serve_live.py         # local site + l
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Real Public Data Benchmark
+
+LeakGuard's unchanged universal engine (telecom pack default rules) was run on real public NYC TLC Yellow Taxi trip records for January 2025 (https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet), slice: pick-ups on 2025-01-06, 80,126 rows, 78,157 mapped trips.
+
+| Rule | Records flagged | Estimated USD |
+|---|---|---|
+| TEL-01 Unbilled (trips later reversed by a negative record) | 1,314 | 30,842.39 |
+| TEL-03 No-charge trips (payment type 3) with no approver | 263 | 4,291.21 |
+| TEL-02 / overbilling on JFK $70 flat-fare trips | 0 | 0 |
+
+The counts match an independent pandas count of the same conditions. The TLC file has no labels, so these are review candidates, not confirmed lost revenue. Scripts, mapping and full caveats: [benchmarks/REPORT.md](benchmarks/REPORT.md).

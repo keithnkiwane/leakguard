@@ -1,0 +1,76 @@
+{
+  "engine": "LeakGuard (universal engine, telecom pack rules, default thresholds)",
+  "engine_commit": "250a5eda59a9425655cc8bcedd249f2d48c06f8d",
+  "dataset": {
+    "name": "NYC TLC Yellow Taxi Trip Records, January 2025",
+    "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet",
+    "file_rows": 3475226,
+    "slice": "pick-ups on 2025-01-06",
+    "slice_rows": 80126,
+    "negative_reversal_rows": 1969,
+    "negative_rows_without_positive_twin_in_slice": 655,
+    "mapped_trips_events_and_charges": 78157
+  },
+  "as_of": "2025-01-31",
+  "charge_status_counts": {
+    "billed": 76323,
+    "reversed": 1314,
+    "waived": 263,
+    "disputed": 257
+  },
+  "by_rule": {
+    "TEL-01": {
+      "name": "Unbilled usage",
+      "kind": "unbilled",
+      "findings": 1,
+      "records": 1314,
+      "estimated_loss_usd": 30842.39
+    },
+    "TEL-02": {
+      "name": "Mis-rated usage",
+      "kind": "rate_mismatch",
+      "findings": 0,
+      "records": 0,
+      "estimated_loss_usd": 0
+    },
+    "TEL-02-OVER": {
+      "name": "Mis-rated usage (overbilling risk)",
+      "kind": "overbilling",
+      "findings": 0,
+      "records": 0,
+      "estimated_loss_usd": 0
+    },
+    "TEL-03": {
+      "name": "Credits / waivers without approval",
+      "kind": "unapproved_waiver",
+      "findings": 3,
+      "records": 263,
+      "estimated_loss_usd": 4291.21
+    },
+    "TEL-04": {
+      "name": "Interconnect / wholesale not collected",
+      "kind": "uncollected",
+      "findings": 0,
+      "records": 0,
+      "estimated_loss_usd": 0
+    }
+  },
+  "recoverable_findings": 4,
+  "recoverable_records": 1577,
+  "recoverable_estimated_usd": 35133.6,
+  "disputed_report": {
+    "count": 0,
+    "open_amount_usd": 0,
+    "note": "Disputed charges are excluded from 'uncollected' findings and listed here for separate handling."
+  },
+  "independent_cross_check_counts": {
+    "reversed_trips_in_mapping": 1314,
+    "no_charge_payment_type_3_not_reversed": 263,
+    "disputed_payment_type_4_not_reversed": 257,
+    "jfk_trips_fare_below_70_billed_or_disputed": 0,
+    "jfk_trips_total": 3366,
+    "zero_fare_with_distance_gt_0": 30
+  },
+  "engine_seconds": 0.21,
+  "runtime_seconds": 1.37
+}
