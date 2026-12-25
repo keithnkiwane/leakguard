@@ -15,16 +15,20 @@ Engine commit tested: `250a5eda59a9425655cc8bcedd249f2d48c06f8d`. Universal engi
 
 ## Mapping
 
-See the docstring of `benchmark_leakguard_nyc_taxi.py`. In short: each non-negative trip row becomes one event and one charge; the charge amount is `fare_amount`; JFK flat-fare trips (RatecodeID 2) are checked against the published $70 flat fare; a positive trip that has a matching negative reversal row is `reversed`; payment_type 3 (No charge) is `waived` with no approver; payment_type 4 (Dispute) is `disputed`. Review date `as_of` = 2025-01-31.
+See the docstring of `benchmarks/benchmark_leakguard_nyc_taxi.py`. In short: each non-negative trip row becomes one event and one charge; the charge amount is `fare_amount`; JFK flat-fare trips (RatecodeID 2) are checked against the published $70 flat fare; a positive trip that has a matching negative reversal row is `reversed`; payment_type 3 (No charge) is `waived` with no approver; payment_type 4 (Dispute) is `disputed`. Review date `as_of` = 2025-01-31.
 
 ## Command
 
+Run from the repo root. `benchmarks/download_data.sh` writes the raw parquet to `benchmarks/data/` (not committed). The benchmark script reads that file and writes generated output under `benchmarks/results/` (gitignored).
+
 ```bash
-bash download_data.sh
-python leakguard/benchmark_leakguard_nyc_taxi.py
+bash benchmarks/download_data.sh
+python benchmarks/benchmark_leakguard_nyc_taxi.py
 ```
 
-## Results (from `results/leakguard_nyc_results.json`)
+## Results (from committed `benchmarks/leakguard_nyc_results.json`)
+
+The table below is the committed summary. A re-run writes the same summary to generated `benchmarks/results/leakguard_nyc_results.json`, plus mapped CSVs and findings under `benchmarks/results/`.
 
 | Rule | Records flagged | Estimated USD | Independent pandas cross-check |
 |---|---|---|---|

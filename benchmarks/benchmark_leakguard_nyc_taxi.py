@@ -24,7 +24,13 @@ run through the unchanged universal engine with the telecom pack's default rules
 A reversal row is a negative copy of an earlier trip; it is not itself an event. Negative rows with no
 positive twin inside the slice are counted and reported, not mapped.
 
-  python leakguard/benchmark_leakguard_nyc_taxi.py
+Run from the repo root (raw parquet is downloaded into benchmarks/data/, not committed):
+
+  bash benchmarks/download_data.sh
+  python benchmarks/benchmark_leakguard_nyc_taxi.py
+
+Generated output is written to benchmarks/results/ (gitignored). The committed summary
+is benchmarks/leakguard_nyc_results.json.
 """
 import json
 import subprocess
@@ -35,7 +41,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE  # data/ and results/ live next to this script
+ROOT = HERE  # benchmarks/data/ and benchmarks/results/ live next to this script
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from leakguard.universal.core import connect, detect, disputed_report, with_overbilling  # noqa: E402
